@@ -49,6 +49,7 @@
   .p1-logo{height:18mm;align-self:flex-start;margin-bottom:2.5mm;}
   .p1-subtitle-blue{font-size:11.5pt;color:var(--accent-blue);font-weight:600;margin-bottom:2.5mm;}
   .p1-subtitle{font-size:10pt;color:var(--text-sub);line-height:1.7;margin-bottom:4.5mm;}
+  .p1-subtitle b{color:var(--accent-blue);font-weight:700;}
   .p1-tags{display:grid;grid-template-columns:1fr 1fr;gap:2mm;margin-bottom:4.5mm;}
   .p1-tag{background:#fff;border:1px solid var(--border-light);border-radius:6px;padding:2mm 3mm;font-size:8pt;font-weight:600;
     color:var(--text-sub);box-shadow:0 2px 5px rgba(0,0,0,.03);text-align:center;}
@@ -86,14 +87,15 @@
   .hl-list b{color:var(--text-main);}
 
   /* what's new */
-  .new-grid{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-bottom:2mm;}
-  .new-card{background:#fff;border:1px solid var(--border-light);border-radius:4mm;padding:3.6mm 4.6mm;box-shadow:var(--shadow-soft);position:relative;overflow:hidden;}
+  .new-grid{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-bottom:2mm;}
+  .new-card{background:#fff;border:1px solid var(--border-light);border-radius:4mm;padding:4.8mm 5.2mm;box-shadow:var(--shadow-soft);position:relative;overflow:hidden;}
   .new-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:1.1mm;}
   .new-card.n::before{background:#34d399;} .new-card.u::before{background:#38bdf8;}
-  .tag{display:inline-block;font-size:6.5pt;font-weight:800;letter-spacing:.08em;padding:.5mm 2.6mm;border-radius:12px;margin-bottom:1.3mm;}
+  .tag{display:inline-block;font-size:7pt;font-weight:800;letter-spacing:.08em;padding:.5mm 2.6mm;border-radius:12px;margin-bottom:1.6mm;}
   .n .tag{background:rgba(52,211,153,.14);color:#15803d;} .u .tag{background:rgba(56,189,248,.14);color:#0369a1;}
-  .new-title{font-size:10pt;font-weight:800;margin-bottom:1.1mm;}
-  .new-desc{font-size:8.1pt;color:var(--text-sub);line-height:1.55;}
+  .new-title{font-size:11pt;font-weight:800;margin-bottom:1.5mm;}
+  .new-desc{font-size:9pt;color:var(--text-sub);line-height:1.62;}
+  .new-grid.tight{gap:3mm;} .new-grid.tight .new-card{padding:3.6mm 4.6mm;} .new-grid.tight .new-title{margin-bottom:1mm;} .new-grid.tight .new-desc{line-height:1.5;}
 
   /* feature lists */
   .feat-cols{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start;}
@@ -137,6 +139,12 @@
   .qr-box{display:flex;align-items:center;gap:8mm;padding:6mm 8mm;border-radius:4mm;border:1px solid var(--accent-gold);background:rgba(200,168,75,.03);width:100%;}
   .qr-box img{width:29mm;height:29mm;border-radius:2mm;box-shadow:var(--shadow-soft);flex-shrink:0;}
   .p6-copy{font-size:8pt;color:var(--text-sub);opacity:.65;text-align:center;line-height:2;margin-top:auto;padding-top:6mm;}
+
+  /* tomo spotlight (V5) */
+  .tomo-grid{display:grid;grid-template-columns:1fr 1fr;gap:3mm 4mm;}
+  .tomo-item{background:#fff;border:1px solid var(--border-light);border-left:1.2mm solid var(--accent-blue);border-radius:2.5mm;padding:3mm 4mm;box-shadow:var(--shadow-soft);}
+  .tomo-name{font-size:9.6pt;font-weight:800;color:var(--text-main);margin-bottom:.8mm;}
+  .tomo-desc{font-size:8.6pt;color:var(--text-sub);line-height:1.5;}
 
   @media print{body{background:none;} .page{margin:0;box-shadow:none;} .page:last-child{page-break-after:avoid;} .no-print{display:none !important;}}
   @page{size:A4;margin:0;}
@@ -192,6 +200,8 @@
   <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4.5L4 8.5M4 4v4.5h4.5M4 13a8 8 0 0 0 14 4.5l2-2M20 20v-4.5h-4.5"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M21 16.5v3a2 2 0 0 1-2.2 2 19 19 0 0 1-8.3-3 18.700 18.700 0 0 1-5.700-5.700 19 19 0 0 1-3-8.300A2 2 0 0 1 3.800 2.300h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.700 2.800a2 2 0 0 1-.5 2.100L7.800 10.100a15 15 0 0 0 5.700 5.700l1.200-1.200a2 2 0 0 1 2.100-.5c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.400 1.700z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.500" y="5" width="19" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4M3 12h18"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M3 5h11M3 9.5h15M3 14h9M3 18.5h13"/><path d="M20 3v18"/></symbol>
 </svg>
 
 <!-- PAGE 1 · COVER -->
@@ -200,30 +210,32 @@
     <img class="top-bar-logo" src="image/dosicare2.png" alt="DosiCare">
     <span class="top-bar-label">Medical Physics QA Solution</span>
   </div>
-  <div class="p1-hero"><img src="image/brochure_hero.jpg" alt="QA Hub"></div>
+  <div class="p1-hero" style="height:100mm;"><img src="image/brochure_hero.jpg" alt="QA Hub"></div>
   <div class="p1-body">
     <div class="p1-eyebrow">✦ Integrated Quality Assurance Platform</div>
     <div class="gold-line"></div>
     <img class="p1-logo" src="image/dosimachine_logo.png" alt="DosiMachine">
     <div class="p1-subtitle-blue">DosiCare · Advanced QA Technologies</div>
     <div class="p1-subtitle">
-      선형가속기 장비 QA, 영상 품질 관리, 호흡동조 QA, 선량 교정, 플랜 검토를 한 프로그램에서 분석하고<br>
-      결과를 PDF 리포트와 추세 그래프, 병원 점검표로 남기는 QA 통합 프로그램입니다.
+      선형가속기·TomoTherapy 장비 QA, 영상 품질 관리, 필름 보정, 선량 교정을 한 프로그램에서 분석하고<br>
+      결과를 PDF 리포트와 추세 그래프, 병원 점검표로 남기는 QA 통합 프로그램입니다.<br>
+      <b>AAPM TG-142</b> 권고 허용오차에 맞춰 Machine QA(아이소센터·MLC·조사면·출력 항상성)를,<br>
+      <b>AAPM TG-148</b> 항목에 맞춰 TomoTherapy 필름 QA를 수행할 수 있습니다.
     </div>
     <div class="p1-tags">
       <span class="p1-tag">EPID Machine QA (Winston-Lutz · Picket Fence)</span>
-      <span class="p1-tag">Image QA (Catphan · ACR CT · EPID · kV 팬텀)</span>
+      <span class="p1-tag">MLC QA (RapidArc · Leaf Speed · Hancock)</span>
+      <span class="p1-tag">TomoTherapy TG-148 시험 10종 · 필름 보정</span>
+      <span class="p1-tag">Image QA 22종 (CT · MR · EPID · kV · IGRT)</span>
       <span class="p1-tag">TRS-398 · TG-51 흡수선량 교정 계산</span>
-      <span class="p1-tag">Gating QA (cine EPID + Trajectory Log)</span>
-      <span class="p1-tag">Plan View · Plan Check (DVH · 제약 · 충돌 점검)</span>
-      <span class="p1-tag">Eclipse 연동 Trajectory Log 선량 재구성</span>
-      <span class="p1-tag">QA Trend &amp; SPC (추세 · 관리도)</span>
-      <span class="p1-tag">DosiReport 점검표 채우기 · AI Consult</span>
+      <span class="p1-tag">Varian MPC · Trajectory Log · Gating QA</span>
+      <span class="p1-tag">측정 장비 파일 통합 (IBA · PTW · SNC · MyQA)</span>
+      <span class="p1-tag">QA Trend &amp; SPC · DosiReport · AI Consult</span>
     </div>
     <div class="p1-stats">
-      <div class="p1-stat"><div class="p1-stat-num">13</div><div class="p1-stat-label">Machine QA 기능</div></div>
-      <div class="p1-stat"><div class="p1-stat-num">10</div><div class="p1-stat-label">Image QA 팬텀</div></div>
-      <div class="p1-stat"><div class="p1-stat-num">5</div><div class="p1-stat-label">Device QA 도구</div></div>
+      <div class="p1-stat"><div class="p1-stat-num">30</div><div class="p1-stat-label">Machine QA 기능</div></div>
+      <div class="p1-stat"><div class="p1-stat-num">22</div><div class="p1-stat-label">Image QA 팬텀</div></div>
+      <div class="p1-stat"><div class="p1-stat-num">6</div><div class="p1-stat-label">Device QA 도구</div></div>
       <div class="p1-stat"><div class="p1-stat-num">6</div><div class="p1-stat-label">AI 엔진 선택</div></div>
     </div>
   </div>
@@ -241,20 +253,20 @@
     <div class="gold-line"></div>
     <div class="sec-title">스마트한 통합 <span class="hi">QA 플랫폼</span></div>
     <div class="sec-desc">
-      DosiMachine은 치료 장비의 QA 영상, 병원 측정 장비의 파일, 치료계획 DICOM을 한 프로그램에서 읽어 분석합니다.
-      EPID 기반 QA부터 Image QA, TRS-398 선량 교정, Plan View 플랜 검토까지 의료물리 QA 업무를 한곳에서 처리하고,
+      DosiMachine은 치료 장비의 QA 영상과 병원 측정 장비의 파일을 한 프로그램에서 읽어 분석합니다.
+      EPID 기반 QA와 MLC QA, TomoTherapy 필름 시험, Image QA, TRS-398 · TG-51 선량 교정까지 의료물리 QA 업무를 한곳에서 처리하고,
       결과를 PDF 리포트와 추세 그래프, 병원 점검표로 이어 줍니다.
     </div>
     <div class="card-grid">
       <div class="card">
         <div class="card-icon"><svg class="ic"><use href="#i-target"/></svg></div>
         <div class="card-title">Machine QA</div>
-        <div class="card-desc">Winston-Lutz, Picket Fence, Starshot, Field Analysis, EPID 출력 항상성과 Wedge Factor를 영상으로 평가합니다. 갠트리·콜리메이터 각도 오차도 영상으로 측정합니다.</div>
+        <div class="card-desc">Winston-Lutz, Picket Fence, Starshot, Field Analysis, EPID 출력과 Wedge Factor에 더해 <b>MLC QA</b>(Varian RapidArc · Leaf Speed, Elekta Hancock)와 <b>TomoTherapy TG-148</b> 시험 10종을 지원합니다.</div>
       </div>
       <div class="card">
         <div class="card-icon"><svg class="ic"><use href="#i-image"/></svg></div>
         <div class="card-title">Image QA</div>
-        <div class="card-desc">CT·CBCT·EPID·kV 영상 팬텀 10종을 분석합니다. Catphan, ACR CT, Gammex 467, CIRS 062, Las Vegas, Leeds TOR18 등에서 대조도, 해상도, 균일도, 잡음을 측정합니다.</div>
+        <div class="card-desc">CT·CBCT·MR·EPID·kV 영상 팬텀과 IGRT 팬텀 <b>22종</b>을 분석합니다. 대조도, 해상도, 균일도, 잡음과 함께 kV·MV·CBCT 중심 일치를 측정합니다.</div>
       </div>
       <div class="card">
         <div class="card-icon"><svg class="ic"><use href="#i-ruler"/></svg></div>
@@ -262,26 +274,26 @@
         <div class="card-desc">IAEA TRS-398(광자선·전자선)과 <span style="white-space:nowrap">AAPM TG-51</span>(광자선) 프로토콜로 흡수선량을 계산합니다. 표에 없는 전리함이나 범위 밖의 값은 추정하지 않고 오류로 알립니다.</div>
       </div>
       <div class="card">
-        <div class="card-icon"><svg class="ic"><use href="#i-layers"/></svg></div>
-        <div class="card-title">Plan View &amp; Plan Check</div>
-        <div class="card-desc">CT·선량·구조물을 세 방향 단면으로 겹쳐 보고 DVH를 분석합니다. 선량 제약, 구조물, 플랜 조건, 충돌 위험을 점검표처럼 확인합니다. 플랜을 만들거나 고치지 않는 검토 도구입니다.</div>
+        <div class="card-icon"><svg class="ic"><use href="#i-film"/></svg></div>
+        <div class="card-title">필름 보정 · 필름 QA</div>
+        <div class="card-desc">필름 스캔을 보정 곡선(.CAL)으로 선량으로 바꾸고 선량 지도를 그립니다. TomoTherapy 시험 일부는 이 보정으로 만든 선량 영상으로 판정합니다.</div>
       </div>
     </div>
     <div class="hl-box">
       <div class="hl-title">✦ DosiMachine 핵심 기능 요약</div>
       <ul class="hl-grid">
-        <li>Plan View 3면 뷰어 (Axial · Sagittal · Coronal)</li>
-        <li>RT Structure · Isodose · Colorwash 오버레이</li>
-        <li>DVH 및 선량 통계 분석</li>
-        <li>Plan Check 선량 제약 · 충돌 점검</li>
-        <li>Varian MPC 결과 판정 · 추세 · 리프별 분석</li>
-        <li>Trajectory Log 분석 · 환자별 묶어 보기</li>
+        <li>Winston-Lutz 3D 오차 · 등각점 크기</li>
+        <li>Picket Fence · RapidArc · Leaf Speed MLC 검증</li>
+        <li>TomoTherapy TG-148 필름 시험 10종</li>
+        <li>Isocube · PentaGuide IGRT 중심 일치</li>
+        <li>Varian MPC · Trajectory Log · Gating QA</li>
+        <li>필름 보정(.CAL) · 선량 지도</li>
         <li>QA Trend &amp; SPC 추세 · 관리도</li>
         <li>DosiReport 병원 점검표 칸 채우기</li>
       </ul>
     </div>
   </div>
-  <div class="bot-bar"><span class="bot-left">DosiMachine — DosiCare</span><span class="bot-right">2 · 8</span></div>
+  <div class="bot-bar"><span class="bot-left">DosiMachine — DosiCare</span><span class="bot-right">2 · 10</span></div>
 </div>
 
 <!-- PAGE 3 · FOUR FUNCTIONS -->
@@ -297,13 +309,13 @@
     <div class="card-grid" style="margin-top:3mm;">
       <div class="card">
         <div class="card-icon"><svg class="ic"><use href="#i-target"/></svg></div>
-        <div class="card-title blue">1. EPID 중심 Machine QA</div>
-        <div class="card-desc">EPID 디지털 영상으로 <b>Winston-Lutz, Picket Fence, Starshot, Field Analysis</b>를 자동 평가합니다. 일상 점검의 필름 작업을 줄이고, 필름 스캔(TIF)도 Starshot에서 그대로 분석할 수 있습니다.</div>
+        <div class="card-title blue">1. EPID · 필름 Machine QA</div>
+        <div class="card-desc">EPID 디지털 영상으로 <b>Winston-Lutz, Picket Fence, Starshot, Field Analysis, MLC QA</b>를 자동 평가합니다. 필름 스캔(TIF)은 Starshot과 TomoTherapy 시험에서 그대로 분석할 수 있습니다.</div>
       </div>
       <div class="card">
         <div class="card-icon"><svg class="ic"><use href="#i-link"/></svg></div>
         <div class="card-title blue">2. 병원 장비 파일 통합 (Integration)</div>
-        <div class="card-desc">IBA Blue Phantom(.opab·.asc), PTW(.mcc), MyQA Daily, BeamCheck, BeamChecker Plus, Varian MPC, Trajectory Log를 <b>장비가 저장한 파일 그대로</b> 읽습니다. 값을 옮겨 적지 않아도 됩니다.</div>
+        <div class="card-desc">IBA Blue Phantom(.opab·.asc), PTW(.mcc), Sun Nuclear 3D SCANNER(.snctxt), MyQA Daily, BeamCheck, BeamChecker Plus, Varian MPC, Trajectory Log를 <b>장비가 저장한 파일 그대로</b> 읽습니다.</div>
       </div>
       <div class="card">
         <div class="card-icon"><svg class="ic"><use href="#i-doc"/></svg></div>
@@ -311,9 +323,9 @@
         <div class="card-desc">QA 창마다 PDF 리포트를 저장하고, <b>Total Report</b>로 한 권으로 합칩니다. <b>Period Report</b>는 절차서를 리포트 값으로 채우고(빈 항목은 직접 입력), <b>DosiReport</b>는 리포트 값을 병원 Excel·Word 점검표 칸에 넣습니다.</div>
       </div>
       <div class="card">
-        <div class="card-icon"><svg class="ic"><use href="#i-layers"/></svg></div>
-        <div class="card-title blue">4. Plan View · 플랜 검토</div>
-        <div class="card-desc">DICOM CT, RTDOSE, RTSTRUCT를 <b>Axial · Sagittal · Coronal 뷰어</b>에서 겹쳐 보고 Isodose와 DVH를 분석합니다. Eclipse가 설치된 환경에서는 Eclipse가 계산한 선량을 받아 플랜과 비교합니다.</div>
+        <div class="card-icon"><svg class="ic"><use href="#i-chart"/></svg></div>
+        <div class="card-title blue">4. QA Trend &amp; SPC · 추세 관리</div>
+        <div class="card-desc">장비·QA 종류·지표별 <b>추세와 관리 한계</b>를 그립니다. 허용치 안이어도 평소 범위를 벗어난 기록을 찾아 목록으로 보여 줍니다.</div>
       </div>
     </div>
     <div class="hl-box">
@@ -326,7 +338,7 @@
       </ul>
     </div>
   </div>
-  <div class="bot-bar"><span class="bot-left">DosiMachine — DosiCare</span><span class="bot-right">3 · 8</span></div>
+  <div class="bot-bar"><span class="bot-left">DosiMachine — DosiCare</span><span class="bot-right">3 · 10</span></div>
 </div>
 
 <!-- PAGE 4 · WHAT'S NEW -->
@@ -336,47 +348,95 @@
     <span class="top-bar-label"><span class="top-bar-dot"></span>What's New<span class="top-bar-dot"></span></span>
   </div>
   <div class="body-wrap">
-    <div class="sec-label">2026년 업데이트</div>
+    <div class="sec-label">2026년 12월 업데이트</div>
     <div class="gold-line"></div>
     <div class="sec-title">새로워진 <span class="hi">DosiMachine</span></div>
-    <div class="sec-desc" style="margin-bottom:3.5mm;">지난 판 이후 새로 들어온 기능과 크게 달라진 기능입니다.</div>
-    <div class="new-grid">
+    <div class="sec-desc" style="margin-bottom:3.5mm;">지난 판(2026년 11월) 이후 새로 들어온 기능과 크게 달라진 기능입니다.</div>
+    <div class="new-grid tight">
       <div class="new-card n"><span class="tag">NEW</span>
-        <div class="new-title">Plan Check</div>
-        <div class="new-desc">선량 제약 템플릿, 구조물, 플랜 조건을 한 번에 점검하고 PDF로 저장합니다. 갠트리 회전 범위의 충돌 여유를 3D로 보여 줍니다. 충돌 값은 기하 모델로 어림한 값이므로 현장 확인이 함께 필요합니다.</div></div>
+        <div class="new-title">TomoTherapy QA (TG-148) 10종</div>
+        <div class="new-desc">빔 평면성, 레이저, MLC 비틀림, 조사야 중심, 카우치 이동·속도, 갠트리 각도, 중단 치료, IGRT 정렬을 필름으로 시험합니다. Machine QA &gt; TG-148 메뉴에 모았습니다.</div></div>
       <div class="new-card n"><span class="tag">NEW</span>
-        <div class="new-title">Eclipse 연동 · 로그 선량 재구성</div>
-        <div class="new-desc">Trajectory Log로 실제 전달을 재구성해 Eclipse에서 계산하고, 플랜 선량과 감마·선량차·DVH로 비교합니다. 병원의 Eclipse(ESAPI) 환경이 필요합니다.</div></div>
+        <div class="new-title">MLC QA</div>
+        <div class="new-desc">Varian RapidArc 시험(0.1 · 0.2 · 1.1 · 1.2, 2 · 3), EPID Leaf Speed(Varian · Elekta), 닫힌 MLC 투과(TG-50), Elekta Hancock 3종(2장 · 4장 · Backup Jaws)을 더했습니다.</div></div>
       <div class="new-card n"><span class="tag">NEW</span>
-        <div class="new-title">QA Trend &amp; SPC</div>
-        <div class="new-desc">장비·QA 종류·지표별 추세와 관리 한계를 그립니다. 허용치 안이어도 평소 범위를 벗어난 기록을 찾아 목록으로 보여 줍니다.</div></div>
+        <div class="new-title">Film Calibration</div>
+        <div class="new-desc">스캐너 픽셀 크기, OD 스텝 웨지, 선량 보정 곡선, 선량 지도를 한 창에서 다룹니다. 보정 파일(.CAL)을 읽고 쓰며, 48비트 필름 스캔을 16비트 그대로 읽습니다.</div></div>
       <div class="new-card n"><span class="tag">NEW</span>
-        <div class="new-title">EPID Output Constancy / Wedge Factor</div>
-        <div class="new-desc">에너지별 EPID 영상으로 출력의 상대 변화와 웨지 계수를 기준값과 비교합니다. Field Analysis에는 하드 웨지 Energy QI가 더해졌습니다. 절대선량 측정을 대신하지는 않습니다.</div></div>
+        <div class="new-title">IGRT 팬텀 · MR 팬텀</div>
+        <div class="new-desc">Isocube(kV-MV 일치, CBCT, kV 조사야, MV 방사선-광조사야, 6 DOF 카우치)와 PentaGuide(DRR-MV-kV, CT-CBCT), ACR Large · Small MR 팬텀을 분석합니다.</div></div>
       <div class="new-card u"><span class="tag">확대</span>
-        <div class="new-title">Image QA 팬텀 10종</div>
-        <div class="new-desc">ACR CT, Gammex 467, CIRS 062, Tomotherapy Cheese, PTW EPID QC, Las Vegas, Leeds TOR18을 추가했습니다. Catphan과 Primus L은 영상에서 직접 재도록 다시 만들었습니다.</div></div>
+        <div class="new-title">Image QA 팬텀 22종</div>
+        <div class="new-desc">CT · CBCT에 XVI Catphan, CT Water, GE, Siemens, Leeds Dental을, EPID에 QC-3을, kV에 PTW NORMI 4와 QCkV-1을 더했습니다. 지난 판은 10종이었습니다.</div></div>
+      <div class="new-card u"><span class="tag">확대</span>
+        <div class="new-title">SNC 3D SCANNER · RTPS 내보내기</div>
+        <div class="new-desc">Sun Nuclear 3D SCANNER의 .snctxt 파일을 .asc처럼 엽니다. 광자선 곡선은 TPS별 파일 형식으로 내보냅니다. 전자선과 웨지는 추정하지 않고 거부합니다.</div></div>
       <div class="new-card u"><span class="tag">개선</span>
-        <div class="new-title">MPC Analyzer</div>
-        <div class="new-desc">실행 폴더 전체를 목록으로 보고, 항목·추세·MLC·빔 영상 탭으로 살핍니다. 우리 계산과 Varian 판정이 갈리면 표시합니다. 새 실행의 PDF 자동 생성도 지원합니다.</div></div>
+        <div class="new-title">입력 폴더 설정</div>
+        <div class="new-desc">루트 폴더 하나로 QA 창마다 파일 열기의 시작 폴더를 정합니다. 리포트 PDF가 저장된 뒤 원본 파일을 Backup 폴더로 옮기는 기능도 있습니다(기본은 꺼짐).</div></div>
       <div class="new-card u"><span class="tag">개선</span>
-        <div class="new-title">Machine Log · Trajectory Analyzer</div>
-        <div class="new-desc">로그 한 개를 자세히 보는 창과, 폴더 전체를 환자·날짜·플랜별로 묶어 경고를 찾는 창을 함께 제공합니다. 리프별 오차와 감마 지도(정보용)를 볼 수 있습니다.</div></div>
-      <div class="new-card u"><span class="tag">개선</span>
-        <div class="new-title">Gating QA</div>
-        <div class="new-desc">cine EPID와 Trajectory Log로 빔온 시간, 주기, 위치 재현성을 판정별 탭과 리포트로 보여 줍니다. 영상과 로그의 시계가 달라 절대 지연은 따로 재지 않습니다.</div></div>
-      <div class="new-card u"><span class="tag">개선</span>
-        <div class="new-title">DosiReport</div>
-        <div class="new-desc">QA 리포트 값을 병원 점검표 칸에 넣습니다. 적용 전에 미리 보고, Excel에서는 칸마다 출처 PDF 링크를 남깁니다.</div></div>
-      <div class="new-card n"><span class="tag">NEW</span>
-        <div class="new-title">AI Consult 에이전트</div>
-        <div class="new-desc">Gemini, Claude, OpenAI 계열, Ollama, ChatGPT·Claude 에이전트 중에서 고릅니다. 답은 참고용이며, 클라우드 엔진은 리포트 내용이 해당 회사로 전송됩니다. 판정은 원본 리포트와 대조해 내립니다.</div></div>
+        <div class="new-title">노트북 화면 · 곡선 가공</div>
+        <div class="new-desc">1536×960 노트북 화면에서 버튼과 판정이 잘리던 창을 고쳤습니다. Smoothing, CAX Correction, Rescale은 화면에 그려진 곡선을 기준으로 동작하도록 바로잡았습니다.</div></div>
+      <div class="new-card n" style="grid-column:1/-1;"><span class="tag">NEW</span>
+        <div class="new-title">질문 / 맞춤 수정 (Claude)</div>
+        <div class="new-desc">Help 메뉴에서 프로그램에 대해 묻거나, 바꾸고 싶은 점을 글로 적으면 Claude가 그 PC의 DosiMachine을 직접 고칩니다. 고치기 전에 백업을 남기고, 결과를 본 뒤 유지 · 버리기를 고르며, 유지한 수정도 하나씩 되돌릴 수 있습니다. 소스 설치본에서만 제공되며 Claude Code 설치와 로그인이 필요합니다.</div></div>
     </div>
   </div>
-  <div class="bot-bar"><span class="bot-left">DosiMachine — DosiCare</span><span class="bot-right">4 · 8</span></div>
+  <div class="bot-bar"><span class="bot-left">DosiMachine — DosiCare</span><span class="bot-right">4 · 10</span></div>
 </div>
 
-<!-- PAGE 5 · FEATURES 1 -->
+<!-- PAGE 5 · TOMOTHERAPY SPOTLIGHT -->
+<div class="page">
+  <div class="top-bar">
+    <img class="top-bar-logo" src="image/dosicare2.png" alt="DosiCare">
+    <span class="top-bar-label"><span class="top-bar-dot"></span>TomoTherapy QA<span class="top-bar-dot"></span></span>
+  </div>
+  <div class="body-wrap">
+    <div class="sec-label">새 기능 집중 소개</div>
+    <div class="gold-line"></div>
+    <div class="sec-title">TomoTherapy <span class="hi">TG-148 필름 QA</span></div>
+    <div class="sec-desc" style="margin-bottom:4.5mm;">
+      AAPM TG-148이 권고하는 TomoTherapy 기계 점검을 필름 스캔으로 분석합니다.
+      대부분의 시험은 필름의 레이저 핀 자국을 기준으로 위치를 잡고, 결과를 화면과 PDF 리포트에 같은 판정으로 남깁니다.
+    </div>
+    <div class="tomo-grid">
+      <div class="tomo-item"><div class="tomo-name">Beam Planarity · Jaw Twist</div><div class="tomo-desc">넓은 띠와 좁은 띠로 빔 평면성과 조(jaw) 비틀림</div></div>
+      <div class="tomo-item"><div class="tomo-name">Overhead Laser Position</div><div class="tomo-desc">핀 자국 대비 빔 위치(IEC Y · X)와 회전</div></div>
+      <div class="tomo-item"><div class="tomo-name">MLC Twist · Center of Rotation</div><div class="tomo-desc">MLC 중심 오프셋과 비틀림 각도</div></div>
+      <div class="tomo-item"><div class="tomo-name">Field Center vs. Jaw Setting</div><div class="tomo-desc">조 설정 3가지의 조사야 중심이 한 곳에 모이는지</div></div>
+      <div class="tomo-item"><div class="tomo-name">Couch Translation per Rotation</div><div class="tomo-desc">갠트리 한 바퀴당 카우치 이동 간격</div></div>
+      <div class="tomo-item"><div class="tomo-name">Static Gantry Angle</div><div class="tomo-desc">빔마다 측정 각도를 계획 각도와 비교</div></div>
+      <div class="tomo-item"><div class="tomo-name">Helical Gantry Angle</div><div class="tomo-desc">나선 조사 필름 2장으로 0 · 120 · 240° 각도</div></div>
+      <div class="tomo-item"><div class="tomo-name">Couch Speed Uniformity</div><div class="tomo-desc">카우치 속도 균일도. 선량으로 바꾼 영상만 판정</div></div>
+      <div class="tomo-item"><div class="tomo-name">Interrupted Treatment</div><div class="tomo-desc">중단 후 재개한 조사와 연속 조사의 중심 선량 비교</div></div>
+      <div class="tomo-item"><div class="tomo-name">IGRT Alignment</div><div class="tomo-desc">영상 정렬 후 필름으로 끝단(end-to-end) 위치 확인</div></div>
+    </div>
+    <div class="sec-label" style="margin-top:5.5mm;">필름 QA 흐름</div>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-icon"><svg class="ic"><use href="#i-film"/></svg></div>
+        <div class="flow-title">필름 스캔</div>
+        <div class="flow-desc">EBT 필름을 48비트 TIF로 스캔</div>
+      </div>
+      <div class="flow-arrow">➔</div>
+      <div class="flow-step">
+        <div class="flow-icon"><svg class="ic"><use href="#i-ruler"/></svg></div>
+        <div class="flow-title">Film Calibration</div>
+        <div class="flow-desc">픽셀 크기 · OD 웨지 · 선량 보정 곡선(.CAL)</div>
+      </div>
+      <div class="flow-arrow">➔</div>
+      <div class="flow-step">
+        <div class="flow-icon" style="color:var(--accent-gold)"><svg class="ic"><use href="#i-doc"/></svg></div>
+        <div class="flow-title" style="color:var(--accent-blue)">TG-148 창에서 판정</div>
+        <div class="flow-desc">핀 자국 기준 정렬, 화면과 PDF에 같은 판정</div>
+      </div>
+    </div>
+    <div class="purpose"><b>기본 허용치</b> &nbsp;TG-148을 인용한 논문과 발표의 값을 기본값으로 넣었습니다. 병원 기준에 맞춰 창마다 바꿀 수 있습니다. 영상 품질은 Image QA의 <b>Tomotherapy Cheese</b> 팬텀(재질 · 해상도 · 잡음 · 균일도)으로 따로 점검합니다.</div>
+  </div>
+  <div class="bot-bar"><span class="bot-left">DosiMachine — DosiCare</span><span class="bot-right">5 · 10</span></div>
+</div>
+
+<!-- PAGE 6 · FEATURES 1 -->
 <div class="page">
   <div class="top-bar">
     <img class="top-bar-logo" src="image/dosicare2.png" alt="DosiCare">
@@ -385,7 +445,7 @@
   <div class="body-wrap">
     <div class="sec-label">전체 기능 상세 안내 ①</div>
     <div class="gold-line"></div>
-    <div class="sec-title"><img src="image/dosimachine_logo.png" alt="DosiMachine"><span class="hi">기능 명세서 (QA)</span></div>
+    <div class="sec-title"><img src="image/dosimachine_logo.png" alt="DosiMachine"><span class="hi">기능 명세서 (Machine · Device QA)</span></div>
     <div class="feat-cols" style="margin-top:2mm;">
       <div class="feat-col">
         <div class="feat-card">
@@ -404,44 +464,42 @@
             <li><b>Offset Output:</b> 갠트리 4각도, 중심과 상하좌우 5점의 출력 변화 비교</li>
             <li><b>EPID Output / Wedge Factor:</b> 출력 상대 변화와 웨지 계수 추적 (TG-142 월간 항목)</li>
             <li><b>3D EPID PDD:</b> 깊이별 EPID 영상으로 PDD 재구성, 기준 PDD로 교정</li>
+            <li><b>TG-148 (TomoTherapy):</b> 필름 시험 10종 (5쪽 참조)</li>
           </ul>
         </div>
       </div>
       <div class="feat-col">
         <div class="feat-card">
-          <div class="feat-head"><svg class="ic"><use href="#i-link"/></svg>Device QA (측정 장비 · 로그)</div>
+          <div class="feat-head"><svg class="ic"><use href="#i-bars"/></svg>MLC QA (7종)</div>
+          <ul class="feat-list">
+            <div class="feat-group">VARIAN</div>
+            <li><b>RapidArc Test 0.1 · 0.2 · 1.1 · 1.2:</b> 갠트리별 균일도와 피켓 기준 4가지</li>
+            <li><b>RapidArc Test 2 · 3:</b> 선량률 · 갠트리 속도, 리프 속도</li>
+            <li><b>EPID Leaf Speed:</b> 리프별 속도 지도와 합격·불합격 지도 (Varian · Elekta)</li>
+            <li><b>MLC Transmission (TG-50):</b> 닫힌 MLC의 리프 사이 · 리프 가운데 투과</li>
+            <div class="feat-group">ELEKTA</div>
+            <li><b>Hancock Test (2장 · 4장):</b> 리프 가장자리 위치</li>
+            <li><b>Hancock Test with Backup Jaws:</b> 백업 조 위치와 처짐</li>
+          </ul>
+        </div>
+        <div class="feat-card">
+          <div class="feat-head"><svg class="ic"><use href="#i-link"/></svg>Device QA (측정 장비 · 로그 · 필름)</div>
           <ul class="feat-list">
             <li><b>MyQA Daily QA:</b> IBA MyQA 일일 기록 (.db, .csv)</li>
             <li><b>BeamCheck (RayDose):</b> 일일 기록 (.db, CSV 폴더)</li>
             <li><b>BeamChecker Plus:</b> 일일 기록 (.json, .csv)</li>
             <li><b>Trajectory log QA:</b> 축별 오차를 날짜별 그래프로 확인</li>
             <li><b>DosiCare Trajectory Analyzer:</b> 로그를 환자·날짜·플랜별로 묶어 추세와 경고 확인, 새 파일 감시</li>
-          </ul>
-        </div>
-        <div class="feat-card">
-          <div class="feat-head"><svg class="ic"><use href="#i-image"/></svg>Image QA (영상 팬텀 10종)</div>
-          <ul class="feat-list">
-            <div class="feat-group">CT · CBCT</div>
-            <li><b>Catphan:</b> CTP404 · CTP486 · CTP515 · CTP528</li>
-            <li><b>ACR CT:</b> 모듈 1–4</li>
-            <li><b>Gammex 467 · CIRS 062:</b> 플러그별 CT 값</li>
-            <li><b>Tomotherapy Cheese:</b> 재질, 해상도, 잡음·균일도</li>
-            <div class="feat-group">EPID</div>
-            <li><b>PTW EPID QC:</b> 대조도, 해상도, 균일도</li>
-            <li><b>Las Vegas:</b> 대조도·해상도 칸</li>
-            <li><b>RIT EPID:</b> 잡음, 중심</li>
-            <div class="feat-group">KV IMAGING</div>
-            <li><b>IBA Primus L:</b> CNR, MTF, 기하, 균일도</li>
-            <li><b>Leeds TOR18:</b> CNR, 원판, 막대</li>
+            <li><b>Film Calibration:</b> 스캐너 픽셀 크기, OD 스텝 웨지, 선량 보정 곡선(.CAL), 선량 지도</li>
           </ul>
         </div>
       </div>
     </div>
   </div>
-  <div class="bot-bar"><span class="bot-left">DosiMachine — DosiCare</span><span class="bot-right">5 · 8</span></div>
+  <div class="bot-bar"><span class="bot-left">DosiMachine — DosiCare</span><span class="bot-right">6 · 10</span></div>
 </div>
 
-<!-- PAGE 6 · FEATURES 2 -->
+<!-- PAGE 7 · FEATURES 2 (IMAGE QA) -->
 <div class="page">
   <div class="top-bar">
     <img class="top-bar-logo" src="image/dosicare2.png" alt="DosiCare">
@@ -450,34 +508,91 @@
   <div class="body-wrap">
     <div class="sec-label">전체 기능 상세 안내 ②</div>
     <div class="gold-line"></div>
-    <div class="sec-title"><img src="image/dosimachine_logo.png" alt="DosiMachine"><span class="hi">기능 명세서 (검토 · 데이터)</span></div>
+    <div class="sec-title"><img src="image/dosimachine_logo.png" alt="DosiMachine"><span class="hi">기능 명세서 (Image QA 22종)</span></div>
     <div class="feat-cols" style="margin-top:2mm;">
       <div class="feat-col">
         <div class="feat-card">
-          <div class="feat-head"><svg class="ic"><use href="#i-layers"/></svg>Plan View (플랜 검토)</div>
+          <div class="feat-head"><svg class="ic"><use href="#i-image"/></svg>CT · CBCT · MR</div>
           <ul class="feat-list">
-            <li><b>3면 뷰어:</b> DICOM CT, RT Dose, RT Structure 겹쳐 보기</li>
-            <li><b>Isodose · Colorwash:</b> 선량 분포 표시 (cGy, Gy, %)</li>
-            <li><b>DVH · 선량 통계:</b> 구조물별 DVH, Dmax · Dmean · Dmin</li>
-            <li><b>Plan Check:</b> 선량 제약, 구조물, 플랜 조건, 충돌 점검과 PDF 리포트</li>
-            <li><b>Eclipse 계산:</b> Eclipse가 계산한 선량을 받아 비교 (ESAPI 환경 필요)</li>
-            <li><b>로그 선량 재구성:</b> Trajectory Log 기반 재계산, 감마·선량차·DVH 비교</li>
-            <li><b>CBCT 조직변화 선량:</b> 그날 CBCT 기준 선량 비교 (병원 Eclipse 환경 검증 진행 중)</li>
-          </ul>
-        </div>
-        <div class="feat-card">
-          <div class="feat-head"><svg class="ic"><use href="#i-doc"/></svg>Reports (리포트 · 분석)</div>
-          <ul class="feat-list">
-            <li><b>Profile · PDD Report:</b> Flatness, Symmetry, Penumbra, R50, Qi 등 곡선 분석 PDF</li>
-            <li><b>Total Report:</b> 여러 PDF를 한 권으로 합치기</li>
-            <li><b>Period Report:</b> 기간별 리포트 보기, 절차서 자동 채움</li>
-            <li><b>QA Trend &amp; SPC:</b> 추세와 관리도</li>
-            <li><b>DosiReport:</b> 병원 Excel·Word 점검표 칸 채우기</li>
-            <li><b>AI Consult:</b> 리포트 폴더를 AI에게 묻기 (참고용)</li>
+            <div class="feat-group">CT · CBCT</div>
+            <li><b>Catphan:</b> CTP404 · CTP486 · CTP515 · CTP528</li>
+            <li><b>XVI Catphan:</b> 저대조, 해상도, 균일도 (Elekta XVI)</li>
+            <li><b>ACR CT:</b> 모듈 1–4</li>
+            <li><b>CT Water:</b> 중심과 가장자리 균일도</li>
+            <li><b>GE QA Phantom:</b> 대조도, 저대조, 잡음·균일도</li>
+            <li><b>Siemens OBI:</b> 기하, 균일도, 해상도, 대조도</li>
+            <li><b>Gammex 467 · CIRS 062:</b> 플러그별 CT 값</li>
+            <li><b>Tomotherapy Cheese:</b> 재질, 해상도, 잡음·균일도</li>
+            <li><b>Leeds Dental (SedentexCT IQ):</b> 균일도, 기하, 대조도, 해상도</li>
+            <div class="feat-group">MR</div>
+            <li><b>ACR Large MR:</b> 슬라이스 8장 — 길이, 두께, 영상 균일도(PIU), 고스트, 저대조</li>
+            <li><b>ACR Small MR:</b> 작은 팬텀 슬라이스 분석</li>
           </ul>
         </div>
       </div>
       <div class="feat-col">
+        <div class="feat-card">
+          <div class="feat-head"><svg class="ic"><use href="#i-layers"/></svg>EPID · kV · IGRT</div>
+          <ul class="feat-list">
+            <div class="feat-group">EPID</div>
+            <li><b>PTW EPID QC:</b> 대조도, 해상도, 균일도</li>
+            <li><b>QC-3:</b> CNR, 잡음, 막대 변조(해상도)</li>
+            <li><b>Las Vegas:</b> 대조도·해상도 칸</li>
+            <li><b>EPID QA Phantom:</b> 잡음, 중심</li>
+            <div class="feat-group">KV IMAGING</div>
+            <li><b>IBA Primus L:</b> CNR, MTF, 기하, 균일도</li>
+            <li><b>PTW NORMI 4:</b> 원판 대조도, 막대 해상도</li>
+            <li><b>Leeds TOR18:</b> CNR, 원판, 막대</li>
+            <li><b>QCkV-1:</b> CNR, 잡음, 막대 변조</li>
+            <div class="feat-group">IGRT</div>
+            <li><b>Isocube Test 1–4:</b> kV-MV 일치, CBCT, kV 조사야, MV 방사선-광조사야 일치</li>
+            <li><b>Isocube 6 DOF Couch:</b> 6축 카우치 보정 확인</li>
+            <li><b>PentaGuide Test 1 · 2:</b> DRR-MV-kV 일치, CT-CBCT 일치</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="hl-box" style="margin-top:6mm;">
+      <div class="hl-title">✦ Image QA 분석 원칙</div>
+      <ul class="hl-list">
+        <li><span><b>영상에서 직접 측정:</b> 대조도, 해상도, 균일도, 잡음을 고정값이 아니라 불러온 영상에서 매번 잽니다.</span></li>
+        <li><span><b>참조 결과와 대조:</b> 대부분의 팬텀은 참조 프로그램의 데모 영상·리포트와 값을 맞춰 보며 만들었습니다.</span></li>
+        <li><span><b>IGRT는 축별 mm:</b> Isocube · PentaGuide 시험은 중심 차이를 축별 mm 값으로 보여 줍니다.</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="bot-bar"><span class="bot-left">DosiMachine — DosiCare</span><span class="bot-right">7 · 10</span></div>
+</div>
+
+<!-- PAGE 8 · FEATURES 3 -->
+<div class="page">
+  <div class="top-bar">
+    <img class="top-bar-logo" src="image/dosicare2.png" alt="DosiCare">
+    <span class="top-bar-label"><span class="top-bar-dot"></span>Key Features Specification<span class="top-bar-dot"></span></span>
+  </div>
+  <div class="body-wrap">
+    <div class="sec-label">전체 기능 상세 안내 ③</div>
+    <div class="gold-line"></div>
+    <div class="sec-title"><img src="image/dosimachine_logo.png" alt="DosiMachine"><span class="hi">기능 명세서 (리포트 · 데이터)</span></div>
+    <div class="feat-cols" style="margin-top:2mm;align-items:stretch;">
+        <div class="feat-card">
+          <div class="feat-head"><svg class="ic"><use href="#i-doc"/></svg>Reports (리포트)</div>
+          <ul class="feat-list">
+            <li><b>QA 창별 PDF:</b> 창마다 결과를 PDF 리포트로 저장</li>
+            <li><b>Profile · PDD Report:</b> Flatness, Symmetry, Penumbra, R50, Qi 등 곡선 분석 PDF</li>
+            <li><b>Total Report:</b> 여러 PDF를 한 권으로 합치기</li>
+            <li><b>Period Report:</b> 기간별 리포트 보기, 절차서를 리포트 값으로 채우기 (빈 항목은 직접 입력)</li>
+          </ul>
+        </div>
+        <div class="feat-card">
+          <div class="feat-head"><svg class="ic"><use href="#i-layers"/></svg>Trend · 점검표 · AI</div>
+          <ul class="feat-list">
+            <li><b>QA Trend &amp; SPC:</b> 장비·QA 종류·지표별 추세와 관리 한계. 허용치 안이어도 평소 범위를 벗어난 기록을 목록으로 표시</li>
+            <li><b>DosiReport:</b> QA 리포트 값을 병원 Excel·Word 점검표 칸에 넣기. 적용 전 미리 보기, Excel에서는 칸마다 출처 PDF 링크</li>
+            <li><b>AI Consult:</b> 리포트 폴더를 AI에게 묻기. Gemini, Claude, OpenAI 계열, Ollama, ChatGPT·Claude 에이전트 중 선택. 답은 참고용이며, 클라우드 엔진은 리포트 내용이 해당 회사로 전송됨</li>
+            <li><b>질문 / 맞춤 수정 (Claude):</b> 프로그램에 대해 묻기, 글로 요청해 프로그램 고치기. 수정 전 백업, 유지·버리기 선택, 되돌리기. 소스 설치본 전용이며, 프로그램 파일 내용이 Anthropic으로 전송됨</li>
+          </ul>
+        </div>
         <div class="feat-card">
           <div class="feat-head"><svg class="ic"><use href="#i-chart"/></svg>Data Handling (곡선 가공)</div>
           <ul class="feat-list">
@@ -491,7 +606,7 @@
           </ul>
         </div>
         <div class="feat-card">
-          <div class="feat-head"><svg class="ic"><use href="#i-tool"/></svg>Tools (보조 도구)</div>
+          <div class="feat-head"><svg class="ic"><use href="#i-tool"/></svg>Tools · 설정 (보조 도구)</div>
           <ul class="feat-list">
             <li><b>Invert Color · Image Rotate:</b> 명암 반전, 영상 회전</li>
             <li><b>Dicom Composite:</b> 여러 영상의 배경을 빼고 합성</li>
@@ -499,16 +614,16 @@
             <li><b>Gantry · Collimator Angle Cal:</b> 영상으로 각도 오차 측정</li>
             <li><b>Profile / PDD Comparison:</b> 곡선 두 개를 겹쳐 지표별 차이 비교</li>
             <li><b>Save Profile to ASC · Move PDD Data:</b> .asc 저장, 깊이 방향 이동</li>
-            <li><b>RTPS Transfer:</b> 곡선을 IBA 형식 .asc로 내보내기</li>
+            <li><b>RTPS Transfer:</b> 광자선 곡선을 TPS별 파일 형식으로 내보내기 (전자선·웨지 제외)</li>
+            <li><b>입력 폴더 설정:</b> QA 창별 시작 폴더 지정, 분석한 원본을 Backup 폴더로 옮기기(선택)</li>
           </ul>
         </div>
-      </div>
     </div>
   </div>
-  <div class="bot-bar"><span class="bot-left">DosiMachine — DosiCare</span><span class="bot-right">6 · 8</span></div>
+  <div class="bot-bar"><span class="bot-left">DosiMachine — DosiCare</span><span class="bot-right">8 · 10</span></div>
 </div>
 
-<!-- PAGE 7 · SPECIFICATIONS -->
+<!-- PAGE 9 · SPECIFICATIONS -->
 <div class="page">
   <div class="top-bar">
     <img class="top-bar-logo" src="image/dosicare2.png" alt="DosiCare">
@@ -526,9 +641,10 @@
         <tr><td><strong>기록 저장</strong></td><td>리포트와 측정 기록을 지정한 폴더에 파일로 저장 (PDF, JSON, CSV)</td></tr>
         <tr><td><strong>보고서 출력</strong></td><td>PDF 리포트, CSV 내보내기, 병원 Excel·Word 점검표 채우기</td></tr>
         <tr><td><strong>화면 언어</strong></td><td>한국어 · 영어 함께 표기 (메뉴와 QA 용어는 영어)</td></tr>
-        <tr><td><strong>읽는 파일</strong></td><td>DICOM, TIF, IBA .opab · .asc, PTW .mcc, CSV, MPC 결과 폴더, Trajectory Log(.bin)</td></tr>
-        <tr><td><strong>핵심 연동 장비</strong></td><td>IBA Blue Phantom, PTW, MyQA, BeamCheck, BeamChecker Plus, Varian MPC, PTW QuickCheck(Linac QA HUB)</td></tr>
-        <tr><td><strong>별도 필요 환경</strong></td><td>.opab 읽기: IBA 구성요소 · Eclipse 연동: 병원 Eclipse(ESAPI) · AI Consult: 엔진별 API 키 또는 로그인 (Ollama는 PC 내 실행)</td></tr>
+        <tr><td><strong>읽는 파일</strong></td><td>DICOM(CT · CBCT · MR · EPID), 필름 스캔 TIF(48비트), 필름 보정 .CAL, IBA .opab · .asc, PTW .mcc, SNC .snctxt, CSV, MPC 결과 폴더, Trajectory Log(.bin)</td></tr>
+        <tr><td><strong>대상 치료기</strong></td><td>Varian C-arm · Halcyon, Elekta(MLC · XVI 관련 시험), TomoTherapy(TG-148 시험)</td></tr>
+        <tr><td><strong>핵심 연동 장비</strong></td><td>IBA Blue Phantom, PTW, Sun Nuclear 3D SCANNER, MyQA, BeamCheck, BeamChecker Plus, Varian MPC, PTW QuickCheck(Linac QA HUB)</td></tr>
+        <tr><td><strong>별도 필요 환경</strong></td><td>.opab 읽기: IBA 구성요소 · AI Consult: 엔진별 API 키 또는 로그인 (Ollama는 PC 내 실행) · 질문 / 맞춤 수정: 소스 설치본, Claude Code 설치·로그인</td></tr>
         <tr><td><strong>공급 형태</strong></td><td>독립 설치 패키지(Setup File) 및 최신 규정 맞춤형 무상 업데이트 지원</td></tr>
       </tbody>
     </table>
@@ -537,13 +653,13 @@
       <div class="flow-step">
         <div class="flow-icon"><svg class="ic"><use href="#i-folder"/></svg></div>
         <div class="flow-title">데이터 불러오기</div>
-        <div class="flow-desc">EPID·CT 영상, 측정 장비 파일, MPC 폴더, Trajectory Log, 플랜 DICOM</div>
+        <div class="flow-desc">EPID·CT·MR 영상, 필름 스캔, 측정 장비 파일, MPC 폴더, Trajectory Log</div>
       </div>
       <div class="flow-arrow">➔</div>
       <div class="flow-step">
         <div class="flow-icon"><svg class="ic"><use href="#i-gear"/></svg></div>
         <div class="flow-title">분석 및 판정</div>
-        <div class="flow-desc">장비별 허용치(TG-142)로 판정, 못 잰 값은 따로 표시</div>
+        <div class="flow-desc">장비별 허용치(TG-142 · TG-148)로 판정, 못 잰 값은 따로 표시</div>
       </div>
       <div class="flow-arrow">➔</div>
       <div class="flow-step">
@@ -552,12 +668,13 @@
         <div class="flow-desc">PDF 리포트 저장, 추세 확인, 병원 점검표 칸 채우기</div>
       </div>
     </div>
-    <div class="purpose"><b>사용 목적</b> &nbsp;DosiMachine은 장비 QA와 치료계획 검증을 돕는 QA 도구입니다. 치료계획을 만들거나 환자 선량을 결정하지 않으며, 합격·불합격의 최종 판단은 의학물리사가 합니다.</div>
+    <div class="purpose"><b>사용 목적</b> &nbsp;DosiMachine은 장비 QA를 돕는 QA 도구입니다. 치료에 쓸 플랜을 만들거나 고치지 않고, 환자 선량을 결정하지 않습니다. 합격·불합격의 최종 판단은 의학물리사가 합니다.</div>
   </div>
-  <div class="bot-bar"><span class="bot-left">DosiMachine — DosiCare</span><span class="bot-right">7 · 8</span></div>
+  <div class="bot-bar"><span class="bot-left">DosiMachine — DosiCare</span><span class="bot-right">9 · 10</span></div>
 </div>
 
-<!-- PAGE 8 · CONTACT -->
+<!-- PAGE 10 · CONTACT -->
+
 <div class="page">
   <div class="top-bar">
     <img class="top-bar-logo" src="image/dosicare2.png" alt="DosiCare">
@@ -576,8 +693,8 @@
       </div>
       <div class="card" style="padding:5mm 5mm 5mm 6.5mm;">
         <div class="card-icon" style="font-size:15pt;margin-bottom:2mm;"><svg class="ic"><use href="#i-globe"/></svg></div>
-        <div class="card-title" style="font-size:9.5pt;margin-bottom:1.5mm;">보안 네트워크 연동</div>
-        <div class="card-desc" style="font-size:8.2pt;line-height:1.6;">각 병원의 고유한 내부망 환경과 DB 연동 사양에 맞춰 안정적인 네트워크 셋업을 제공합니다.</div>
+        <div class="card-title" style="font-size:9.5pt;margin-bottom:1.5mm;">내부망 환경 운영</div>
+        <div class="card-desc" style="font-size:8.2pt;line-height:1.6;">클라우드 AI 기능을 빼면 인터넷 없이 동작하며, 데이터베이스 서버 없이 결과를 지정 폴더에 파일로 저장합니다.</div>
       </div>
       <div class="card" style="padding:5mm 5mm 5mm 6.5mm;">
         <div class="card-icon" style="font-size:15pt;margin-bottom:2mm;"><svg class="ic"><use href="#i-person"/></svg></div>
@@ -613,7 +730,7 @@
     </div>
     <div class="p6-copy">© 2026 DosiCare. All rights reserved.<br>본 제품은 지속적인 연구개발을 통해 기능이 향상될 수 있습니다.</div>
   </div>
-  <div class="bot-bar"><span class="bot-left">DosiCare · Expertise &amp; Support</span><span class="bot-right">8 · 8</span></div>
+  <div class="bot-bar"><span class="bot-left">DosiCare · Expertise &amp; Support</span><span class="bot-right">10 · 10</span></div>
 </div>
 
 </body>
