@@ -79,6 +79,7 @@
 .tour-p-row em { flex: none; font-style: normal; font-size: 12px; color: #5B6B80; }
 .tour-p-row.off { cursor: default; opacity: .5; }
 .tour-p-row.off:hover { background: #fff; border-color: #DCE3EC; }
+@media (max-height: 840px) { .tour-p-row { margin-top: 4px; padding: 6px 12px; } }   /* ten chapters without scrolling on a 768-high screen */
 
 .tour-end-card { width: min(400px, calc(90vw / var(--ts, 1))); padding: 20px; text-align: center; }
 .tour-end-t { font-size: 17px; font-weight: 800; }

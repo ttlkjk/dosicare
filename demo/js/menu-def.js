@@ -88,7 +88,8 @@
       L('Portal Dosimetry QA Report (QAReportScript_v15)', { action: 'live:pdqa' }),
     ] },
     // About: the original's clickable feature list (js/windows/about.js, baked from main.py by bake/bake_about.py)
-    { label: 'Help', items: [L('About', { action: 'live:about' }), S, L('Demo Status')] },
+    { label: 'Help', items: [L('About', { action: 'live:about' }), S, L('Demo Status'), S,
+      L('질문 / 맞춤 수정 (Claude)', { action: 'live:customedit' }), S, L('사용 설명서', { action: 'live:manual' })] },
   ];
   function menuPath(...labels) { return labels.join(' > '); }
   function menuLeaves() {

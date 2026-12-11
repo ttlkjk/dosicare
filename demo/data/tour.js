@@ -332,7 +332,35 @@ window.DM_DATA.tour = { chapters: [
       { id: 'ai-ac-5', say: 'AI가 리포트 폴더를 읽습니다. 실제로는 몇 분 걸리고, 시연은 빠르게 보여 줍니다.', do: { step: 5 } },
       { id: 'ai-ac-6', say: '점검표에 넣을 값과 넣지 못한 이유를 담은 PDF가 만들어집니다.', do: { step: 6 } },
       { id: 'ai-ac-7', say: '만들어진 PDF를 열어 확인합니다. AI의 답은 참고용입니다.', do: { step: 7 } },
-      { id: 'ai-ac-8', say: 'DosiMachine Tour는 여기까지입니다. 이제 메뉴를 직접 눌러 보세요.', do: { close: true } },
+    ] },
+  ] },
+
+  { id: 'help', title: '사용 설명서 · 질문 / 맞춤 수정', desc: '설명서와 결과물 찾기, Claude에게 묻고 고치기', minutes: 2, scenes: [
+    { id: 'help-man', lines: [
+      { id: 'help-man-1', say: '사용 설명서는 Help 메뉴에 있습니다.', speak: '사용 설명서는 헬프 메뉴에 있습니다.', do: { click: 'Help > 사용 설명서' } },
+      { id: 'help-man-2', say: '왼쪽 목차에서 고르면 준비물부터 누르는 순서까지 차례로 나옵니다.', do: { press: '.mn-toc a[data-go="s4-2"]' } },
+      { id: 'help-man-3', say: '주의할 점과 아직 확인하지 못한 것도 숨기지 않고 적었습니다.', do: { press: '.mn-toc a[data-go="s2-1"]' } },
+      { id: 'help-man-4', say: '이 데모에는 네 개 장만 열려 있습니다. 나머지는 설치본의 설명서에 있습니다.', do: { point: '.mn-toc a[data-go="ch3"]' } },
+    ] },
+    { id: 'help-files', lines: [
+      { id: 'help-files-1', say: '설명서 안에서 만들어 둔 리포트도 찾을 수 있습니다.', do: { click: 'Help > 사용 설명서' } },
+      { id: 'help-files-2', say: '결과물 찾기를 누릅니다. 여기 보이는 파일은 모두 예시입니다.', do: { press: '.mn-tabs button[data-tab="files"]' } },
+      { id: 'help-files-3', say: '기간을 누르거나 달력에서 날짜를 끌면 그때 생긴 파일만 모입니다.', do: { press: '.mn-days button[data-days="30"]' } },
+      { id: 'help-files-4', say: '파일을 누르면 오른쪽에 바로 보입니다. 보기만 하고 파일을 바꾸지 않습니다.', do: { press: '.mn-flist tbody tr[data-name^="Starshot"]' } },
+    ] },
+    { id: 'help-ask', lines: [
+      { id: 'help-ask-1', say: '질문 / 맞춤 수정은 Claude에게 묻거나 고쳐 달라고 하는 창입니다. 미리 만든 시연입니다.', speak: '질문, 맞춤 수정은 클로드에게 묻거나 고쳐 달라고 하는 창입니다. 미리 만든 시연입니다.', do: { click: 'Help > 질문 / 맞춤 수정 (Claude)' } },
+      { id: 'help-ask-2', say: '소스 설치본에서만 됩니다. 요청 글과 프로그램 파일 내용이 Anthropic으로 전송됩니다.', speak: '소스 설치본에서만 됩니다. 요청 글과 프로그램 파일 내용이 앤트로픽으로 전송됩니다.', do: { point: '.ce-strip' } },
+      { id: 'help-ask-3', say: '쓰는 법을 물으면 답해 줍니다. 질문하기는 코드를 바꾸지 않습니다.', do: { step: 1 } },
+      { id: 'help-ask-4', say: '받은 답은 설명서에 넣어 둘 수 있습니다.', do: { step: 2 } },
+      { id: 'help-ask-5', say: '설명서의 내 질문 모음에 쌓여서 나중에 다시 볼 수 있습니다.', do: { step: 3 } },
+      { id: 'help-ask-6', say: '이번에는 수정입니다. 메뉴 순서를 바꿔 달라고 적고 수정하기를 누릅니다.', do: { step: 4 } },
+      { id: 'help-ask-7', say: '어느 줄이 바뀌었는지 먼저 봅니다. 초록은 넣은 줄, 빨강은 뺀 줄입니다.', do: { step: 5 } },
+      { id: 'help-ask-8', say: '유지할지 버릴지는 사람이 정합니다. 정해 둔 계산 파일은 고치기 전에 한 번 더 묻습니다.', do: { step: 6 } },
+      { id: 'help-ask-9', say: '앱을 다시 켜면 바뀐 메뉴가 나옵니다.', do: { step: 7 } },
+      { id: 'help-ask-10', say: '마음에 들지 않으면 마지막 수정을 되돌립니다.', do: { step: 8 } },
+      { id: 'help-ask-11', say: '고친 뒤 화면과 계산이 맞는지는 쓰는 사람이 확인해야 합니다.' },
+      { id: 'help-ask-12', say: 'DosiMachine Tour는 여기까지입니다. 이제 메뉴를 직접 눌러 보세요.', do: { close: true } },
     ] },
   ] },
 ] };

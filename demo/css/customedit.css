@@ -1,0 +1,71 @@
+/* Help > 질문 / 맞춤 수정 (Claude) replica (js/windows/customedit.js). Colours from DosiMachine custom_edit_window.py. */
+.ce-app { position: absolute; inset: 0; display: flex; flex-direction: column; background: #F4F4F4; color: #1E293B; font: 15px/1.55 "Malgun Gothic", "Segoe UI", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+.ce-app p { margin: 0 0 8px; }
+.ce-head { flex: none; display: flex; align-items: baseline; gap: 18px; padding: 12px 20px; background: #1B5B85; color: #fff; }
+.ce-head b { font-size: 20px; }
+.ce-head span { font-size: 14px; color: #D6E8F5; }
+.ce-bar { flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 16px; background: #D6E8F5; color: #1B4F72; border-bottom: 3px solid #1B5B85; }
+.ce-app .fill { flex: 1; }
+.ce-combo { display: inline-block; min-width: 110px; padding: 3px 26px 3px 8px; border: 1px solid #94A3B8; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2364748B'/%3E%3C/svg%3E") no-repeat right 8px center/10px; color: #1E293B; }
+.ce-btn { padding: 6px 14px; border: 1px solid #94A3B8; border-radius: 3px; background: #fff; color: #1E293B; font: 15px "Malgun Gothic", sans-serif; white-space: nowrap; cursor: default; }
+.ce-btn.primary { background: #1B5B85; border-color: #1B5B85; color: #fff; font-weight: 700; }
+.ce-btn.hot { background: #2A78A8; border-color: #2A78A8; color: #fff; }
+.ce-btn.off { color: #94A3B8; }
+.ce-strip { flex: none; display: flex; gap: 18px; align-items: baseline; padding: 8px 20px; background: #FFF7E8; border-bottom: 1px solid #F0C36D; color: #7A4B00; font-size: 14px; }
+.ce-strip.hit { animation: ce-hit 1s ease-out; }
+@keyframes ce-hit { from { background: #F5B942; } }
+.ce-main { flex: 1; min-height: 0; display: flex; gap: 16px; padding: 14px 16px; }
+.ce-left { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ce-right { flex: none; width: 480px; display: flex; flex-direction: column; }
+.ce-label { font-weight: 700; color: #1B5B85; margin-bottom: 4px; }
+.ce-talk { flex: 1; min-height: 0; overflow-y: auto; background: #fff; border: 1px solid #CBD5E1; padding: 10px 0; }
+.ce-msg { padding: 8px 18px; }
+.ce-msg > b { display: block; }
+.ce-msg ol, .ce-msg ul, .ce-md ul { margin: 4px 0; padding-left: 24px; }
+.ce-msg li { margin: 3px 0; }
+.ce-msg code, .ce-md code { font-family: Consolas, "D2Coding", "Malgun Gothic", monospace; font-size: 14px; color: #1B4F72; background: #EEF2F7; padding: 0 4px; border-radius: 3px; }
+.ce-msg.me { background: #EEF5FB; }
+.ce-msg.me > b { color: #1B5B85; }
+.ce-msg.ai > b { color: #0F766E; }
+.ce-msg.note { color: #64748B; }
+.ce-progress { flex: none; height: 28px; line-height: 28px; color: #64748B; }
+.ce-input { flex: none; height: 118px; padding: 8px 10px; background: #fff; border: 1px solid #94A3B8; margin-bottom: 10px; }
+.ce-row { flex: none; display: flex; align-items: center; gap: 8px; }
+.ce-hint { color: #64748B; font-size: 13px; }
+.ce-hist { flex: none; height: 100px; background: #fff; border: 1px solid #CBD5E1; margin-bottom: 10px; }
+.ce-hist div { padding: 4px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ce-hist .on { background: #0A64C8; color: #fff; }
+.ce-detail { flex: 1; min-height: 0; padding: 10px 12px; background: #fff; border: 1px solid #CBD5E1; margin-bottom: 10px; white-space: pre-wrap; color: #475569; }
+/* the walkthrough's step card: above this window's bottom-right buttons and the caption that points at them */
+.ce-app > .dr-steps { bottom: 140px; right: 26px; }
+/* the Tour's caption bar lies over the bottom of the window: keep the buttons above it */
+body:has(.tour-bar.on) .ce-main { padding-bottom: 120px; }
+body:has(.tour-bar.on) .ce-app > .dr-steps { bottom: 246px; }
+
+.ce-over { position: absolute; inset: 0; z-index: 40; display: none; align-items: center; justify-content: center; background: rgba(15,23,42,.28); }
+.ce-over.on { display: flex; }
+.ce-over.dark { background: #0F172A; }
+.ce-boot { color: #D6E8F5; font-size: 22px; }
+.ce-dlg, .ce-manual, .ce-appwin { background: #F4F4F4; border: 1px solid #64748B; box-shadow: 0 12px 40px rgba(0,0,0,.35); }
+.ce-dlg-t { height: 32px; line-height: 32px; padding: 0 12px; background: #fff; font-size: 13px; border-bottom: 1px solid #E2E8F0; }
+.ce-dlg-b { padding: 18px 22px 6px; }
+.ce-dlg-b > b { display: block; color: #1B5B85; margin: 4px 0; }
+.ce-dlg-b .ce-md { background: #fff; border: 1px solid #CBD5E1; padding: 10px 14px; margin-bottom: 12px; }
+.ce-dlg-b .warn { color: #B91C1C; font-weight: 700; }
+.ce-dlg-b .muted { color: #64748B; }
+.ce-field { display: block; background-color: #fff; border: 1px solid #94A3B8; padding: 5px 10px; margin-bottom: 12px; }
+.ce-dlg-f { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 22px 18px; }
+.ce-diff { position: absolute; left: 50%; top: 50%; width: 900px; margin: -190px 0 0 -520px; }
+.ce-code { margin: 14px; padding: 12px; background: #fff; border: 1px solid #CBD5E1; font: 14.5px/1.75 Consolas, "D2Coding", monospace; white-space: pre; overflow: hidden; }
+.ce-code .add { color: #166534; background: #F0FDF4; }
+.ce-code .del { color: #B91C1C; background: #FEF2F2; }
+.ce-manual { width: 1240px; height: 820px; margin-right: 300px; display: flex; flex-direction: column; }
+.ce-manual-b { position: relative; flex: 1; }
+.ce-appwin { width: 1120px; height: 640px; margin-right: 260px; background: #EAF3FA; }
+.ce-mbar { display: flex; background: #fff; font-size: 14px; }
+.ce-mbar span { padding: 5px 12px; }
+.ce-mbar .on { background: #CCE4F7; }
+.ce-menu { position: absolute; margin-left: 152px; width: 340px; padding: 4px 0; background: #fff; border: 1px solid #94A3B8; box-shadow: 3px 3px 8px rgba(0,0,0,.2); font-size: 14px; }
+.ce-menu div { padding: 5px 26px; border-bottom: 1px solid #EEF1F5; }
+.ce-menu .moved { background: #DCFCE7; color: #166534; font-weight: 700; }
+.ce-appnote { margin: 500px 0 0 560px; color: #7A4B00; font-size: 14px; }

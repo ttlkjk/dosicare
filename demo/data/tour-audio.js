@@ -685,8 +685,84 @@ window.DM_DATA.tourAudio = {
 "file": "assets/tour/ai-ac-7.mp3?v=5fe92c657a5e",
 "hash": "5fe92c657a5e"
 },
-"ai-ac-8": {
-"file": "assets/tour/ai-ac-8.mp3?v=e63f2ce63c41",
+"help-man-1": {
+"file": "assets/tour/help-man-1.mp3?v=ebc883f1fc82",
+"hash": "ebc883f1fc82"
+},
+"help-man-2": {
+"file": "assets/tour/help-man-2.mp3?v=d73e51eb2167",
+"hash": "d73e51eb2167"
+},
+"help-man-3": {
+"file": "assets/tour/help-man-3.mp3?v=8bfa57ef041a",
+"hash": "8bfa57ef041a"
+},
+"help-man-4": {
+"file": "assets/tour/help-man-4.mp3?v=1a012dceced1",
+"hash": "1a012dceced1"
+},
+"help-files-1": {
+"file": "assets/tour/help-files-1.mp3?v=ad6bb811629f",
+"hash": "ad6bb811629f"
+},
+"help-files-2": {
+"file": "assets/tour/help-files-2.mp3?v=93ab8efe5369",
+"hash": "93ab8efe5369"
+},
+"help-files-3": {
+"file": "assets/tour/help-files-3.mp3?v=b9eef80bf7a2",
+"hash": "b9eef80bf7a2"
+},
+"help-files-4": {
+"file": "assets/tour/help-files-4.mp3?v=90d210aa53a2",
+"hash": "90d210aa53a2"
+},
+"help-ask-1": {
+"file": "assets/tour/help-ask-1.mp3?v=2780e06873da",
+"hash": "2780e06873da"
+},
+"help-ask-2": {
+"file": "assets/tour/help-ask-2.mp3?v=6aa28ab6c0e9",
+"hash": "6aa28ab6c0e9"
+},
+"help-ask-3": {
+"file": "assets/tour/help-ask-3.mp3?v=e309c4ed427a",
+"hash": "e309c4ed427a"
+},
+"help-ask-4": {
+"file": "assets/tour/help-ask-4.mp3?v=5e5b7ae80252",
+"hash": "5e5b7ae80252"
+},
+"help-ask-5": {
+"file": "assets/tour/help-ask-5.mp3?v=0f817b23bdec",
+"hash": "0f817b23bdec"
+},
+"help-ask-6": {
+"file": "assets/tour/help-ask-6.mp3?v=8b664e97e431",
+"hash": "8b664e97e431"
+},
+"help-ask-7": {
+"file": "assets/tour/help-ask-7.mp3?v=1ae59dc2a459",
+"hash": "1ae59dc2a459"
+},
+"help-ask-8": {
+"file": "assets/tour/help-ask-8.mp3?v=82a00894d814",
+"hash": "82a00894d814"
+},
+"help-ask-9": {
+"file": "assets/tour/help-ask-9.mp3?v=b05f4e245fec",
+"hash": "b05f4e245fec"
+},
+"help-ask-10": {
+"file": "assets/tour/help-ask-10.mp3?v=e59b7548616f",
+"hash": "e59b7548616f"
+},
+"help-ask-11": {
+"file": "assets/tour/help-ask-11.mp3?v=68eee54ae147",
+"hash": "68eee54ae147"
+},
+"help-ask-12": {
+"file": "assets/tour/help-ask-12.mp3?v=e63f2ce63c41",
 "hash": "e63f2ce63c41"
 }
 };
