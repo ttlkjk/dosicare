@@ -3,6 +3,7 @@
   const L = (label, extra) => Object.assign({ label, action: 'screen' }, extra);
   const D = (label) => ({ label, disabled: true });
   const Q = (label, id) => L(label, { action: 'live:iq-' + id });   // Image QA live window
+  const T = (label, id) => L(label, { action: 'live:mq-' + id });   // MLC QA / TG-148 live window
   const sepJoin = (labels) => labels.flatMap((l, i) => (i ? [S, L(l)] : [L(l)]));
   const menuDef = [
     { label: 'File', items: [
@@ -24,7 +25,21 @@
     { label: 'Machine QA', items: [
       L('Field Analysis'), S,
       L('Starshot Analysis', { action: 'live:starshot' }), S,
-      L('Picket Fence Analysis', { action: 'live:pf' }), S,
+      L('Picket Fence Analysis', { action: 'live:pf' }),
+      // MLC QA and TG-148: self-playing windows too (js/windows/imgqa.js, grabs baked by bake/bake_machineqa.py)
+      { label: 'MLC QA', items: [
+        T('EPID Leaf Speed Test', 'leafspeed'), T('Varian RapidArc QA (Test 0.1 / 0.2 / 1.1 / 1.2)', 'rapidarcpf'),
+        T('RapidArc Dose Rate / Gantry Speed / Leaf Speed', 'rapidarcvmat'), T('MLC Transmission (TG-50)', 'transmission'),
+        { label: 'Elekta MLC', items: [
+          T('2 Image Hancock Test', 'hancock2'), T('4 Image Hancock Test', 'hancock4'), T('Hancock Test With Backup Jaws', 'hancockjaws'),
+        ] },
+      ] },
+      { label: 'TG-148 (TomoTherapy)', items: [
+        T('Beam Planarity and Jaw Twist', 'tomojaw'), T('Overhead Laser Position', 'tomolaser'), T('MLC Twist and Center of Rotation', 'tomomlc'),
+        T('Field Center vs. Jaw Setting', 'tomofield'), T('Couch Translation per Gantry Rotation', 'tomocouch'), T('Static Gantry Angle', 'tomostatic'),
+        T('Helical Gantry Angle', 'tomohelical'), T('Couch Speed Uniformity', 'tomospeed'), T('Interrupted Treatment', 'tomointerrupt'),
+        T('IGRT Alignment', 'tomoigrt'), S, T('Film DQA (Registration & Gamma)', 'tomodqa'),
+      ] }, S,
       L('Winston-Lutz Analysis', { action: 'live:wl' }), S,
       L('Calibration(TRS-398)', { action: 'live:trs398' }), S,
       L('Electron TRS-398 Calibration'), S, L('Calibration(TG-51)'), S, L('Machine Log Analysis'), S,

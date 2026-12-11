@@ -45,9 +45,9 @@
       take: '값을 손으로 옮겨 적는 단계가 줄어 → 옮겨 적는 실수도 줄어듭니다.' },
     { t: '정확한 Machine QA', en: 'EPID Machine QA', c: '#1E3A8A', icon: 'target', extra: 'epid',
       h: 'EPID에 최적화된,<br>기본에 충실한 Machine QA',
-      p: 'Machine QA 영상 측정을 모두 <b>EPID</b>로 합니다. 필름을 붙이고 · 현상하고 · 스캔할 필요가 없습니다. 판정은 TG&#8209;142 허용치로, 못 잰 값은 <b>NOT MEASURED</b>로 따로 표시합니다.',
+      p: '기본 영상 시험은 모두 <b>EPID</b>로 잽니다. 필름을 붙이고 현상 · 스캔할 필요가 없습니다. <b>TomoTherapy</b>와 MLC 투과율만 스캔한 필름을 씁니다. 판정은 TG&#8209;142 허용치로, 못 잰 값은 <b>NOT MEASURED</b>로 따로 표시합니다.',
       chips: ['Winston-Lutz', 'Picket Fence', 'Starshot', 'Field Analysis', '출력 · Wedge Factor', '3D EPID PDD', 'Gating QA (호흡동조)'],
-      take: '필름 없이 EPID로 · 못 잰 값은 합격이 아닙니다.' },
+      take: '기본은 EPID로 · 못 잰 값은 합격이 아닙니다.' },
     { t: 'Eclipse · DB 자동 연결', en: 'Eclipse & DB Link', c: '#2563EB', icon: 'db',
       h: '이클립스와 각종 데이터베이스에<br>자동으로 연결',
       p: 'Eclipse의 플랜과 선량을 불러오고, 측정 장비의 데이터베이스에서 기록을 바로 읽습니다. 로그 폴더는 새 파일이 생기면 알아서 읽어 들입니다.',
@@ -78,8 +78,9 @@
       chips: ['장비별 허용치 (TG-142)', '병원 문서 양식 반영', '한국어 · 영어 함께 표기', '인터넷 없이 동작 (클라우드 AI 제외)'],
       take: '병원이 프로그램에 맞추는 대신, 프로그램이 병원에 맞춥니다.' },
   ];
-  // counts = enabled items of each menu in menu-def.js (Image QA: 35 since every item got its window, 2026-11-17)
-  const STATS = [[13, 'Machine QA 기능'], [35, 'Image QA 기능'], [5, 'Device QA 도구'], [6, 'AI 엔진 선택']];
+  // counts = enabled items of each menu in menu-def.js (Image QA: 35 since every item got its window, 2026-11-17;
+  // Machine QA: 13 + 7 MLC QA + 11 TG-148 since 2026-12-11)
+  const STATS = [[31, 'Machine QA 기능'], [35, 'Image QA 기능'], [5, 'Device QA 도구'], [6, 'AI 엔진 선택']];
   const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 
   let ov = null;

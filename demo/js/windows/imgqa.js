@@ -1,15 +1,21 @@
-/* Image QA windows (every Image QA menu item) with a self-playing walkthrough.
+/* Image QA windows (every Image QA menu item) and the MLC QA / TG-148 (TomoTherapy) windows of the Machine QA menu, with
+   a self-playing walkthrough.
 
    Real: each window is the original DosiMachine window, photographed by bake/bake_imgqa.py while it ran on the
    RIT demo images - its own LOAD / AUTO ANALYSIS buttons pressed, one grab after every step (data/imgqa.js,
-   data/imgqa/*.webp). Every number on screen is what DosiMachine computed.
+   data/imgqa/*.webp; the Machine QA ones by bake/bake_machineqa.py, data/machineqa*). Every number on screen is what
+   DosiMachine computed.
    Not in the original: the cursor, captions and step strip, the scan line while "analysing", and the result rows
    appearing one by one (the original fills its table at once). The pressed buttons get the blue lecture box and can
    be clicked to go one step on. */
 (function (root) {
   const DM = root.DM = root.DM || {};
   DM.windows = DM.windows || {};
-  const D = () => (root.DM_DATA && root.DM_DATA.imgqa) || {};
+  // the overall verdict of a grab: some windows also have hint labels that mention PASS / FAIL
+  const verdictOf = (labels) => labels.find((l) => /^OVERALL/.test(l.text)) || labels[0];
+  // the two baked sets: data file = picture folder, and the prefix of the live window's key
+  const SETS = [{ data: 'imgqa', prefix: 'iq-', title: 'Image QA' }, { data: 'machineqa', prefix: 'mq-', title: 'Machine QA' }];
+  const D = (set) => (root.DM_DATA && root.DM_DATA[set.data]) || {};
 
   // what each phantom checks, said while its analysis runs (lecture text, not from the original)
   const INTRO = {
@@ -48,12 +54,32 @@
     iso6dof: ['IsoCube 6 DOF 카우치', 'CBCT · kV · MV 영상 세트로 회전 · 이동 오차'],
     pg1: ['PentaGuide 시험 1: DRR · MV · kV 일치', 'DRR을 기준으로 MV · kV 영상의 중심 차이'],
     pg2: ['PentaGuide 시험 2: CT vs CBCT', '두 영상에서 가운데 구의 위치 차이'],
+    leafspeed: ['EPID 리프 속도 시험', '리프 쌍마다, 위치마다 속도가 고른지 관리 한계와 비교'],
+    rapidarcpf: ['RapidArc 중 피켓 펜스 (Test 1.1)', '회전하며 찍은 틈의 위치와 폭을 리프마다 측정'],
+    rapidarcvmat: ['선량률 · 갠트리 속도 (Test 2)', '띠 영상을 열린 조사면 영상으로 나눠 띠끼리 비교'],
+    transmission: ['MLC 투과율 (필름)', '리프 사이와 리프 가운데로 새는 선량의 비율 · 선을 긋는 위치에 따라 값이 달라짐'],
+    hancock2: ['Elekta 리프 위치 · 영상 2장', '띠 3개의 양쪽 가장자리를 리프마다 재서 공칭 위치와 비교'],
+    hancock4: ['Elekta 리프 위치 · 영상 4장', '콜리 0 · 180도 값을 평균해 리프마다 편차 계산'],
+    hancockjaws: ['Elekta 리프 · 백업 조 위치 · 영상 6장', '리프와 조의 위치, 둘 사이 간격을 함께 측정'],
+    tomojaw: ['빔 평면 · 조 비틀림', '넓은 띠와 좁은 띠의 중심 차이와 기울기'],
+    tomolaser: ['천장 레이저 위치', '빔 중심과 레이저 핀 구멍 사이의 거리와 각도'],
+    tomomlc: ['MLC 비틀림 · 회전 중심', '막대 3개의 간격과 기울기'],
+    tomofield: ['조 설정별 조사면 중심', '조 크기를 바꿔 찍은 7개 조사면의 중심이 모이는지 확인'],
+    tomocouch: ['갠트리 한 바퀴당 카우치 이동', '띠 3개의 간격을 계획 간격과 비교'],
+    tomostatic: ['고정 갠트리 각도', '별 모양 빔 선이 핀으로 정한 축과 이루는 각도'],
+    tomohelical: ['나선 조사 갠트리 각도', '앞 필름과 뒤 필름에서 빔 선 각도를 각각 측정'],
+    tomospeed: ['카우치 속도 균일도', '카우치 방향 선량이 고른지 평균과 비교 · 필름은 합성'],
+    tomointerrupt: ['치료 중단 후 이어서 조사', '끊은 필름과 끊지 않은 필름의 가운데 선량 비교'],
+    tomoigrt: ['IGRT 정렬', '팬텀 표식으로 찾은 중심과 선량 점으로 찾은 중심의 거리'],
+    tomodqa: ['필름 DQA: 정합과 감마', '레이저 핀으로 필름을 플랜 선량면에 맞추고 감마 계산'],
   };
 
   // No PTW image exists (DosiMachine HANDOFF-ptw-ed.md): these two run on DosiMachine's own synthetic test phantom,
   // plugs at RIT's target HU, so PASS is by construction. Shown on screen in red.
   const SYNTH_TEXT = '합성 영상 · 실제 PTW 영상 없음 · 플러그를 목표 HU로 만든 가상 팬텀이라 PASS는 당연 · 동작 흐름만 보여 줌';
-  const SYNTH = { ptwed: SYNTH_TEXT, ptwruby: SYNTH_TEXT };
+  // No couch speed film exists either (DosiMachine HANDOFF-tomo-couch-speed.md): DosiMachine's own synthetic test film.
+  const SYNTH = { ptwed: SYNTH_TEXT, ptwruby: SYNTH_TEXT,
+    tomospeed: '합성 필름 · 이 시험의 실제 필름 없음 · 한 곳만 선량을 1.2 % 낮춘 가상 필름 · 동작 흐름만 보여 줌' };
 
   const h = (tag, cls, text) => {
     const e = document.createElement(tag);
@@ -64,13 +90,16 @@
   const rowsKey = (st) => JSON.stringify((st.trees || []).map((t) => t.rows.map((r) => r.v)));
   const nRows = (st) => (st.trees || []).reduce((n, t) => n + t.rows.length, 0);
   const area = (r) => r[2] * r[3];
+  // what is being read, by the button's own words
+  const loadSub = (t) => (/TEMPLATE/.test(t) ? '점의 설계 위치가 적힌 작은 파일' : /RT PLAN|RT DOSE/.test(t) ? '치료계획 DICOM 파일을 읽음'
+    : /FILM/.test(t) ? '스캔한 필름 영상을 읽음' : /FOLDER \(.*images\)/.test(t) ? 'Elekta iView 영상을 폴더째 읽음' : 'DICOM 영상을 읽어 화면에 표시');
   const short = (t) => t.replace(/\s*\(.*\)$/, '').replace(/^LOAD\s+/i, '').trim();
 
-  function mount(key, body) {
-    const it = D()[key];
-    if (!it) { body.appendChild(h('div', null, 'Image QA 데이터가 없습니다 (bake_imgqa.py).')); return { destroy() {} }; }
+  function mount(set, key, body) {
+    const it = D(set)[key];
+    if (!it) { body.appendChild(h('div', null, set.title + ' 데이터가 없습니다 (bake_' + set.data + '.py).')); return { destroy() {} }; }
     const W = it.w, H = it.h, S = it.steps;
-    const src = (f) => 'data/imgqa/' + f;
+    const src = (f) => 'data/' + set.data + '/' + f;
     let destroyed = false;
 
     const app = h('div', 'iq-app');
@@ -82,11 +111,12 @@
     if (SYNTH[key]) app.appendChild(h('div', 'iq-synth', SYNTH[key]));
     body.appendChild(app);
 
-    // walkthrough steps: a tab change is folded into the press that follows it
+    // walkthrough steps: a tab change is folded into the press that follows it, steps of one group (used.g) into one
     const plan = [];
     for (let i = 1; i < S.length; i++) {
       const u = S[i].used || {};
       const last = plan[plan.length - 1];
+      if (u.g) { if (last && last.g === u.g) last.idx.push(i); else plan.push({ idx: [i], g: u.g }); continue; }
       if (u.kind === 'tab') { plan.push({ idx: [i], tab: u.text }); continue; }
       if (last && last.tab && last.idx.length === 1 && S[last.idx[0]].used.kind === 'tab') last.idx.push(i);
       else plan.push({ idx: [i] });
@@ -95,11 +125,11 @@
       const u = S[p.idx[p.idx.length - 1]].used;
       const nb = (S[p.idx[0] - 1].tabs || [])[0];          // multi-test window: name the first test by its open tab
       const tabName = /\(THIS /i.test(u.text) && nb && nb.tabs.length > 1 && nb.sel != null && nb.tabs[nb.sel] ? nb.tabs[nb.sel].text : null;
-      p.title = p.tab ? p.tab : /ANALY|^RUN$/i.test(u.text) ? '자동 분석' : tabName || '불러오기 ' + short(u.text);
+      p.title = p.g ? p.g : p.tab ? p.tab : u.kind === 'type' || u.kind === 'choose' ? u.text : /ANALY|^RUN$/i.test(u.text) ? '자동 분석' : tabName || '불러오기 ' + short(u.text);
     });
     const intro = INTRO[key] || [it.path.split(' > ').pop(), ''];
     const STEPS = plan.map((p) => ({ t: p.title, cap: p.title, sub: '' })).concat([{ t: '결과', cap: '결과', sub: '' }]);
-    const O = DM.demoOverlay(app, { W, H, title: 'Image QA', steps: STEPS });
+    const O = DM.demoOverlay(app, { W, H, title: set.title, steps: STEPS });
     const { at, say, wait, moveTo, click, begin } = O;
 
     const piece = (shot, r, cls) => {
@@ -169,7 +199,7 @@
       chartCovers.forEach((c) => fade(c, 600));
       if (chartCovers.length) await wait(700, t);
       if (labCovers.length) {
-        const l = st.labels[0];
+        const l = verdictOf(st.labels);
         await moveTo(at(app, (l.r[0] + l.r[2] / 2) / W, (l.r[1] + l.r[3] / 2) / H), t, 550);
         labCovers.forEach((c) => fade(c, 300));
         const fl = piece(null, l.r, 'iq-flash');
@@ -185,19 +215,25 @@
         for (const i of p.idx) {
           const u = S[i].used;
           const analysing = /ANALY|^RUN$/i.test(u.text);
-          if (u.kind === 'tab') say('탭: ' + u.text, '시험마다 탭이 따로 있음');
+          const grouped = p.idx.length > 1 && u.g, last = i === p.idx[p.idx.length - 1];
+          if (u.kind === 'tab') say('탭: ' + u.text, set.data === 'imgqa' ? '시험마다 탭이 따로 있음' : p.idx.length > 1 ? '다음 자료를 넣는 탭' : '같은 결과를 다른 그림과 표로 봄');
+          else if (u.kind === 'mark') say('찍기: ' + u.text, '필름의 표식 근처를 누르면 상자가 표식 한가운데로 맞춰짐');
+          else if (u.kind === 'type') say('입력: ' + u.text, '값을 넣고 Enter');
+          else if (u.kind === 'choose') say('고르기: ' + u.text, '목록에서 시험을 고름');
+          else if (/^MOVE POINT$/.test(u.text)) say('MOVE POINT', '상자가 있는 곳을 이 점의 위치로 정함');
           else if (analysing) say(intro[0], intro[1]);
-          else say('불러오기: ' + short(u.text), 'DICOM 영상을 읽어 화면에 표시');
+          else say('불러오기: ' + short(u.text), loadSub(u.text));
           await press(u.r, t);
-          const results = nRows(S[i]) > 0 && rowsKey(S[i]) !== rowsKey(S[prevIdx]);
+          const results = u.kind !== 'tab' && (!grouped || last) && nRows(S[i]) > 0 && rowsKey(S[i]) !== rowsKey(S[prevIdx]);
           if (results) {
-            if (!analysing && u.kind !== 'tab') { say('불러오면 바로 분석합니다', intro[0]); }
+            if (set.data === 'machineqa') say(intro[0], intro[1]);
+            else if (!analysing) say('불러오면 바로 분석합니다', intro[0]);
             await wait(300, t);
             await reveal(i, prevIdx, t);
           } else {
             const old = piece(S[prevIdx].shot, [0, 0, W, H], 'iq-old');
             base.src = src(S[i].shot); markButtons(i);
-            fade(old, 380); await wait(1100, t); old.remove();
+            fade(old, 380); await wait(grouped && !last ? 500 : 1100, t); old.remove();
           }
           prevIdx = i;
         }
@@ -214,7 +250,7 @@
       },
     }]);
 
-    const LAST = '시연 끝 · RIT 데모 영상 · DosiMachine 실제 계산값';
+    const LAST = '시연 끝 · ' + (SYNTH[key] ? '합성 영상' : 'RIT 데모 영상') + ' · DosiMachine 실제 계산값';
     function setFor(i) {
       const shotIdx = i < 0 ? 0 : i >= plan.length ? S.length - 1 : plan[i].idx[plan[i].idx.length - 1];
       showShot(shotIdx);
@@ -230,10 +266,11 @@
     return { player, get ready() { return readyFlag; }, destroy() { destroyed = true; if (player) player.destroy(); O.destroy(); } };
   }
 
-  // one live window per baked item: DM.windows['iq-<id>'], opened from the Image QA menu (menu-def.js)
-  Object.keys(D()).forEach((key) => {
-    const it = D()[key];
-    DM.windows['iq-' + key] = { title: it.path.split(' > ').pop(), width: it.w, height: it.h, theme: 'imgqa', mount: (b) => mount(key, b) };
-  });
+  // one live window per baked item: DM.windows['iq-<id>'] / ['mq-<id>'], opened from the menu (menu-def.js)
+  SETS.forEach((set) => Object.keys(D(set)).forEach((key) => {
+    const it = D(set)[key];
+    DM.windows[set.prefix + key] = { title: it.path.split(' > ').pop(), width: it.w, height: it.h, theme: 'imgqa', mount: (b) => mount(set, key, b) };
+  }));
   DM.imgqaIntro = INTRO;
+  DM.imgqaVerdict = verdictOf;
 })(typeof window !== 'undefined' ? window : globalThis);

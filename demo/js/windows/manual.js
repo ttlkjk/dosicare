@@ -1,6 +1,6 @@
 /* Help > 사용 설명서 replica. The original opens its manual (one long HTML page with a side panel) in the browser; the
    demo shows it in a window. Text and pictures are baked by bake/bake_manual.py (data/manual.js): the whole table of
-   contents, with chapters 1, 2, 4 and 11 readable. Any other chapter says the installed manual has it (user, 2026-12-11).
+   contents, with chapters 1, 2, 4, 6 and 11 readable. Any other chapter says the installed manual has it (user, 2026-12-11).
    Left tabs as in the original: 설명서 (contents + search) and 결과물 찾기 (js/manual-finder.js).
    DM.manual.mount(el) draws it into any box (the 질문 / 맞춤 수정 window shows it too). DM.manual.questions = 내 질문 모음:
    filled by that window's 설명서에 넣기, kept until the page is reloaded. */

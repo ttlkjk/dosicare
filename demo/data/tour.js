@@ -13,15 +13,16 @@ window.DM_DATA.tour = { chapters: [
     { id: 'why-open', lines: [
       { id: 'why-open-1', say: 'DosiMachine이 어떤 프로그램인지 먼저 소개합니다. 첫 화면의 Why DosiMachine 버튼을 누릅니다.', do: { press: '.dm-why-badge' } },
       { id: 'why-open-2', say: '치료 장비의 QA 영상과 측정 장비의 파일을 한 프로그램에서 읽어 분석합니다.' },
-      { id: 'why-open-3', say: 'Machine QA 13가지, Image QA 35가지, Device QA 도구 5가지가 들어 있습니다.', do: { point: '.why-stats' } },
+      { id: 'why-open-3', say: 'Machine QA 31가지, Image QA 35가지, Device QA 도구 5가지가 들어 있습니다.', do: { point: '.why-stats' } },
     ] },
     { id: 'why-1', keep: true, lines: [
       { id: 'why-1-1', say: '첫째, 측정 데이터 통합입니다. 측정 장비가 저장한 파일을 형식 그대로 읽습니다.', do: { why: 1 } },
       { id: 'why-1-2', say: '장비 회사가 달라도 한 화면에서 비교하고 분석합니다.' },
     ] },
     { id: 'why-2', keep: true, lines: [
-      { id: 'why-2-1', say: '둘째, Machine QA입니다. 영상 측정을 모두 EPID로 합니다. 필름이 필요 없습니다.', do: { why: 2 } },
+      { id: 'why-2-1', say: '둘째, Machine QA입니다. 기본 영상 측정은 모두 EPID로 합니다. 필름이 필요 없습니다.', do: { why: 2 } },
       { id: 'why-2-2', say: '판정은 TG-142 허용치로 하고, 못 잰 값은 합격으로 치지 않고 따로 표시합니다.', speak: '판정은 티지 142 허용치로 하고, 못 잰 값은 합격으로 치지 않고 따로 표시합니다.' },
+      { id: 'why-2-3', say: '필름이 꼭 필요한 TomoTherapy 시험은 스캔한 필름으로 분석합니다.', speak: '필름이 꼭 필요한 토모테라피 시험은 스캔한 필름으로 분석합니다.' },
     ] },
     { id: 'why-3', keep: true, lines: [
       { id: 'why-3-1', say: '셋째, Eclipse의 플랜과 선량을 불러오고, 측정 장비의 데이터베이스를 바로 읽습니다.', do: { why: 3 } },
@@ -114,10 +115,11 @@ window.DM_DATA.tour = { chapters: [
     ] },
   ] },
 
-  { id: 'mqa', title: 'Machine QA', desc: '장비 정확도 분석 13가지', minutes: 5, scenes: [
+  { id: 'mqa', title: 'Machine QA', desc: '장비 정확도 분석 기본 13가지', minutes: 5, scenes: [
     { id: 'mqa-menu', lines: [
-      { id: 'mqa-menu-1', say: 'Machine QA 메뉴에는 장비 정확도를 확인하는 기능 13가지가 있습니다.', do: { menu: 'Machine QA' } },
+      { id: 'mqa-menu-1', say: 'Machine QA 메뉴입니다. 여기서는 장비 정확도를 보는 기본 기능 13가지를 봅니다.', do: { menu: 'Machine QA' } },
       { id: 'mqa-menu-2', say: '스스로 도는 창은 분석을 끝까지 돌리고, 나머지는 화면을 짧게 봅니다.' },
+      { id: 'mqa-menu-3', say: 'MLC QA와 TomoTherapy 시험은 마지막 챕터에서 따로 봅니다.', speak: '엠엘씨 큐에이와 토모테라피 시험은 마지막 챕터에서 따로 봅니다.' },
     ] },
     { id: 'mqa-wl', lines: [
       { id: 'mqa-wl-1', say: 'Winston-Lutz 분석입니다. EPID 영상으로 볼과 조사야 중심의 차이를 봅니다.', do: { click: 'Machine QA > Winston-Lutz Analysis' } },
@@ -340,7 +342,7 @@ window.DM_DATA.tour = { chapters: [
       { id: 'help-man-1', say: '사용 설명서는 Help 메뉴에 있습니다.', speak: '사용 설명서는 헬프 메뉴에 있습니다.', do: { click: 'Help > 사용 설명서' } },
       { id: 'help-man-2', say: '왼쪽 목차에서 고르면 준비물부터 누르는 순서까지 차례로 나옵니다.', do: { press: '.mn-toc a[data-go="s4-2"]' } },
       { id: 'help-man-3', say: '주의할 점과 아직 확인하지 못한 것도 숨기지 않고 적었습니다.', do: { press: '.mn-toc a[data-go="s2-1"]' } },
-      { id: 'help-man-4', say: '이 데모에는 네 개 장만 열려 있습니다. 나머지는 설치본의 설명서에 있습니다.', do: { point: '.mn-toc a[data-go="ch3"]' } },
+      { id: 'help-man-4', say: '이 데모에는 다섯 개 장만 열려 있습니다. 나머지는 설치본의 설명서에 있습니다.', do: { point: '.mn-toc a[data-go="ch3"]' } },
     ] },
     { id: 'help-files', lines: [
       { id: 'help-files-1', say: '설명서 안에서 만들어 둔 리포트도 찾을 수 있습니다.', do: { click: 'Help > 사용 설명서' } },
@@ -360,7 +362,43 @@ window.DM_DATA.tour = { chapters: [
       { id: 'help-ask-9', say: '앱을 다시 켜면 바뀐 메뉴가 나옵니다.', do: { step: 7 } },
       { id: 'help-ask-10', say: '마음에 들지 않으면 마지막 수정을 되돌립니다.', do: { step: 8 } },
       { id: 'help-ask-11', say: '고친 뒤 화면과 계산이 맞는지는 쓰는 사람이 확인해야 합니다.' },
-      { id: 'help-ask-12', say: 'DosiMachine Tour는 여기까지입니다. 이제 메뉴를 직접 눌러 보세요.', do: { close: true } },
+      { id: 'help-ask-12', say: '사용 설명서와 질문 창은 여기까지입니다.', do: { close: true } },
+    ] },
+  ] },
+
+  { id: 'mlctomo', title: 'MLC QA · TomoTherapy QA', desc: '더해진 시험 18가지 중 대표 5가지', minutes: 2, scenes: [
+    { id: 'mt-menu', lines: [
+      { id: 'mt-menu-1', say: 'Machine QA 메뉴에 MLC 전용 시험 7가지가 있습니다.', speak: '머신 큐에이 메뉴에 엠엘씨 전용 시험 일곱 가지가 있습니다.', do: { menu: 'Machine QA > MLC QA' } },
+      { id: 'mt-menu-2', say: 'TomoTherapy 시험은 TG-148 항목 11가지입니다. 스캔한 필름으로 분석합니다.', speak: '토모테라피 시험은 티지 148 항목 열한 가지입니다. 스캔한 필름으로 분석합니다.', do: { menu: 'Machine QA > TG-148 (TomoTherapy)' } },
+      { id: 'mt-menu-3', say: '여기 나오는 영상은 모두 데모용 예제 영상입니다.' },
+    ] },
+    { id: 'mt-speed', lines: [
+      { id: 'mt-speed-1', say: 'EPID 리프 속도 시험입니다. MLC 리프가 고른 속도로 움직였는지 봅니다.', speak: '이피드 리프 속도 시험입니다. 엠엘씨 리프가 고른 속도로 움직였는지 봅니다.', do: { click: 'Machine QA > MLC QA > EPID Leaf Speed Test' } },
+      { id: 'mt-speed-2', say: 'EPID 영상을 불러오면 바로 분석해서 합격률과 판정이 나옵니다.', speak: '이피드 영상을 불러오면 바로 분석해서 합격률과 판정이 나옵니다.', do: { step: 1 } },
+      { id: 'mt-speed-3', say: '한계를 벗어난 곳만 색으로 표시한 지도도 볼 수 있습니다.', do: { step: 3 } },
+    ] },
+    { id: 'mt-vmat', lines: [
+      { id: 'mt-vmat-1', say: 'RapidArc 시험입니다. 선량률과 갠트리 속도를 바꿔 찍은 띠 영상을 엽니다.', speak: '래피드아크 시험입니다. 선량률과 갠트리 속도를 바꿔 찍은 띠 영상을 엽니다.', do: { click: 'Machine QA > MLC QA > RapidArc Dose Rate / Gantry Speed / Leaf Speed' } },
+      { id: 'mt-vmat-2', say: '먼저 띠 영상을 불러옵니다.', do: { step: 1 } },
+      { id: 'mt-vmat-3', say: '열린 조사면 영상으로 나눠 띠끼리 비교합니다.', do: { step: 2 } },
+      { id: 'mt-vmat-4', say: '이 예제는 띠 하나가 1.5 퍼센트를 넘어서 FAIL로 나옵니다.', speak: '이 예제는 띠 하나가 일 점 오 퍼센트를 넘어서 페일로 나옵니다.' },
+    ] },
+    { id: 'mt-static', lines: [
+      { id: 'mt-static-1', say: 'TomoTherapy의 고정 갠트리 각도 시험입니다. 필름에 별 모양이 찍힙니다.', speak: '토모테라피의 고정 갠트리 각도 시험입니다. 필름에 별 모양이 찍힙니다.', do: { click: 'Machine QA > TG-148 (TomoTherapy) > Static Gantry Angle' } },
+      { id: 'mt-static-2', say: '핀 구멍으로 축을 정하고, 빔 선마다 각도를 재서 계획 각도와 비교합니다.', do: { step: 1 } },
+    ] },
+    { id: 'mt-laser', lines: [
+      { id: 'mt-laser-1', say: '천장 레이저 위치 시험입니다. 빔 중심과 레이저 핀 사이의 거리를 잽니다.', do: { click: 'Machine QA > TG-148 (TomoTherapy) > Overhead Laser Position' } },
+      { id: 'mt-laser-2', say: '어긋나면 레이저를 어느 쪽으로 얼마나 옮길지 표에 나옵니다.', do: { step: 1 } },
+    ] },
+    { id: 'mt-dqa', lines: [
+      { id: 'mt-dqa-1', say: '필름 DQA입니다. 필름과 치료계획의 선량을 비교합니다.', speak: '필름 디큐에이입니다. 필름과 치료계획의 선량을 비교합니다.', do: { click: 'Machine QA > TG-148 (TomoTherapy) > Film DQA (Registration & Gamma)' } },
+      { id: 'mt-dqa-2', say: '플랜과 선량 파일을 차례로 불러옵니다.', do: { step: 2 } },
+      { id: 'mt-dqa-3', say: '필름을 열면 레이저 핀으로 위치를 맞추고 감마 합격률을 계산합니다.', do: { step: 3 } },
+    ] },
+    { id: 'mt-end', lines: [
+      { id: 'mt-end-1', say: '이 시험들은 예제 영상으로 맞췄습니다. 실제 장비에서는 먼저 확인하고 써야 합니다.' },
+      { id: 'mt-end-2', say: 'DosiMachine Tour는 여기까지입니다. 이제 메뉴를 직접 눌러 보세요.' },
     ] },
   ] },
 ] };

@@ -10,8 +10,8 @@ window.DM_DATA.tourAudio = {
 "hash": "921d5d5e784b"
 },
 "why-open-3": {
-"file": "assets/tour/why-open-3.mp3?v=f744ad035f04",
-"hash": "f744ad035f04"
+"file": "assets/tour/why-open-3.mp3?v=ce05f4346620",
+"hash": "ce05f4346620"
 },
 "why-1-1": {
 "file": "assets/tour/why-1-1.mp3?v=58773a3bf2c4",
@@ -22,12 +22,16 @@ window.DM_DATA.tourAudio = {
 "hash": "d59997e26c6a"
 },
 "why-2-1": {
-"file": "assets/tour/why-2-1.mp3?v=50171ebbfe3d",
-"hash": "50171ebbfe3d"
+"file": "assets/tour/why-2-1.mp3?v=9c3428c4f277",
+"hash": "9c3428c4f277"
 },
 "why-2-2": {
 "file": "assets/tour/why-2-2.mp3?v=6f4139c86c0c",
 "hash": "6f4139c86c0c"
+},
+"why-2-3": {
+"file": "assets/tour/why-2-3.mp3?v=221767b9411e",
+"hash": "221767b9411e"
 },
 "why-3-1": {
 "file": "assets/tour/why-3-1.mp3?v=b16d4215e5cb",
@@ -214,12 +218,16 @@ window.DM_DATA.tourAudio = {
 "hash": "e80910cd796f"
 },
 "mqa-menu-1": {
-"file": "assets/tour/mqa-menu-1.mp3?v=b2ec13403b8c",
-"hash": "b2ec13403b8c"
+"file": "assets/tour/mqa-menu-1.mp3?v=b732e20fa373",
+"hash": "b732e20fa373"
 },
 "mqa-menu-2": {
 "file": "assets/tour/mqa-menu-2.mp3?v=2c6f8d14cd56",
 "hash": "2c6f8d14cd56"
+},
+"mqa-menu-3": {
+"file": "assets/tour/mqa-menu-3.mp3?v=06d8572dd916",
+"hash": "06d8572dd916"
 },
 "mqa-wl-1": {
 "file": "assets/tour/mqa-wl-1.mp3?v=51d5cfba79f9",
@@ -698,8 +706,8 @@ window.DM_DATA.tourAudio = {
 "hash": "8bfa57ef041a"
 },
 "help-man-4": {
-"file": "assets/tour/help-man-4.mp3?v=1a012dceced1",
-"hash": "1a012dceced1"
+"file": "assets/tour/help-man-4.mp3?v=509f2ab639be",
+"hash": "509f2ab639be"
 },
 "help-files-1": {
 "file": "assets/tour/help-files-1.mp3?v=ad6bb811629f",
@@ -762,7 +770,83 @@ window.DM_DATA.tourAudio = {
 "hash": "68eee54ae147"
 },
 "help-ask-12": {
-"file": "assets/tour/help-ask-12.mp3?v=e63f2ce63c41",
+"file": "assets/tour/help-ask-12.mp3?v=99cde5c917cc",
+"hash": "99cde5c917cc"
+},
+"mt-menu-1": {
+"file": "assets/tour/mt-menu-1.mp3?v=07aadb1dea0b",
+"hash": "07aadb1dea0b"
+},
+"mt-menu-2": {
+"file": "assets/tour/mt-menu-2.mp3?v=ac4bc851598c",
+"hash": "ac4bc851598c"
+},
+"mt-menu-3": {
+"file": "assets/tour/mt-menu-3.mp3?v=e20d325cb4d4",
+"hash": "e20d325cb4d4"
+},
+"mt-speed-1": {
+"file": "assets/tour/mt-speed-1.mp3?v=d2e9ca2c9a32",
+"hash": "d2e9ca2c9a32"
+},
+"mt-speed-2": {
+"file": "assets/tour/mt-speed-2.mp3?v=70c0fbb3f063",
+"hash": "70c0fbb3f063"
+},
+"mt-speed-3": {
+"file": "assets/tour/mt-speed-3.mp3?v=ea7da35f32b4",
+"hash": "ea7da35f32b4"
+},
+"mt-vmat-1": {
+"file": "assets/tour/mt-vmat-1.mp3?v=273eb98ae7ae",
+"hash": "273eb98ae7ae"
+},
+"mt-vmat-2": {
+"file": "assets/tour/mt-vmat-2.mp3?v=620588646078",
+"hash": "620588646078"
+},
+"mt-vmat-3": {
+"file": "assets/tour/mt-vmat-3.mp3?v=1e2e34a3de0f",
+"hash": "1e2e34a3de0f"
+},
+"mt-vmat-4": {
+"file": "assets/tour/mt-vmat-4.mp3?v=4bf65d707d55",
+"hash": "4bf65d707d55"
+},
+"mt-static-1": {
+"file": "assets/tour/mt-static-1.mp3?v=5a550e53a6b0",
+"hash": "5a550e53a6b0"
+},
+"mt-static-2": {
+"file": "assets/tour/mt-static-2.mp3?v=62da2b5cbd0a",
+"hash": "62da2b5cbd0a"
+},
+"mt-laser-1": {
+"file": "assets/tour/mt-laser-1.mp3?v=6e507f6296a2",
+"hash": "6e507f6296a2"
+},
+"mt-laser-2": {
+"file": "assets/tour/mt-laser-2.mp3?v=340228fd55df",
+"hash": "340228fd55df"
+},
+"mt-dqa-1": {
+"file": "assets/tour/mt-dqa-1.mp3?v=d4550b637166",
+"hash": "d4550b637166"
+},
+"mt-dqa-2": {
+"file": "assets/tour/mt-dqa-2.mp3?v=b964ce77f6ff",
+"hash": "b964ce77f6ff"
+},
+"mt-dqa-3": {
+"file": "assets/tour/mt-dqa-3.mp3?v=4bec8a2721df",
+"hash": "4bec8a2721df"
+},
+"mt-end-1": {
+"file": "assets/tour/mt-end-1.mp3?v=b902694f922a",
+"hash": "b902694f922a"
+},
+"mt-end-2": {
+"file": "assets/tour/mt-end-2.mp3?v=e63f2ce63c41",
 "hash": "e63f2ce63c41"
 }
 };
