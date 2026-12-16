@@ -64,6 +64,16 @@ window.DM_DATA["screens"] = {
    "tab": null
   }
  ],
+ "Tools > Dicom Composite": [
+  {
+   "file": "screens/composite_one.png",
+   "tab": "영상 1장"
+  },
+  {
+   "file": "screens/composite_result.png",
+   "tab": "6장 합성"
+  }
+ ],
  "Tools > Image_Rotate": [
   {
    "file": "screens/image_rotate.png",
