@@ -248,7 +248,7 @@ window.DM_DATA.tour = { chapters: [
     ] },
     { id: 'plan-tree', view: 'Plan View', lines: [
       { id: 'plan-tree-1', say: 'Plan Tree 탭에는 플랜의 빔과 MLC가 나무 모양으로 정리됩니다.', do: { press: '.dm-planview > .pv-tree-hit' } },
-      { id: 'plan-tree-2', say: "MLC 줄을 누르면 그 빔의 Beam's Eye View가 열립니다.", speak: '엠엘씨 줄을 누르면 그 빔의 빔즈 아이 뷰가 열립니다.', do: { press: '.pv-tree div.pv-tree-hit:nth-of-type(4)' } },
+      { id: 'plan-tree-2', say: "MLC 줄을 누르면 그 빔의 Beam's Eye View가 열립니다.", speak: '엠엘씨 줄을 누르면 그 빔의 빔즈 아이 뷰가 열립니다.', do: { press: '.pv-tree .pv-tree-mlc' } },
     ] },
     { id: 'plan-check', view: 'Plan View', lines: [
       { id: 'plan-check-1', say: '아래 Plan Check 탭에서는 플랜을 기준표로 자동 점검합니다.', do: { press: '.pv-pc-hit' } },

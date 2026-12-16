@@ -1,20 +1,30 @@
 /* Plan View bottom pane: the "Calculation Models" sub-view (main.py setup_calc_models_frame).
-   The Plan View is a capture (screens/plan_view_body.png, 1707 x 890) whose bottom pane shows the Fields tab.
-   Clicking Calculation Models on it (or on the Plan Check sub-view's tab row, shell.js) lays this replica over the
-   bottom pane: the model table (4 rows as in the original) and the ECLIPSE CALCULATION card. Its
-   "로그 선량 재구성..." opens the Eclipse log dose reconstruction window (js/windows/logrecon.js), like
-   main.py open_log_recon. The other card buttons need Eclipse and only show the demo toast.
-   Not in the original: the thin blue box (.dm-clickable) on 로그 선량 재구성... and the working tabs (presenter cue,
-   the same one every clickable button in the demo has). */
+   The Plan View is a capture (screens/plan_view_body.png, 1707 x 892 at DosiMachine's px) whose bottom pane shows the
+   Fields tab. Clicking Calculation Models on it (or on the Plan Check sub-view's tab row, shell.js) lays the original's
+   Calculation Models pane (screens/plan_view_calc.png, captured with the same sample plan) over the bottom pane.
+   Its "로그 선량 재구성..." opens the Eclipse log dose reconstruction window (js/windows/logrecon.js), like
+   main.py open_log_recon; Fields and Plan Check switch the sub-view; everything else needs Eclipse and only shows
+   the demo toast.
+   Not in the original: the thin blue box (.dm-clickable) on the working buttons (presenter cue, the same one every
+   clickable button in the demo has). */
 (function (root) {
   'use strict';
   const DM = root.DM = root.DM || {};
-  const PV_W = 1707, PV_H = 890, PANE = { x: 0, y: 671, w: 1247, h: 219 };
-  const HIT = { x: 503, y: 673, w: 130, h: 22 };              // the capture's own Calculation Models tab
-  const TABS = ['Fields', 'Dose', 'Dose Statistics', 'Plan Objectives', 'Optimization Objectives', 'Calculation Models', 'Plan Check'];
-  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const PV_W = 1707, PV_H = 892, PANE = { x: 0, y: 673, w: 1247, h: 219 };
+  const HIT = { x: 492, y: 677, w: 128, h: 24 };              // the capture's own Calculation Models tab
+  // on the pane (its px): pill tabs at y 4, the card buttons on the right (main.py setup_calc_models_frame)
+  const TABS = [['Fields', 6, 53], ['Dose', 63, 48], ['Dose Statistics', 115, 103], ['Plan Objectives', 222, 107],
+    ['Optimization Objectives', 333, 155], ['Calculation Models', 492, 128], ['Plan Check', 624, 84], ['Dose Profiles', 1148, 93]];
+  const ECL = 'Eclipse가 연결된 PC에서만 동작합니다';
+  const el = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
   const pct = (v, of) => (v / of * 100) + '%';
   const toast = (m) => { if (DM.shell && DM.shell.toast) DM.shell.toast(m); };
+  const box = (cls, x, y, w, h, fn) => {
+    const b = el('div', 'pv-cm-b' + (cls ? ' ' + cls : ''));
+    Object.assign(b.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+    b.addEventListener('click', fn);
+    return b;
+  };
   let pane = null;
 
   function show(on) { if (pane) pane.classList.toggle('on', on); }
@@ -26,48 +36,25 @@
     hit.addEventListener('click', () => { const pc = planView.querySelector('.pv-pc'); if (pc) pc.classList.remove('on'); show(true); });
 
     pane = el('div', 'pv-cm');
-    const tabs = el('div', 'pv-pc-tabs');
-    TABS.forEach((t) => {
-      const b = el('div', 'pv-pc-tab' + (t === 'Calculation Models' ? ' on' : t === 'Fields' || t === 'Plan Check' ? ' dm-clickable' : ''), t);
-      b.addEventListener('click', () => {
+    const img = el('img'); img.src = 'screens/plan_view_calc.png'; img.alt = ''; img.draggable = false;
+    pane.appendChild(img);
+    TABS.forEach(([t, x, w]) => {
+      const cls = t === 'Fields' || t === 'Plan Check' ? 'dm-clickable' : '';
+      pane.appendChild(box(cls, x, 4, w, 24, () => {
         if (t === 'Fields') show(false);
         else if (t === 'Plan Check') { show(false); const h = planView.querySelector('.pv-pc-hit'); if (h) h.click(); }
         else if (t !== 'Calculation Models') toast();
-      });
-      tabs.appendChild(b);
+      }));
     });
-    const prof = el('div', 'pv-pc-tab prof', 'Dose Profiles'); prof.addEventListener('click', () => toast());
-    tabs.appendChild(prof);
-
-    const bodyEl = el('div', 'pv-cm-body');
-    const tbl = el('div', 'pv-cm-tbl');
-    const row = (cls, cells) => {
-      const r = el('div', 'pv-cm-tr' + (cls ? ' ' + cls : ''));
-      ['task', 'name', 'ver', 'grid', 'mod'].forEach((k, i) => { const c = el('span', k); if (cells[i] instanceof Node) c.appendChild(cells[i]); else c.textContent = cells[i]; r.appendChild(c); });
-      tbl.appendChild(r);
-    };
-    const combo = (txt, w) => { const c = el('div', 'pv-cm-combo', txt); if (w) c.style.width = w + 'px'; return c; };
-    row('h', ['Calculation Task', 'Model Name', 'Version', 'Grid Size [mm]', 'Modality']);
-    row('', ['Volume Dose', combo('Anisotropic Analytical Algorithm (AAA)'), '15.6.06', combo('2.5', 70), 'Photons']);
-    row('alt', ['Portal Dose', 'Portal Dose Image Prediction (PDIP)', '15.6.06', '1.0', 'Photons']);
-    row('', ['Machine Model', 'TrueBeam TB-01 configuration', '2.4.1', 'N/A', 'General']);
-    row('alt', ['MLC Parameters', 'Dose Dynamic MLC Configuration', '1.2.0', 'N/A', 'Photons']);
-    tbl.querySelectorAll('.pv-cm-combo').forEach((c) => c.addEventListener('click', () => toast()));
-    tbl.querySelectorAll('.pv-cm-tr .grid .pv-cm-combo').forEach((c) => { c.parentNode.style.display = 'flex'; c.parentNode.style.justifyContent = 'center'; });
-
-    const card = el('div', 'pv-cm-card');
-    const runB = el('div', 'run', 'Eclipse에서 계산');
-    runB.addEventListener('click', () => toast('Eclipse가 연결된 PC에서만 동작합니다 · 시연: 로그 선량 재구성...'));
-    const r2 = el('div', 'row2');
-    const models = el('span', null, '모델 목록'); models.addEventListener('click', () => toast('Eclipse가 연결된 PC에서만 동작합니다'));
-    const recon = el('span', 'acc dm-clickable', '로그 선량 재구성...');
-    recon.addEventListener('click', () => { if (!(DM.win && DM.win.openLive && DM.win.openLive('logrecon', recon.getBoundingClientRect()))) toast(); });
-    r2.append(models, recon);
-    const reload = el('div', 'reload', 'Reload plan data from disk'); reload.addEventListener('click', () => toast());
-    const desc = el('div', 'desc', 'Recalculates the loaded plan in Eclipse (ESAPI bridge) with the model and grid selected on the left and shows the result as the Recon dose. The bridge is set up under File > Configuration > Eclipse 연동.');
-    card.append(el('h6', null, 'ECLIPSE CALCULATION'), runB, r2, reload, desc);
-    bodyEl.append(tbl, card);
-    pane.append(tabs, bodyEl);
+    pane.appendChild(box('', 173, 75, 507, 21, () => toast()));          // model combo
+    pane.appendChild(box('', 777, 75, 77, 21, () => toast()));           // grid size combo
+    pane.appendChild(box('run', 972, 79, 254, 31, () => toast(ECL + ' · 시연: 로그 선량 재구성...')));
+    pane.appendChild(box('', 972, 116, 124, 23, () => toast(ECL)));      // 모델 목록
+    const recon = box('acc dm-clickable', 1100, 116, 126, 23, () => {
+      if (!(DM.win && DM.win.openLive && DM.win.openLive('logrecon', recon.getBoundingClientRect()))) toast();
+    });
+    pane.appendChild(recon);
+    pane.appendChild(box('', 972, 143, 254, 20, () => toast()));         // Reload plan data from disk
     planView.append(hit, pane);
 
     const fit = () => {

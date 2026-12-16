@@ -470,11 +470,13 @@
   }
 
   /* ---------------- Plan View bottom pane: Plan Check sub-view ----------------
-     The Plan View is a capture (screens/plan_view_body.png, 1707 x 890, its bottom pane on the Fields tab).
-     Clicking the Plan Check tab on it shows this replica of the Plan Check sub-view (main.py
-     setup_plan_check_frame) over the bottom pane; its Open Report Window opens the Plan Check report window.
-     Rows: the sample plan with the FAST-Forward breast template, as in the report window and its PDF. */
-  const PV_W = 1707, PV_H = 890, PV_PANE = { x: 0, y: 671, w: 1247, h: 219 };
+     The Plan View is a capture (screens/plan_view_body.png, 1707 x 892 at DosiMachine's px, its bottom pane on the
+     Fields tab). Clicking the Plan Check tab on it shows the Plan Check sub-view (main.py setup_plan_check_frame) over
+     the bottom pane: its tab row, template bar and notebook tabs are the original's capture with the Fast-Foward
+     Breast template (screens/plan_view_check_top.png); the table under them is drawn here. Its Open Report Window
+     opens the Plan Check report window.
+     Rows: the sample plan with that template, as in the report window and its PDF. */
+  const PV_W = 1707, PV_H = 892, PV_PANE = { x: 0, y: 673, w: 1247, h: 219 };
   const PC_ROWS = [
     ['PTV WB DVH', 'PTV_EVAL_EZ1', 'V95%>95-90%', 'PTV_EVAL_EZ1', '99.5 %', 'Passed'],
     ['PTV WB DVH', 'PTV_EVAL_EZ1', 'V105%<5-7%', 'PTV_EVAL_EZ1', '0.3 %', 'Passed'],
@@ -490,34 +492,32 @@
   function buildPlanCheckPane(planView) {
     const pct = (v, of) => (v / of * 100) + '%';
     const hit = el('div', 'pv-pc-hit dm-clickable');     // the Plan Check tab on the capture
-    Object.assign(hit.style, { left: pct(636, PV_W), top: pct(673, PV_H), width: pct(84, PV_W), height: pct(22, PV_H) });
+    Object.assign(hit.style, { left: pct(624, PV_W), top: pct(677, PV_H), width: pct(84, PV_W), height: pct(24, PV_H) });
     const pane = el('div', 'pv-pc');
     const show = (on) => pane.classList.toggle('on', on);
     hit.addEventListener('click', () => show(true));
 
-    const tabs = el('div', 'pv-pc-tabs');
-    ['Fields', 'Dose', 'Dose Statistics', 'Plan Objectives', 'Optimization Objectives', 'Calculation Models', 'Plan Check']
-      .forEach((t) => {
-        const b = el('div', 'pv-pc-tab' + (t === 'Plan Check' ? ' on' : t === 'Fields' || t === 'Calculation Models' ? ' dm-clickable' : ''), t);
-        b.addEventListener('click', () => { if (t === 'Fields') show(false); else if (t === 'Calculation Models' && DM.calcmodels) { show(false); DM.calcmodels.show(true); } else if (t !== 'Plan Check') toast(); });
-        tabs.appendChild(b);
-      });
-    const prof = el('div', 'pv-pc-tab prof', 'Dose Profiles'); prof.addEventListener('click', () => toast());
-    tabs.appendChild(prof);
-
+    const top = el('img', 'pv-pc-top'); top.src = 'screens/plan_view_check_top.png'; top.alt = ''; top.draggable = false;
+    // click areas on the capture (its px): pill tabs at y 4, template bar buttons at y 35
     const bar = el('div', 'pv-pc-bar');
-    bar.append(el('span', 'lab', 'Template'), el('span', 'combo', 'Fast-Foward Breast'));
-    ['Add', 'Delete', 'Save As...', 'Run'].forEach((t) => {
-      const b = el('span', 'b', t); b.addEventListener('click', () => toast()); bar.appendChild(b);
-    });
-    const open = el('span', 'b acc dm-clickable', 'Open Report Window');
-    open.addEventListener('click', () => {
+    const spot = (cls, x, y, w, h, fn) => {
+      const b = el('span', cls); Object.assign(b.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+      b.addEventListener('click', fn); bar.appendChild(b); return b;
+    };
+    [['Fields', 6, 53], ['Dose', 63, 48], ['Dose Statistics', 115, 103], ['Plan Objectives', 222, 107],
+      ['Optimization Objectives', 333, 155], ['Calculation Models', 492, 128], ['Plan Check', 624, 84], ['Dose Profiles', 1148, 93]]
+      .forEach(([t, x, w]) => spot('b' + (t === 'Fields' || t === 'Calculation Models' ? ' dm-clickable' : ''), x, 4, w, 24, () => {
+        if (t === 'Fields') show(false);
+        else if (t === 'Calculation Models' && DM.calcmodels) { show(false); DM.calcmodels.show(true); }
+        else if (t !== 'Plan Check') toast();
+      }));
+    [[62, 233], [298, 41], [345, 54], [405, 70], [481, 43]].forEach(([x, w]) => spot('b', x, 35, w, 20, () => toast()));  // template, Add, Delete, Save As..., Run
+    const open = spot('b acc dm-clickable', 536, 35, 139, 20, () => {
       if (!(DM.win && DM.win.openLive && DM.win.openLive('plancheck', rectOf(open)))) toast();
     });
-    bar.append(open, el('span', 'rx', 'Rx 2000 cGy (plan)'));
-
-    const nb = el('div', 'pv-pc-nb');
-    ['Constraints', 'Structures', 'Plan', 'Policy', 'Collision'].forEach((t, i) => nb.appendChild(el('span', i === 0 ? 'on' : null, t)));
+    const nbTabs = el('div', 'pv-pc-nbhit');                       // Structures / Plan / Policy / Collision
+    nbTabs.addEventListener('click', () => toast());
+    bar.appendChild(nbTabs);
 
     const grid = el('div', 'pv-pc-grid');
     const tb = el('table');
@@ -535,7 +535,7 @@
     tb.append(cg, thd, tbd); grid.appendChild(tb);
     grid.addEventListener('wheel', (e) => { e.preventDefault(); grid.scrollTop += e.deltaY > 0 ? 24 : -24; }, { passive: false });
 
-    pane.append(tabs, bar, nb, grid);
+    pane.append(top, bar, grid);
     planView.append(hit, pane);
     // stretch like the capture under it (object-fit: fill)
     const fit = () => {

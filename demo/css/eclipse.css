@@ -95,31 +95,10 @@
 .ec-view-foot .txt { flex: 1; font-size: 13px; line-height: 17px; color: #e5e7eb; }
 .ec-view-foot .txt small { display: block; color: #9ca3af; font-size: 11.5px; }
 
-/* Plan View bottom pane: "Calculation Models" sub-view (main.py setup_calc_models_frame), drawn at the capture's px
-   size (1247 x 219) and stretched like the capture under it (same as .pv-pc in plancheck.css). */
+/* Plan View bottom pane: "Calculation Models" sub-view, the original's capture (screens/plan_view_calc.png) at its
+   px size (1247 x 219) and stretched like the capture under it (same as .pv-pc in plancheck.css). */
 .pv-cm-hit { position: absolute; cursor: pointer; }
-.pv-cm { position: absolute; left: 0; top: 0; width: 1247px; height: 219px; transform-origin: 0 0; display: none; background: #fff; font: 12px 'Segoe UI', sans-serif; color: #0F172A; overflow: hidden; z-index: 3; }
+.pv-cm { position: absolute; left: 0; top: 0; width: 1247px; height: 219px; transform-origin: 0 0; display: none; background: #fff; }
 .pv-cm.on { display: block; }
-.pv-cm .pv-pc-tab.on { background: #fff; color: #000; }
-.pv-cm-body { position: absolute; left: 0; right: 0; top: 26px; bottom: 0; display: flex; gap: 10px; padding: 8px; box-sizing: border-box; }
-.pv-cm-tbl { flex: 1; border: 1px solid #000; display: flex; flex-direction: column; min-width: 0; }
-.pv-cm-tr { display: flex; align-items: center; height: 26px; border-bottom: 1px solid #F1F5F9; }
-.pv-cm-tr.h { background: #F1F5F9; font-weight: 700; height: 25px; }
-.pv-cm-tr.alt { background: #F8FAFC; }
-.pv-cm-tr > span { padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pv-cm-tr .task { width: 150px; font-weight: 700; padding-left: 8px; }
-.pv-cm-tr .name { flex: 1; color: #334155; }
-.pv-cm-tr.h .name { color: #0F172A; }
-.pv-cm-tr .ver { width: 92px; text-align: center; color: #334155; }
-.pv-cm-tr .grid { width: 104px; text-align: center; color: #334155; }
-.pv-cm-tr .mod { width: 92px; text-align: center; color: #334155; }
-.pv-cm-tr.h span { color: #0F172A; }
-.pv-cm-combo { height: 20px; border: 1px solid #acacac; background: #e5e5e5; display: flex; align-items: center; justify-content: space-between; padding: 0 0 0 4px; }
-.pv-cm-combo::after { content: '▾'; width: 16px; text-align: center; background: #fff; border-left: 1px solid #acacac; height: 100%; line-height: 18px; }
-.pv-cm-card { width: 280px; border: 1px solid #000; background: #F8FAFC; padding: 10px 12px; box-sizing: border-box; flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
-.pv-cm-card h6 { margin: 0; font-size: 13px; color: #0284C7; font-weight: 700; }
-.pv-cm-card .run { height: 34px; background: #0284C7; color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
-.pv-cm-card .row2 { display: flex; gap: 3px; flex-shrink: 0; }
-.pv-cm-card .row2 span { flex: 1; height: 24px; background: #E2E8F0; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-.pv-cm-card .reload { font-size: 11px; color: #64748B; cursor: pointer; flex-shrink: 0; }
-.pv-cm-card .desc { font-size: 10.6px; color: #64748B; line-height: 14px; }
+.dm-planview .pv-cm > img { position: static; display: block; width: 1247px; height: 219px; }
+.pv-cm-b { position: absolute; cursor: pointer; border-radius: 6px; }
