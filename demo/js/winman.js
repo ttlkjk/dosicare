@@ -36,7 +36,7 @@
   function isGrey(path, item) {
     if (!item) return false;
     if (item.disabled) return true;
-    if (item.action === 'open') return false;
+    if (item.action === 'open' || item.action === 'saveasc') return false;
     const m = /^live:(.+)$/.exec(item.action || '');
     if (m && DM.windows[m[1]]) return false;
     return !hasScreen(path);
@@ -316,6 +316,8 @@
     const act = item.action || 'screen';
     if (act === 'open') {
       if (DM.opendialog) DM.opendialog.open(); else DM.mainview.open();   // File > Open shows the Open dialog first
+    } else if (act === 'saveasc') {
+      DM.mainview.saveAsc();
     } else if (/^live:/.test(act)) {
       if (!openLive(act.slice(5), anchorRect, path, label)) DM.shell.toast();
     } else if (!openScreen(path, anchorRect, label)) DM.shell.toast();

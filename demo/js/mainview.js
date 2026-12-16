@@ -4,6 +4,7 @@
   const DM = root.DM = root.DM || {};
   let doneTimer = null, ui = null, img = null, loaded = false, rt = false, pos = null, geo = null;
   let locked = false;  // Real-time ON + a click on the image: the cursor stays where it was clicked
+  let drawn = null;    // the crossline / inline last drawn in the two plots (Save Profile to ASC)
   let doc = null;      // what the viewer shows: { png: {w, h}, grid, img, meta() } - the field sample or a Virtual Starshot
 
   const HEAD = 'Horizontal (Crossline)', VEAD = 'Vertical (Inline)';
@@ -89,6 +90,7 @@
   function plot() {
     const g = shown().grid, P = DM.profile;
     const r = P.row(g, pos.gy), c = P.col(g, pos.gx);
+    drawn = { r, c };
     const pct = (a) => a.map((v) => v / 10);       // grid 1000 -> 100 %
     const top = (a) => { const m = Math.max(...a); return m > 0 ? m * 1.1 : 1; };   // set_ylim(0, max*1.1), main.py:4107
     const live = rt && !doc;                        // analysis only for the field sample, not a Virtual Starshot
@@ -284,11 +286,27 @@
     DM.shell.showWelcome();
   }
 
+  /* Save Profile to ASC (main.py save_center_profile_to): the two profiles as drawn, or in Profile View the
+     listed curves. The browser download stands in for the Save As dialog. */
+  function saveAsc() {
+    ensure();
+    let profiles = DM.profileview && DM.profileview.loaded ? DM.profileview.ascProfiles() : null;
+    if (!profiles && loaded && drawn) {
+      const note = 'Distance unit: mm';
+      profiles = [{ name: 'Crossline', x: drawn.r.x_mm, y: drawn.r.v, note }, { name: 'Inline', x: drawn.c.x_mm, y: drawn.c.v, note }];
+    }
+    if (!profiles || !profiles.length) { DM.shell.toast('No profile data available to save. Open an image first.'); return; }
+    const name = 'profile.asc';
+    DM.asc.download(name, DM.asc.ascText(profiles, new Date()));
+    ui.status.textContent = 'Saved profiles: ' + name;   // _saved_profiles_status
+  }
+
   function init() {
     ensure();
     ui.canvas.addEventListener('mousemove', onMove);
     ui.canvas.addEventListener('click', onClick);
     DM.shell.onRealtime(toggleRealtime);
+    DM.shell.onSaveAsc(saveAsc);
     DM.shell.onImageResize(() => { if (loaded) paint(); else if (DM.profileview) DM.profileview.paintImage(); });
     if (DM.profileview) DM.profileview.init();
     DM.shell.onToolbar((name) => {
@@ -300,5 +318,5 @@
     });
   }
 
-  DM.mainview = { open, openSynthetic, close, init, toggleRealtime, leaveImage };
+  DM.mainview = { open, openSynthetic, close, init, toggleRealtime, leaveImage, saveAsc };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -274,6 +274,14 @@
   }
 
   const util = { visible, counts, rowTexts, detailLines, limits, bestLegend, legendRect, LEGEND_ORDER, COLORS };
-  DM.profileview = { open, reset, init, paintImage, util, get loaded() { return !!S; } };
+  /* Save Profile to ASC in Profile View: each listed curve (the filter narrows the list, as _apply_opab_filter
+     narrows profile_map). Naming as main.py save_center_profile_to: anything but Horizontal is saved as Inline,
+     PDDs included. */
+  function ascProfiles() {
+    if (!S) return null;
+    return S.vis.map((c) => ({ name: c.type !== 'Horizontal' ? 'Inline' : 'Crossline', x: c.x, y: c.y }));
+  }
+
+  DM.profileview = { open, reset, init, paintImage, ascProfiles, util, get loaded() { return !!S; } };
   if (typeof module === 'object' && module.exports) module.exports = util;
 })(typeof window !== 'undefined' ? window : globalThis);

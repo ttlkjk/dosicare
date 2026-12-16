@@ -1,7 +1,7 @@
 /* DosiMachine replica - main window shell (menu bar, toolbar, tabs, panels, welcome screen, bottom plots). */
 (function (root) {
   const DM = root.DM = root.DM || {};
-  let menuCb = null, toolbarCbs = [], resizeCb = null, rtCb = null, filterCb = null, profShowCb = null;
+  let menuCb = null, toolbarCbs = [], resizeCb = null, rtCb = null, ascCb = null, filterCb = null, profShowCb = null;
   let ui = null, welcome = false, toastTimer = null, showImageViewFn = null;
 
   const el = (tag, cls, text) => {
@@ -625,7 +625,9 @@
     ui.realtimeBtn = el('button', 'dm-btn dm-rb off dm-clickable', 'Real-time Profile: OFF');   // behaviour is wired by DM.mainview
     ui.realtimeBtn.addEventListener('click', () => { if (rtCb) rtCb(); else toast(); });
     stats.appendChild(ui.realtimeBtn);
-    stats.appendChild(btn('Save Profile to ASC', 'blue'));
+    const ascBtn = el('button', 'dm-btn dm-rb blue dm-clickable', 'Save Profile to ASC');   // saving is wired by DM.mainview
+    ascBtn.addEventListener('click', () => { if (ascCb) ascCb(); else toast(); });
+    stats.appendChild(ascBtn);
     stats.appendChild(btn('단위: 아이소 mm', 'blue'));
     ui.statusLabel = el('span', 'lab', ''); stats.appendChild(ui.statusLabel);
     const chk = el('span', 'dm-chk'); chk.append(el('i'), document.createTextNode('Symmetric Cursor'));
@@ -719,6 +721,7 @@
     onToolbar(fn) { toolbarCbs.push(fn); },   // listeners return true when they handled the button
     onImageResize(fn) { resizeCb = fn; },
     onRealtime(fn) { rtCb = fn; },
+    onSaveAsc(fn) { ascCb = fn; },
     onFilter(fn) { filterCb = fn; },              // Profile / PDD / All filter buttons; return true when handled
     onProfileShow(fn) { profShowCb = fn; },       // the Profile View tab was brought to the front
     ui() { return ui; },

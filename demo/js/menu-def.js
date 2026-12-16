@@ -17,7 +17,7 @@
     { label: 'Tools', items: [
       L('Invert Color'), S, L('Dicom Composite'), L('Dicom Header Editor'), L('Image_Rotate'), S,
       L('Gantry_Angle_Cal'), L('Collimator Angle Cal'), S,
-      L('Profile / PDD Comparison'), L('Save Profile to ASC'), S,
+      L('Profile / PDD Comparison'), L('Save Profile to ASC', { action: 'saveasc' }), S,
       L('Eclipse 로그 선량 재구성', { action: 'live:logrecon' }), L('CBCT 조직변화 선량', { action: 'live:cbct' }),
     ] },
     { label: 'Machine QA', items: [
