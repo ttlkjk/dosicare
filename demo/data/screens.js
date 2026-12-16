@@ -232,6 +232,20 @@ window.DM_DATA["screens"] = {
    "tab": null
   }
  ],
+ "Device QA > Film Calibration": [
+  {
+   "file": "screens/film_spatial.png",
+   "tab": "1. Scanner pixel size"
+  },
+  {
+   "file": "screens/film_od.png",
+   "tab": "2. OD step wedge"
+  },
+  {
+   "file": "screens/film_dosecal.png",
+   "tab": "3. Dose calibration"
+  }
+ ],
  "Image QA > CT > ACR CT Phantom Analysis > Module 1 (CT Number)": [
   {
    "file": "screens/imgqa_acr_ct.png",

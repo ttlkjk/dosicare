@@ -16,24 +16,24 @@
   const W = 1707, H = 996;
   // section list (right) and sidebar buttons, in window px (capture px - 23 px OS title bar)
   const NAV = {
-    constraints: [1512, 99, 'Constraints'], dvh: [1512, 130, 'DVH'], eclipse: [1512, 161, 'Eclipse DVH'],
-    structures: [1512, 192, 'Structure Checks'], plan: [1512, 223, 'Plan Checks'], policy: [1512, 254, 'Site Policy'],
-    collision: [1512, 285, 'Collision Check'],
+    constraints: [1512, 94, 'Constraints'], dvh: [1512, 122, 'DVH'], eclipse: [1512, 152, 'Eclipse DVH'],
+    structures: [1512, 181, 'Structure Checks'], plan: [1512, 210, 'Plan Checks'], policy: [1512, 239, 'Site Policy'],
+    collision: [1512, 268, 'Collision Check'],
   };
   const NAV_W = 112, NAV_H = 22;
-  const BTN_EXPORT = [10, 677, 240, 37];
+  const BTN_EXPORT = [10, 605, 240, 30];
   const CHIPS = [1540, 12, 160, 26];
   // places on the stitched page (page px): [x, y, w, h]
   const SPOT = {
-    ptvResult: [1095, 74, 50, 120],          // Result column of the four PTV rows
-    tumorbed: [1095, 210, 50, 42],           // ⚠ Tumorbed (structure not in the plan)
-    dvhMark: [797, 560, 16, 16],             // V95% marker on the PTV curve
-    eclipse: [30, 1100, 1140, 230],          // Eclipse cross-check table
-    ptvLink: [32, 1722, 84, 18],             // PTV_EVAL_EZ1 (opens its 3D view)
-    planHot: [480, 2096, 160, 20],           // Plan Hotspot: 2119 cGy (106.0 % of Rx)
-    policy: [120, 2340, 960, 420],           // Site Policy table
-    collision: [30, 3222, 970, 66],          // collision rows
-    view3d: [494, 3296, 44, 18],             // 3D view button
+    ptvResult: [1095, 66, 50, 126],          // Result column of the four PTV rows
+    tumorbed: [1095, 194, 50, 40],           // ⚠ Tumorbed (structure not in the plan)
+    dvhMark: [795, 519, 16, 16],             // V95% marker on the PTV curve
+    eclipse: [62, 1040, 1116, 272],          // Eclipse cross-check table
+    ptvLink: [32, 1662, 92, 18],             // PTV_EVAL_EZ1 (opens its 3D view)
+    planHot: [484, 2014, 146, 20],           // Plan Hotspot: 2119 cGy (106.0 % of Rx)
+    policy: [118, 2258, 1006, 676],           // Site Policy table
+    collision: [136, 3048, 970, 66],          // collision rows
+    view3d: [484, 3118, 66, 22],             // 3D view button
   };
   const STEPS = [
     { t: '한눈에 보기', cap: '① 창을 열면 점검이 이미 끝나 있습니다', sub: '위: 제약 판정 개수 · 오른쪽: 구역별 결과 아이콘' },
