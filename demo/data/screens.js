@@ -134,6 +134,16 @@ window.DM_DATA["screens"] = {
    "tab": "Report (PDF)"
   }
  ],
+ "Machine QA > Electron TG-51 Calibration": [
+  {
+   "file": "screens/etg51_window.png",
+   "tab": null
+  },
+  {
+   "file": "screens/etg51_report.png",
+   "tab": "Report (PDF)"
+  }
+ ],
  "Machine QA > Machine Log Analysis": [
   {
    "file": "screens/machine_log.png",

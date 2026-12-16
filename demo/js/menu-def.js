@@ -32,7 +32,7 @@
           T('2 Image Hancock Test', 'hancock2'), T('4 Image Hancock Test', 'hancock4'), T('Hancock Test With Backup Jaws', 'hancockjaws'),
         ] },
       ] }, S,
-      // the photon TRS-398 window is the demo's re-drawn one (js/windows/trs398.js); the other three have no window here
+      // Photon TRS-398 presses Calculate on two captures of the original (js/windows/trs398.js); the other three are captures
       L('Photon TRS-398 Calibration', { action: 'live:trs398' }), L('Electron TRS-398 Calibration'),
       L('Photon TG-51 Calibration'), L('Electron TG-51 Calibration'), S,
       L('Offset Output', { action: 'live:offset' }), L('EPID Output Constancy / Wedge Factor', { action: 'live:epidout' }), S,
