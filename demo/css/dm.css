@@ -1,7 +1,12 @@
 /* DosiMachine replica - main window. Sizes follow Tk at 96 DPI (scaling 1.3333): 9pt = 12px. */
+/* Pretendard: every Tk window of DosiMachine draws in it since 2026-12-14 (545d3bc), bundled under its OFL licence
+   (assets/fonts/OFL.txt). Plots keep their own fonts, as matplotlib does in the original. */
+@font-face { font-family: "Pretendard"; font-weight: 400; font-display: swap; src: url("../assets/fonts/Pretendard-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 600; font-display: swap; src: url("../assets/fonts/Pretendard-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 700; font-display: swap; src: url("../assets/fonts/Pretendard-Bold.woff2") format("woff2"); }
 :root {
   --dark: #1A5276; --hov: #2980B9; --hov2: #2471A3; --light: #EBF5FB; --bar: #D6EAF8;
-  --font: "Segoe UI", "Malgun Gothic", sans-serif;
+  --font: "Pretendard", "Segoe UI", "Malgun Gothic", sans-serif;
   --sym: "Segoe UI Symbol", "Segoe UI", sans-serif;
   --right-w: 540px; --bottom-h: 210px;
 }
@@ -9,17 +14,20 @@
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--light); font: 9pt var(--font); color: #000; user-select: none; }
 #dm-root { display: flex; flex-direction: column; width: 100vw; height: 100vh; }
 
-/* menu bar (Windows native look) */
-.dm-menubar { height: 24px; flex: none; background: #fff; display: flex; align-items: stretch; position: relative; z-index: 50; border-bottom: 1px solid #E5E5E5; }
-.dm-mb-item { padding: 0 8px; display: flex; align-items: center; font-size: 9pt; cursor: default; border: 1px solid transparent; }
-.dm-mb-item:hover, .dm-mb-item.open { background: #E5F3FF; border-color: #CCE8FF; }
-.dm-dd { position: fixed; background: #F2F2F2; border: 1px solid #CCCCCC; box-shadow: 2px 2px 3px rgba(0,0,0,.25); padding: 2px 0; z-index: 1000; min-width: 120px; }
+/* menu bar: since 2026-12-14 (c9df243) the original draws its own navy bar of labels (main.py _build_menu_bar,
+   navy #0F2540, lit #1F4E79, Pretendard 9, padx 9 pady 4); the dropdowns are native menus painted white with navy text */
+.dm-menubar { height: 25px; flex: none; background: #0F2540; display: flex; align-items: stretch; position: relative; z-index: 50; }
+.dm-mb-item { padding: 0 12px; display: flex; align-items: center; font-size: 9pt; color: #fff; cursor: default; }
+.dm-mb-item:hover, .dm-mb-item.open { background: #1F4E79; }
+.dm-dd { position: fixed; background: #fff; color: #0F2540; border: 1px solid #CCCCCC; box-shadow: 2px 2px 3px rgba(0,0,0,.25); padding: 2px 0; z-index: 1000; min-width: 120px; }
 .dm-dd-item { display: flex; align-items: center; height: 22px; padding: 0 6px 0 24px; white-space: nowrap; font-size: 9pt; cursor: default; position: relative; }
-.dm-dd-item:hover, .dm-dd-item.open { background: #91C9F7; }
+.dm-dd-item:hover, .dm-dd-item.open { background: #1F4E79; color: #fff; }
 .dm-dd-item.disabled { color: #A0A0A0; }
 .dm-dd-item.disabled:hover { background: transparent; }
 /* lecture aid, not in the original: items that open a window or a capture (and submenus holding one) */
 .dm-dd-item.can-open { color: #0A5BC4; font-weight: 600; }
+.dm-dd-item.can-open:hover, .dm-dd-item.can-open.open { color: #fff; }
+.dm-dd-item.can-open:hover::before, .dm-dd-item.can-open.open::before { background: #fff; }
 /* same cue on buttons that do something in the demo: a box in a deeper shade of the menu dot's blue, button shape kept
    (was 1.5px #2E8BEF; made thicker and darker so it reads on a projector, user 2026-11-15) */
 .dm-clickable { outline: 2.5px solid #0A66D8; outline-offset: 1px; }
@@ -29,37 +37,50 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--light)
 .dm-dd-item .arr { margin-left: 24px; font-size: 8pt; }
 .dm-dd-sep { height: 1px; background: #D7D7D7; margin: 3px 2px 3px 22px; }
 
-/* toolbar */
-.dm-toolbar { flex: none; height: 46px; background: var(--dark); display: flex; align-items: center; }
-.dm-tb-icon { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; background: var(--dark); cursor: pointer; flex: none; }
-.dm-tb-icon:hover { background: var(--hov); }
-.dm-tb-icon img { width: 24px; height: 24px; display: block; pointer-events: none; }
-.dm-tb-sep { width: 2px; align-self: stretch; margin-top: 18px; margin-bottom: 18px; background: var(--hov); flex: none; }
-.dm-tb-sym { display: flex; align-items: center; margin: 2px; cursor: pointer; background: var(--dark); flex: none; }
+/* toolbar (main.py create_layout): one bar 37 px high in every view. Icons are 22 px, one line weight, white
+   (1024ad6); an icon tool shows a rounded box with 4 px of room on hover or when on (1a99d2c, pill_button.IconButton).
+   Text tools are icon + Pretendard 9 label. Separators are 2 px wide with 18 px kept above and below, so a dot shows. */
+.dm-toolbar { flex: none; height: 37px; background: var(--dark); display: flex; align-items: center; }
+.dm-tb-icon { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 6px; cursor: pointer; flex: none; }
+.dm-tb-icon:hover { background: #2471A3; }
+.dm-tb-icon.on { background: #1d76ed; }
+.dm-tb-icon img { width: 22px; height: 22px; display: block; pointer-events: none; }
+.dm-tb-sep { width: 2px; height: 1px; background: var(--hov); flex: none; }
+.dm-tb-sym { display: flex; align-items: center; margin: 2px; height: 30px; cursor: pointer; background: var(--dark); flex: none; }
 .dm-tb-sym:hover { background: var(--hov2); }
-.dm-tb-sym .g { font-family: var(--sym); padding: 4px 3px 4px 8px; line-height: 1.2; }
-.dm-tb-sym .t { padding: 4px 8px 4px 0; font-size: 9pt; }
-.dm-tb-sym .t.b { font-weight: 600; }
+.dm-tb-sym img { width: 22px; height: 22px; display: block; margin: 0 3px 0 8px; pointer-events: none; }
+.dm-tb-sym .g { font-family: var(--sym); width: 22px; text-align: center; margin: 0 3px 0 8px; line-height: 1; }
+.dm-tb-sym .t { padding: 0 8px 0 0; font-size: 9pt; color: #fff; }
 .dm-tb-zoom { width: 54px; height: 28px; border: 0; background: var(--dark); color: #AED6F1; font: 600 9pt var(--font); cursor: pointer; flex: none; padding: 0; }
 .dm-tb-zoom:hover { color: #fff; }
 .dm-tb-grid { width: 38px; height: 22px; border: 0; text-align: center; font: 9pt var(--font); padding: 0; margin: 0 2px 0 0; background: #fff; flex: none; user-select: text; }
 .dm-tb-cm { color: #fff; font-size: 9pt; margin-right: 6px; flex: none; }
+/* Grid and Point act on Plan View alone, the image tools on the image canvas: each view shows only its own (7cbfb8c) */
+.dm-toolbar.plan .img-only, .dm-toolbar:not(.plan) .plan-only { display: none; }
+
+/* rounded buttons (pill_button.RoundButton, ea71c21): a 6 px rounded box in the button's own colour - a dark fill is
+   drawn 10 % lighter at the top, 8 % darker at the bottom, with an edge 22 % darker; hover darkens it by 10 % */
+.dm-rb { --f: #2E86C1; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--f) 78%, #000);
+  background: var(--f); background: linear-gradient(color-mix(in srgb, var(--f) 90%, #fff), color-mix(in srgb, var(--f) 92%, #000)); }
+.dm-rb:hover { background: color-mix(in srgb, var(--f) 90%, #000); background: linear-gradient(color-mix(in srgb, color-mix(in srgb, var(--f) 90%, #000) 90%, #fff), color-mix(in srgb, color-mix(in srgb, var(--f) 90%, #000) 92%, #000)); }
+.dm-rb.dis, .dm-rb.dis:hover { background: #eef0f3; border-color: #d9dde3; color: #666 !important; cursor: default; }
 
 /* body */
 .dm-body { flex: 1; display: flex; min-height: 0; }
 .dm-left { flex: 1; display: flex; flex-direction: column; background: var(--light); min-width: 0; }
-.dm-nav { flex: none; height: 40px; background: var(--dark); display: flex; align-items: stretch; }
-.dm-tab { padding: 0 20px; display: flex; align-items: center; font: 10pt var(--font); color: #AED6F1; background: var(--dark); cursor: pointer; }
-.dm-tab:hover { background: var(--hov2); }
-.dm-tab.active { background: var(--hov2); color: #fff; font-weight: 600; }
-.dm-tab.active:hover { background: var(--hov); }
+/* Image / Profile / Plan View tabs are rounded like the buttons (a86a959): the chosen one the lighter pill
+   (#2471A3, white, SemiBold), the others a dark one on the bar (#1A5276, #AED6F1), 5 px of bar above and below */
+.dm-nav { flex: none; height: 40px; background: var(--dark); display: flex; align-items: stretch; padding: 5px 0 5px 4px; }
+.dm-tab { --f: var(--dark); padding: 0 20px; margin: 0 2px; flex: none; white-space: nowrap; display: flex; align-items: center; font: 10pt var(--font); color: #AED6F1; cursor: pointer; }
+.dm-tab:first-child { margin-left: 2px; }
+.dm-tab.active { --f: #2471A3; color: #fff; font-weight: 600; }
 .dm-planview { display: none; position: absolute; left: 0; right: 0; top: 40px; bottom: 0; z-index: 50; background: #000; }
 .dm-planview.on { display: block; }
 .dm-planview img { width: 100%; height: 100%; object-fit: fill; display: block; }
 .pv-tree-hit { position: absolute; cursor: pointer; }
 .pv-tree { position: absolute; display: none; }
 .pv-tree.on { display: block; }
-.dm-nav .ready { margin-left: auto; padding: 0 12px; display: flex; align-items: center; font: italic 8pt var(--font); color: #fff; }
+.dm-nav .ready { margin-left: auto; padding: 0 12px; display: block; line-height: 30px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: italic 8pt var(--font); color: #fff; }
 .dm-display { flex: 1; position: relative; min-height: 0; background: var(--light); }
 .dm-display canvas.image { position: absolute; left: 0; top: 0; right: 12px; bottom: 0; width: calc(100% - 12px); height: 100%; display: block; }
 .dm-contrast { position: absolute; right: 0; top: 0; bottom: 0; width: 12px; background: var(--light); }
@@ -69,16 +90,19 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--light)
 /* bottom */
 .dm-bottom { flex: none; height: var(--bottom-h); background: var(--light); display: flex; flex-direction: column; }
 .dm-stats { flex: none; background: var(--bar); display: flex; align-items: center; height: 36px; padding: 0 1px; }
-.dm-btn { border: 0; color: #fff; font: 700 9pt var(--font); padding: 3px 10px; cursor: pointer; margin: 0 5px; white-space: nowrap; }
-.dm-btn.off { background: #95A5A6; } .dm-btn.off:hover { background: #7F8C8D; }
-.dm-btn.on { background: #2ECC71; } .dm-btn.on:hover { background: #27AE60; }
-.dm-btn.blue { background: #2E86C1; } .dm-btn.blue:hover { background: #21618C; }
-.dm-btn.purple { background: #4C1D95; font-size: 8pt; padding: 2px 8px; margin: 0 6px 0 auto; }
+/* bottom-bar buttons are RoundButtons (.dm-rb) in update_premium_toggle's colours: off grey #95A5A6, on the toolbar's
+   accent blue #1d76ed (green read as PASS), a two-way choice (the profile unit) #2E86C1 either way */
+.dm-btn { color: #fff; font: 700 9pt var(--font); height: 26px; padding: 0 10px; cursor: pointer; margin: 0 5px; white-space: nowrap; }
+.dm-btn.off { --f: #95A5A6; }
+.dm-btn.on { --f: #1d76ed; }
+.dm-btn.blue { --f: #2E86C1; }
+.dm-btn.navy { --f: #1B4F72; }
 .dm-stats .lab { font-size: 10pt; margin: 0 10px; white-space: nowrap; }
 .dm-chk { display: inline-flex; align-items: center; font-size: 10pt; margin: 0 10px; white-space: nowrap; }
 .dm-chk i { width: 13px; height: 13px; border: 1px solid #333; background: #fff; margin-right: 4px; display: inline-block; flex: none; }
-.dm-stats .mm { font-size: 10pt; margin: 0 2px 0 10px; }
-.dm-stats .ent { width: 44px; height: 20px; border: 1px solid #000; font: 10pt var(--font); padding: 0 2px; margin: 0 2px; background: #fff; user-select: text; }
+.dm-stats .mm { font-size: 10pt; margin: 0 5px 0 0; }
+.dm-stats .lab:empty { display: none; }
+.dm-stats .ent { width: 44px; height: 20px; border: 1px solid #000; font: 10pt var(--font); padding: 0 2px; margin: 0 2px 0 5px; background: #fff; user-select: text; }
 .dm-plots { flex: 1; display: flex; min-height: 0; background: var(--light); }
 .dm-plots canvas { flex: 1; width: 50%; min-width: 0; height: 100%; display: block; }
 
@@ -102,7 +126,6 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--light)
 .dm-plhead .av { font: 700 10pt var(--font); color: var(--dark); padding: 0 10px; flex: 1; white-space: nowrap; }
 .dm-plhead .btns { display: flex; padding-right: 5px; }
 .dm-plhead .dm-btn { margin: 0 2px; }
-.dm-btn.dis { background: #7F8C8D; cursor: default; }
 .dm-plctl { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 10px 2px 5px; background: var(--light); }
 .dm-plctl span { font: 10pt var(--font); }
 .dm-plbody { flex: 1; min-height: 0; background: #fff; margin: 0 2px 2px 0; border: 1px solid #D5DBDB; overflow: hidden; }
@@ -115,7 +138,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--light)
 .dm-rpage.has-sb pre { padding-right: 19px; }
 .dm-dvh { color: #e5e5e5; font: 700 9pt var(--font); padding: 10px; }
 .dm-dvh .row { display: flex; gap: 6px; margin-top: 8px; }
-.dm-dvh .row span { background: #1F2937; color: #fff; font: 8pt var(--font); padding: 3px 8px; cursor: pointer; }
+.dm-dvh .row span { background: #334155; color: #fff; font: 9pt var(--font); padding: 3px 8px; cursor: pointer; }
 
 /* child windows (Windows 10/11 look) */
 .dm-win { position: fixed; z-index: 500; background: #fff; border: 1px solid #7A7A7A; box-shadow: 0 8px 28px rgba(0,0,0,.38); display: flex; flex-direction: column; overflow: hidden; transition: transform .25s ease-out, opacity .25s ease-out; }

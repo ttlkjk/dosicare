@@ -614,8 +614,8 @@ window.DM_DATA.tourAudio = {
 "hash": "74322cabae97"
 },
 "rep-period-1": {
-"file": "assets/tour/rep-period-1.mp3?v=94c0cfd416eb",
-"hash": "94c0cfd416eb"
+"file": "assets/tour/rep-period-1.mp3?v=74d756a01cab",
+"hash": "74d756a01cab"
 },
 "rep-trend-1": {
 "file": "assets/tour/rep-trend-1.mp3?v=ce7c5387e282",

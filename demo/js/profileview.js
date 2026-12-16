@@ -200,20 +200,21 @@
     });
   }
 
+  // main.py _update_filter_button_styles: navy #1B4F72 = the filter in use, button blue #2874A6 = one to pick
+  // (green and orange were dropped in the original: they read as PASS and caution); no data = the disabled look.
   function styleButtons() {
     const b = u().filterBtns, n = counts(S.all);
-    const set = (btn, bg, fg, text) => { btn.style.background = bg; btn.style.color = fg; btn.textContent = text; };
-    set(b.all, S.filter === 'all' ? '#1B4F72' : '#85929E', '#fff', 'All');
-    if (n.profile) set(b.profile, S.filter === 'profile' ? '#1E8449' : '#27AE60', '#fff', '∿ Profile (' + n.profile + ')');
-    else set(b.profile, '#7F8C8D', '#CCCCCC', '∿ Profile');
-    if (n.pdd) set(b.pdd, S.filter === 'pdd' ? '#CA6F1E' : '#E67E22', '#fff', '↘ PDD (' + n.pdd + ')');
-    else set(b.pdd, '#7F8C8D', '#CCCCCC', '↘ PDD');
-    b.profile.style.cursor = n.profile ? 'pointer' : 'default'; b.pdd.style.cursor = n.pdd ? 'pointer' : 'default';
+    const set = (btn, bg, text, off) => { btn.style.setProperty('--f', bg); btn.classList.toggle('dis', !!off); btn.textContent = text; };
+    set(b.all, S.filter === 'all' ? '#1B4F72' : '#2874A6', 'All');
+    if (n.profile) set(b.profile, S.filter === 'profile' ? '#1B4F72' : '#2874A6', 'Profile (' + n.profile + ')');
+    else set(b.profile, '#7F8C8D', 'Profile', true);
+    if (n.pdd) set(b.pdd, S.filter === 'pdd' ? '#1B4F72' : '#2874A6', 'PDD (' + n.pdd + ')');
+    else set(b.pdd, '#7F8C8D', 'PDD', true);
   }
   function clearButtons() {
     const b = u().filterBtns;
-    [['all', 'All'], ['profile', '∿ Profile'], ['pdd', '↘ PDD']].forEach(([k, t]) => {
-      b[k].style.background = ''; b[k].style.color = ''; b[k].style.cursor = ''; b[k].textContent = t;
+    [['all', 'All'], ['profile', 'Profile'], ['pdd', 'PDD']].forEach(([k, t]) => {
+      b[k].style.removeProperty('--f'); b[k].classList.toggle('dis', k !== 'all'); b[k].textContent = t;
     });
   }
 

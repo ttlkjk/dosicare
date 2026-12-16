@@ -42,7 +42,7 @@
     ptwepid: ['PTW EPID QC 팬텀', '대조도 · 해상도(MTF) · 균일도를 한 장에서'],
     qc3: ['QC-3 EPID 팬텀', '막대 패턴 MTF · 대조도 · 잡음'],
     lasvegas: ['Las Vegas 팬텀: 구멍 28개의 CNR', '구멍 격자를 자동으로 찾아 행 · 열별 판정'],
-    ritepid: ['RIT EPID 팬텀', '막대 패턴과 대조도 단계'],
+    ritepid: ['EPID QA 팬텀', '막대 패턴과 대조도 단계'],
     primusl: ['IBA Primus L (kV)', '막대 패턴 해상도 · 대조도 단계'],
     normi4: ['PTW NORMI 4 (kV)', '해상도 · 저대조도 원판 · 계조'],
     tor18: ['Leeds TOR18-FG (kV)', '원판 18개 대조도 · 막대 해상도'],

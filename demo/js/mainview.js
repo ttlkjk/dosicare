@@ -177,7 +177,7 @@
     rt = on; locked = false; clearTimeout(doneTimer);
     ui.rtBtn.textContent = on ? 'Real-time Profile: ON' : 'Real-time Profile: OFF';
     ui.rtBtn.classList.toggle('on', on); ui.rtBtn.classList.toggle('off', !on);
-    ui.status.textContent = on ? 'Real-time Profile: ACTIVE (Move mouse over image)' : 'Real-time Profile: OFF';
+    ui.status.textContent = on ? 'Real-time Profile: ACTIVE (Move mouse over image)' : '';   // empty when off (main.py 5761)
     centre(); plot(); paint();
     if (on && !doc) startTour(); else stopTour();
   }
@@ -236,7 +236,7 @@
     if (!img) { img = new Image(); img.addEventListener('load', paint); img.src = 'data/' + f.png.file; }
     loaded = true; rt = false;
     setRealtime(false);
-    ui.status.textContent = 'Real-time Profile: OFF';
+    ui.status.textContent = '';
     ui.active.textContent = 'Active View: Image View';
     metadata();
     paint();
@@ -263,7 +263,7 @@
     };
     loaded = true; rt = false;
     setRealtime(false);
-    ui.status.textContent = 'Real-time Profile: OFF';
+    ui.status.textContent = '';
     ui.active.textContent = 'Active View: Image View';
     metadata();
     paint();
@@ -276,9 +276,9 @@
     if (DM.profileview) DM.profileview.reset();
     const S = DM.shell.ui();
     S.setView(0);                                            // leave Plan View / Profile View
-    S.activeView.textContent = 'Active View: Profile View';  // initial label (shell.build)
+    S.activeView.textContent = 'Active View: Image View';  // initial label (shell.build)
     ui.text.textContent = '';
-    ui.status.textContent = 'Real-time Profile: OFF';
+    ui.status.textContent = '';
     DM.shell.drawPlot(ui.h, { title: HEAD });
     DM.shell.drawPlot(ui.v, { title: VEAD });
     DM.shell.showWelcome();

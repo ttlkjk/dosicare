@@ -144,14 +144,14 @@ window.DM_DATA.tour = { chapters: [
       { id: 'mqa-pf-5', say: '요약 숫자와 최종 결과가 나옵니다.', do: { step: 4 } },
     ] },
     { id: 'mqa-trs', lines: [
-      { id: 'mqa-trs-1', say: 'TRS-398 광자 선량 교정입니다. 측정값과 조건을 넣고 계산합니다.', speak: '티알에스 398 광자 선량 교정입니다. 측정값과 조건을 넣고 계산합니다.', do: { click: 'Machine QA > Calibration(TRS-398)' } },
+      { id: 'mqa-trs-1', say: 'TRS-398 광자 선량 교정입니다. 측정값과 조건을 넣고 계산합니다.', speak: '티알에스 398 광자 선량 교정입니다. 측정값과 조건을 넣고 계산합니다.', do: { click: 'Machine QA > Photon TRS-398 Calibration' } },
       { id: 'mqa-trs-2', say: 'Calculate를 누르면 계산 과정과 결과가 한 줄씩 나옵니다.', do: { step: 'end' } },
     ] },
     { id: 'mqa-ele', lines: [
       { id: 'mqa-ele-1', say: '전자선 TRS-398 교정 화면입니다. 여기부터 여섯 개는 원본 프로그램의 캡처입니다.', speak: '전자선 티알에스 398 교정 화면입니다. 여기부터 여섯 개는 원본 프로그램의 캡처입니다.', do: { click: 'Machine QA > Electron TRS-398 Calibration' } },
     ] },
     { id: 'mqa-tg51', lines: [
-      { id: 'mqa-tg51-1', say: 'TG-51 교정도 있습니다. 측정값을 넣고 계산하면 결과 요약이 나옵니다.', speak: '티지 51 교정도 있습니다. 측정값을 넣고 계산하면 결과 요약이 나옵니다.', do: { click: 'Machine QA > Calibration(TG-51)' } },
+      { id: 'mqa-tg51-1', say: 'TG-51 교정도 있습니다. 측정값을 넣고 계산하면 결과 요약이 나옵니다.', speak: '티지 51 교정도 있습니다. 측정값을 넣고 계산하면 결과 요약이 나옵니다.', do: { click: 'Machine QA > Photon TG-51 Calibration' } },
     ] },
     { id: 'mqa-field', lines: [
       { id: 'mqa-field-1', say: 'Field Analysis는 조사야 크기, 대칭도, 평탄도를 분석합니다.', do: { click: 'Machine QA > Field Analysis' } },
@@ -303,7 +303,7 @@ window.DM_DATA.tour = { chapters: [
       { id: 'rep-total-1', say: 'Total Report는 여러 QA 리포트를 골라 한 권으로 합칩니다.', do: { click: 'Reports > Total Report' } },
     ] },
     { id: 'rep-period', lines: [
-      { id: 'rep-period-1', say: 'Period Report는 리포트를 보면서 한글 절차서의 칸을 자동으로 채웁니다.', do: { click: 'Reports > Period_Report_Window' } },
+      { id: 'rep-period-1', say: 'Report Viewer & HWP Editor는 리포트를 보면서 한글 절차서의 칸을 자동으로 채웁니다.', speak: '리포트 뷰어 앤 에이치더블유피 에디터는 리포트를 보면서 한글 절차서의 칸을 자동으로 채웁니다.', do: { click: 'Reports > Report Viewer & HWP Editor' } },
     ] },
     { id: 'rep-trend', lines: [
       { id: 'rep-trend-1', say: 'QA Trend & SPC는 결과를 관리도로 그려, 허용치 안의 변화도 미리 봅니다.', speak: '큐에이 트렌드 앤 에스피씨는 결과를 관리도로 그려, 허용치 안의 변화도 미리 봅니다.', do: { click: 'Reports > QA Trend & SPC' } },

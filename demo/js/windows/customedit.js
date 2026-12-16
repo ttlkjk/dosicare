@@ -38,7 +38,7 @@
     ' ...',
     '-machine_qa_menu.add_command(label="Winston-Lutz Analysis", command=self.run_winston_lutz)',
     '-machine_qa_menu.add_separator()',
-    ' machine_qa_menu.add_command(label="Calibration(TRS-398)", command=self.run_trs398_calibration)',
+    ' machine_qa_menu.add_command(label="Photon TRS-398 Calibration", command=self.run_trs398_calibration)',
   ];
   const NOTE = {
     saved: "사용 설명서의 '내 질문 모음'에 넣었습니다.",

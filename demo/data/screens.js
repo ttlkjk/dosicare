@@ -80,12 +80,6 @@ window.DM_DATA["screens"] = {
    "tab": "PDD Comparison"
   }
  ],
- "Tools > RT Workspace": [
-  {
-   "file": "screens/rt_workspace.png",
-   "tab": null
-  }
- ],
  "Machine QA > Field Analysis": [
   {
    "file": "screens/field_analysis.png",
@@ -110,7 +104,7 @@ window.DM_DATA["screens"] = {
    "tab": null
   }
  ],
- "Machine QA > Calibration(TRS-398)": [
+ "Machine QA > Photon TRS-398 Calibration": [
   {
    "file": "screens/trs398_window.png",
    "tab": null
@@ -130,7 +124,7 @@ window.DM_DATA["screens"] = {
    "tab": "Report (PDF)"
   }
  ],
- "Machine QA > Calibration(TG-51)": [
+ "Machine QA > Photon TG-51 Calibration": [
   {
    "file": "screens/tg52_window.png",
    "tab": null
@@ -270,7 +264,7 @@ window.DM_DATA["screens"] = {
    "tab": null
   }
  ],
- "Image QA > EPID > RIT EPID Phantom": [
+ "Image QA > EPID > EPID QA Phantom": [
   {
    "file": "screens/rit_epid.png",
    "tab": null
@@ -376,7 +370,7 @@ window.DM_DATA["screens"] = {
    "tab": null
   }
  ],
- "Reports > Period_Report_Window": [
+ "Reports > Report Viewer & HWP Editor": [
   {
    "file": "screens/period_report.png",
    "tab": null

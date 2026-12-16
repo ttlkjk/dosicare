@@ -25,6 +25,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Menus nested two deep (Image QA > CT > CATPHAN, Machine QA > MLC QA > Elekta MLC): open only the level under the pointer */
+        .dm-sub-dropdown-content .dm-dropdown-item.has-submenu .dm-sub-dropdown-content { display: none; }
+        .dm-sub-dropdown-content .dm-dropdown-item.has-submenu:hover > .dm-sub-dropdown-content { display: block; }
+        .dm-sub-dropdown-content .dm-dropdown-item { white-space: nowrap; }
+    </style>
 </head>
 <body class="active-dosimachine">
     <!-- Utility Menu Bar -->
@@ -52,7 +58,6 @@
                         <div class="dm-separator"></div>
                         <div class="dm-dropdown-item">Cut <span class="menu-shortcut">Ctrl+X</span></div>
                         <div class="dm-dropdown-item">Copy <span class="menu-shortcut">Ctrl+C</span></div>
-                        <div class="dm-separator"></div>
                         <div class="dm-dropdown-item">Paste <span class="menu-shortcut">Ctrl+V</span></div>
                         <div class="dm-dropdown-item">Delete <span class="menu-shortcut">Del</span></div>
                         <div class="dm-separator"></div>
@@ -65,103 +70,177 @@
                         <div class="dm-dropdown-item" onclick="showDMInvertColor()">Invert Color</div>
                         <div class="dm-separator"></div>
                         <div class="dm-dropdown-item" onclick="showDMDicomComposite()">Dicom Composite</div>
-                        <div class="dm-separator"></div>
                         <div class="dm-dropdown-item" onclick="showDMView('dm-dicom-header-editor-view')">Dicom Header Editor</div>
-                        <div class="dm-separator"></div>
-                        <div class="dm-dropdown-item" onclick="showDMGantryAngleCal()">Gantry_Angle_Cal</div>
-                        <div class="dm-separator"></div>
-                        <div class="dm-dropdown-item" onclick="showDMView('dm-small-tools-view')">Collimator Angle Cal</div>
-                        <div class="dm-separator"></div>
                         <div class="dm-dropdown-item" onclick="showDMView('dm-small-tools-view')">Image_Rotate</div>
                         <div class="dm-separator"></div>
-                        <div class="dm-dropdown-item" onclick="showDMProfileComparison()">Profile Comparison</div>
-                        <div class="dm-dropdown-item" onclick="showDMPDDComparison()">PDD Comparison</div>
+                        <div class="dm-dropdown-item" onclick="showDMGantryAngleCal()">Gantry_Angle_Cal</div>
+                        <div class="dm-dropdown-item" onclick="showDMView('dm-small-tools-view')">Collimator Angle Cal</div>
                         <div class="dm-separator"></div>
+                        <div class="dm-dropdown-item" onclick="showDMProfileComparison()">Profile / PDD Comparison</div>
                         <div class="dm-dropdown-item" onclick="showDMSaveProfileToASC()">Save Profile to ASC</div>
                         <div class="dm-separator"></div>
-                        <div class="dm-dropdown-item" onclick="showDMRTWorkspace()">RT Workspace</div>
                         <div class="dm-dropdown-item" onclick="showDMView('dm-log-recon-view')">Eclipse 로그 선량 재구성</div>
                         <div class="dm-dropdown-item" onclick="showDMView('dm-cbct-dose-view')">CBCT 조직변화 선량</div>
-                        <div class="dm-separator"></div>
-                        <div class="dm-dropdown-item" onclick="showDMView('dm-small-tools-view')">Move PDD Data</div>
                     </div>
                 </div>
                 <!-- 4. Machine QA Menu -->
                 <div class="dm-menu-item dm-only-menu" onclick="if(event.target===this) showDMMenuOverviewMachine()" title="Machine QA 전체 항목 보기">Machine QA
                     <div class="dm-dropdown-content">
                         <div class="dm-dropdown-item" onclick="showDMFieldAnalysis()">Field Analysis</div>
+                        <div class="dm-dropdown-item" onclick="showDM3DEpidPdd()">3D EPID PDD Reconstruction <span class="dm-beta-badge">개발 중</span></div>
                         <div class="dm-separator"></div>
                         <div class="dm-dropdown-item" onclick="showDMStarshotAnalysis()">Starshot Analysis</div>
-                        <div class="dm-separator"></div>
-                        <div class="dm-dropdown-item" onclick="showDMPicketFenceAnalysis()">Picket Fence Analysis</div>
-                        <div class="dm-separator"></div>
                         <div class="dm-dropdown-item" onclick="showDMWinstonLutzAnalysis()">Winston-Lutz Analysis</div>
                         <div class="dm-separator"></div>
-                        <div class="dm-dropdown-item" onclick="showDMPhotonCalibration()">Calibration(TRS-398)</div>
+                        <div class="dm-dropdown-item" onclick="showDMPicketFenceAnalysis()">Picket Fence Analysis</div>
+                        <div class="dm-dropdown-item has-submenu">
+                            <span>MLC QA</span> <span style="font-size: 10px;">▶</span>
+                            <div class="dm-sub-dropdown-content">
+                                <div class="dm-dropdown-item" onclick="showDMMenuOverviewMachine()">EPID Leaf Speed Test</div>
+                                <div class="dm-dropdown-item" onclick="showDMMenuOverviewMachine()">Varian RapidArc QA (Test 0.1 / 0.2 / 1.1 / 1.2)</div>
+                                <div class="dm-dropdown-item" onclick="showDMMenuOverviewMachine()">RapidArc Dose Rate / Gantry Speed / Leaf Speed</div>
+                                <div class="dm-dropdown-item" onclick="showDMMenuOverviewMachine()">MLC Transmission (TG-50)</div>
+                                <div class="dm-dropdown-item has-submenu">
+                                    <span>Elekta MLC</span> <span style="font-size: 10px;">▶</span>
+                                    <div class="dm-sub-dropdown-content">
+                                        <div class="dm-dropdown-item" onclick="showDMMenuOverviewMachine()">2 Image Hancock Test</div>
+                                        <div class="dm-dropdown-item" onclick="showDMMenuOverviewMachine()">4 Image Hancock Test</div>
+                                        <div class="dm-dropdown-item" onclick="showDMMenuOverviewMachine()">Hancock Test With Backup Jaws</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                         <div class="dm-separator"></div>
+                        <div class="dm-dropdown-item" onclick="showDMPhotonCalibration()">Photon TRS-398 Calibration</div>
                         <div class="dm-dropdown-item" onclick="showDMEleCalibration()">Electron TRS-398 Calibration</div>
-                        <div class="dm-separator"></div>
-                        <div class="dm-dropdown-item" onclick="showDMView('dm-tg52-view')">Calibration(TG-51)</div>
-                        <div class="dm-separator"></div>
-                        <div class="dm-dropdown-item" onclick="showDMMLCLog()">Machine Log Analysis</div>
-                        <div class="dm-separator"></div>
-                        <div class="dm-dropdown-item" onclick="showDMMPCAnalyzer()">MPC Analyzer</div>
-                        <div class="dm-separator"></div>
-                        <div class="dm-dropdown-item" onclick="showDMGatingQA()">Gating QA</div>
+                        <div class="dm-dropdown-item" onclick="showDMView('dm-tg52-view')">Photon TG-51 Calibration</div>
+                        <div class="dm-dropdown-item" onclick="showDMView('dm-tg52-view')">Electron TG-51 Calibration</div>
                         <div class="dm-separator"></div>
                         <div class="dm-dropdown-item" onclick="showDMOffsetOutput()">Offset Output</div>
                         <div class="dm-dropdown-item" onclick="showDMView('dm-epid-output-view')">EPID Output Constancy / Wedge Factor</div>
                         <div class="dm-separator"></div>
-                        <div class="dm-dropdown-item" onclick="showDM3DEpidPdd()">3D EPID PDD Reconstruction <span class="dm-beta-badge">개발 중</span></div>
+                        <div class="dm-dropdown-item" onclick="showDMMLCLog()">Machine Log Analysis</div>
+                        <div class="dm-dropdown-item" onclick="showDMMPCAnalyzer()">MPC Analyzer</div>
+                        <div class="dm-separator"></div>
+                        <div class="dm-dropdown-item" onclick="showDMGatingQA()">Gating QA</div>
+                        <div class="dm-separator"></div>
+                        <div class="dm-dropdown-item has-submenu">
+                            <span>TG-148 (TomoTherapy)</span> <span style="font-size: 10px;">▶</span>
+                            <div class="dm-sub-dropdown-content" style="top: auto; bottom: 0;">
+                                <div class="dm-dropdown-item" onclick="showDMMenuOverviewMachine()">Beam Planarity and Jaw Twist</div>
+                                <div class="dm-dropdown-item" onclick="showDMMenuOverviewMachine()">Overhead Laser Position</div>
+                                <div class="dm-dropdown-item" onclick="showDMMenuOverviewMachine()">MLC Twist and Center of Rotation</div>
+                                <div class="dm-dropdown-item" onclick="showDMMenuOverviewMachine()">Field Center vs. Jaw Setting</div>
+                                <div class="dm-dropdown-item" onclick="showDMMenuOverviewMachine()">Couch Translation per Gantry Rotation</div>
+                                <div class="dm-dropdown-item" onclick="showDMMenuOverviewMachine()">Static Gantry Angle</div>
+                                <div class="dm-dropdown-item" onclick="showDMMenuOverviewMachine()">Helical Gantry Angle</div>
+                                <div class="dm-dropdown-item" onclick="showDMMenuOverviewMachine()">Couch Speed Uniformity</div>
+                                <div class="dm-dropdown-item" onclick="showDMMenuOverviewMachine()">Interrupted Treatment</div>
+                                <div class="dm-dropdown-item" onclick="showDMMenuOverviewMachine()">IGRT Alignment</div>
+                                <div class="dm-separator"></div>
+                                <div class="dm-dropdown-item" onclick="showDMMenuOverviewMachine()">Film DQA (Registration &amp; Gamma)</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <!-- 5. Device QA Menu -->
                 <div class="dm-menu-item dm-only-menu" onclick="if(event.target===this) showDMMenuOverviewDevice()" title="Device QA 전체 항목 보기">Device QA
                     <div class="dm-dropdown-content">
                         <div class="dm-dropdown-item" onclick="showSample('MyQA')">MyQA Daily QA</div>
-                        <div class="dm-separator"></div>
                         <div class="dm-dropdown-item" onclick="showSample('BeamCheck')">BeamCheck(Raydose)</div>
-                        <div class="dm-separator"></div>
                         <div class="dm-dropdown-item" onclick="showSample('BC_Plus')">Beamcheckplus</div>
                         <div class="dm-separator"></div>
                         <div class="dm-dropdown-item" onclick="showDMTrajectoryLogQA()">Trajectory log QA</div>
-                        <div class="dm-separator"></div>
                         <div class="dm-dropdown-item" onclick="showSample('T_Log')">DosiCare Trajectory Analyzer</div>
+                        <div class="dm-separator"></div>
+                        <div class="dm-dropdown-item" onclick="showDMMenuOverviewDevice()">Film Calibration</div>
                     </div>
                 </div>
                 <!-- 6. Image QA Menu -->
                 <div class="dm-menu-item dm-only-menu" onclick="if(event.target===this) showDMMenuOverviewImage()" title="Image QA 전체 항목 보기">Image QA
                     <div class="dm-dropdown-content">
-                        <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">팬텀 전체 보기 (Overview)</div>
-                        <div class="dm-separator"></div>
                         <div class="dm-dropdown-item has-submenu">
                             <span>CT</span> <span style="font-size: 10px;">▶</span>
                             <div class="dm-sub-dropdown-content">
-                                <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">ACR CT Phantom (Module 1~4)</div>
-                                <div class="dm-separator"></div>
-                                <div class="dm-dropdown-item" onclick="showDMCatphanMaterial()">CATPHAN Materials (CTP404)</div>
-                                <div class="dm-dropdown-item" onclick="showDMCatphanUniformity()">CATPHAN Uniformity (CTP486)</div>
-                                <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">CATPHAN Low Contrast (CTP515)</div>
-                                <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">CATPHAN Resolution (CTP528)</div>
-                                <div class="dm-separator"></div>
-                                <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">Gammex 467 (전자밀도)</div>
-                                <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">CIRS 062 (전자밀도)</div>
-                                <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">Tomotherapy Cheese (3종)</div>
+                                <div class="dm-dropdown-item has-submenu">
+                                    <span>ACR CT Phantom Analysis</span> <span style="font-size: 10px;">▶</span>
+                                    <div class="dm-sub-dropdown-content">
+                                        <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">Module 1 (CT Number)</div>
+                                        <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">Module 2 (Low Contrast)</div>
+                                        <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">Module 3 (Uniformity)</div>
+                                        <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">Module 4 (Resolution)</div>
+                                    </div>
+                                </div>
+                                <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">CT Water Phantom Analysis</div>
+                                <div class="dm-dropdown-item has-submenu">
+                                    <span>CATPHAN Analysis</span> <span style="font-size: 10px;">▶</span>
+                                    <div class="dm-sub-dropdown-content">
+                                        <div class="dm-dropdown-item" onclick="showDMCatphanMaterial()">Materials (CTP404)</div>
+                                        <div class="dm-dropdown-item" onclick="showDMCatphanUniformity()">Uniformity (CTP486)</div>
+                                        <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">Low Contrast (CTP515)</div>
+                                        <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">Resolution (CTP528)</div>
+                                    </div>
+                                </div>
+                                <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">XVI CATPHAN Analysis</div>
+                                <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">Siemens OBI Analysis</div>
+                                <div class="dm-dropdown-item has-submenu">
+                                    <span>Electron Density Analysis</span> <span style="font-size: 10px;">▶</span>
+                                    <div class="dm-sub-dropdown-content">
+                                        <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">PTW Electron Density Phantom</div>
+                                        <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">PTW RUBY Electron Density Insert</div>
+                                        <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">Gammex 467 Phantom</div>
+                                        <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">CIRS 062 Phantom</div>
+                                        <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">Tomotherapy Cheese Materials Phantom</div>
+                                        <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">Tomotherapy Cheese Resolution Phantom</div>
+                                        <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">Tomotherapy Cheese Noise and Uniformity Phantom</div>
+                                    </div>
+                                </div>
+                                <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">GE Phantom Analysis</div>
+                                <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">Leeds Dental Phantom</div>
                             </div>
                         </div>
+                        <div class="dm-dropdown-item has-submenu">
+                            <span>MR</span> <span style="font-size: 10px;">▶</span>
+                            <div class="dm-sub-dropdown-content">
+                                <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">ACR Large MR Phantom</div>
+                                <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">ACR Small MR Phantom</div>
+                            </div>
+                        </div>
+                        <div class="dm-separator"></div>
                         <div class="dm-dropdown-item has-submenu">
                             <span>EPID</span> <span style="font-size: 10px;">▶</span>
                             <div class="dm-sub-dropdown-content">
                                 <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">PTW EPID QC Phantom</div>
+                                <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">QC-3 EPID Phantom</div>
                                 <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">Las Vegas EPID Phantom</div>
-                                <div class="dm-dropdown-item" onclick="showDMRITEPID()">RIT EPID Phantom</div>
+                                <div class="dm-dropdown-item" onclick="showDMRITEPID()">EPID QA Phantom</div>
                             </div>
                         </div>
                         <div class="dm-dropdown-item has-submenu">
                             <span>kV Imaging</span> <span style="font-size: 10px;">▶</span>
                             <div class="dm-sub-dropdown-content">
                                 <div class="dm-dropdown-item" onclick="showDMIBAPrimusL()">IBA Primus L Phantom</div>
+                                <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">PTW NORMI 4 Phantom</div>
                                 <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">Leeds TOR18 Phantom</div>
+                                <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">QCkV-1 Phantom</div>
+                            </div>
+                        </div>
+                        <div class="dm-separator"></div>
+                        <div class="dm-dropdown-item has-submenu">
+                            <span>Isocube Phantom</span> <span style="font-size: 10px;">▶</span>
+                            <div class="dm-sub-dropdown-content">
+                                <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">Isocube Test 1: kV-MV Coincidence</div>
+                                <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">Isocube Test 2: CBCT</div>
+                                <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">Isocube Test 3: kV Collimation</div>
+                                <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">Isocube Test 4: MV Rad.- Light Coincidence</div>
+                                <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">Isocube 6 DOF Couch Test</div>
+                            </div>
+                        </div>
+                        <div class="dm-dropdown-item has-submenu">
+                            <span>PentaGuide Phantom</span> <span style="font-size: 10px;">▶</span>
+                            <div class="dm-sub-dropdown-content">
+                                <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">PentaGuide Test 1: DRR-MV-kV Coincidence</div>
+                                <div class="dm-dropdown-item" onclick="showDMView('dm-image-qa-view')">PentaGuide Test 2: CBCT</div>
                             </div>
                         </div>
                     </div>
@@ -170,32 +249,26 @@
                 <div class="dm-menu-item dm-only-menu" onclick="if(event.target===this) showDMMenuOverviewData()" title="Data Handling 전체 항목 보기">Data Handling
                     <div class="dm-dropdown-content">
                         <div class="dm-dropdown-item" onclick="showDMSmoothing()">Smoothing...</div>
+                        <div class="dm-dropdown-item" onclick="showDMResetSmoothing()">Reset Smoothing</div>
+                        <div class="dm-separator"></div>
                         <div class="dm-dropdown-item" onclick="showDMIonizationToDose()">Ionization to Dose...</div>
                         <div class="dm-dropdown-item" onclick="showDMEditCurve()">Edit Curve...</div>
                         <div class="dm-separator"></div>
-                        <div class="dm-dropdown-item" onclick="showDMToggleCrop()">Toggle Crop</div>
-                        <div class="dm-separator"></div>
                         <div class="dm-dropdown-item" onclick="showDMAlignProfiles()">Align Profiles</div>
-                        <div class="dm-separator"></div>
-                        <div class="dm-dropdown-item" onclick="showDMSetPixelSpacing()">Set Pixel Spacing</div>
-                        <div class="dm-separator"></div>
-                        <div class="dm-dropdown-item" onclick="showDMResetSmoothing()">Reset Smoothing</div>
-                        <div class="dm-separator"></div>
                         <div class="dm-dropdown-item" onclick="showDMMakeSymmetric()">Make Symmetric</div>
                         <div class="dm-dropdown-item" onclick="showDMMove()">Move</div>
-                        <div class="dm-separator"></div>
+                        <div class="dm-dropdown-item" onclick="showDMCAXCorrection()">CAX Correction...</div>
                         <div class="dm-dropdown-item" onclick="showDMResample()">Resample...</div>
                         <div class="dm-dropdown-item" onclick="showDMRescale()">Rescale...</div>
                         <div class="dm-separator"></div>
-                        <div class="dm-dropdown-item" onclick="showDMCAXCorrection()">CAX Correction...</div>
+                        <div class="dm-dropdown-item" onclick="showDMToggleCrop()">Toggle Crop</div>
+                        <div class="dm-dropdown-item" onclick="showDMSetPixelSpacing()">Set Pixel Spacing</div>
                     </div>
                 </div>
                 <!-- 8. RTPS Menu -->
                 <div class="dm-menu-item dm-only-menu" onclick="if(event.target===this) showDMMenuOverviewRtps()" title="RTPS 전체 항목 보기">RTPS
                     <div class="dm-dropdown-content">
                         <div class="dm-dropdown-item" onclick="showDMTransferData()">Transfer Data...</div>
-                        <div class="dm-separator"></div>
-                        <div class="dm-dropdown-item" onclick="showDMTransferData()">RTPS queue...</div>
                         <div class="dm-separator"></div>
                         <div class="dm-dropdown-item" onclick="showDMRTPSSetup()">RTPS Setup...</div>
                     </div>
@@ -206,13 +279,11 @@
                         <div class="dm-dropdown-item" onclick="showDMProfileReport()">Profile Analyze & Report(PDF)</div>
                         <div class="dm-separator"></div>
                         <div class="dm-dropdown-item" onclick="showDMView('dm-pdd-report-view')">Auto PDD Report</div>
-                        <div class="dm-separator"></div>
                         <div class="dm-dropdown-item" onclick="showDMView('dm-pdd-report-view')">Photon PDD Report</div>
                         <div class="dm-dropdown-item" onclick="showDMView('dm-pdd-report-view')">Electron PDD Report</div>
                         <div class="dm-separator"></div>
                         <div class="dm-dropdown-item" onclick="showDMTotalReport()">Total Report</div>
-                        <div class="dm-separator"></div>
-                        <div class="dm-dropdown-item" onclick="showDMPeriodReport()">Period_Report_Window</div>
+                        <div class="dm-dropdown-item" onclick="showDMPeriodReport()">Report Viewer &amp; HWP Editor</div>
                         <div class="dm-separator"></div>
                         <div class="dm-dropdown-item" onclick="showDMView('dm-qa-trend-view')">QA Trend &amp; SPC</div>
                         <div class="dm-separator"></div>
@@ -227,10 +298,10 @@
                 <div class="dm-menu-item help-active">도움말 (Help)
                     <div class="dm-dropdown-content">
                         <div class="dm-dropdown-item" onclick="showDMAbout()">About</div>
-                        <div class="dm-separator"></div>
                         <div class="dm-dropdown-item" onclick="showDMDemoStatus()">Demo Status</div>
                         <div class="dm-separator"></div>
-                        <div class="dm-dropdown-item" onclick="goHome()">Features</div>
+                        <div class="dm-dropdown-item" title="소스 설치본에서만 메뉴에 나타납니다.">질문 / 맞춤 수정 (Claude) <span class="menu-shortcut">소스 설치본만</span></div>
+                        <div class="dm-dropdown-item">사용 설명서</div>
                     </div>
                 </div>
             </div>
@@ -922,7 +993,7 @@
                     <div class="dm-feature-card">
                         <span class="dm-feature-icon">🖼️</span>
                         <h3>Image & Device QA</h3>
-                        <p>CT(ACR CT, CATPHAN 4개 모듈, 전자밀도 팬텀 5종) · EPID(PTW, Las Vegas, RIT) · kV(IBA Primus L, Leeds TOR18) 팬텀 분석, MPC Analyzer, Trajectory Log QA</p>
+                        <p>CT(ACR CT, CT Water, CATPHAN 4개 모듈, XVI CATPHAN, Siemens OBI, 전자밀도 메뉴 7종, GE, Leeds Dental) · MR(ACR Large · Small) · EPID(PTW EPID QC, QC-3, Las Vegas, EPID QA Phantom) · kV(IBA Primus L, PTW NORMI 4, Leeds TOR18, QCkV-1) · Isocube · PentaGuide 팬텀 분석, MPC Analyzer, Trajectory Log QA, Film Calibration</p>
                     </div>
                     <div class="dm-feature-card">
                         <span class="dm-feature-icon">🖥️</span>
@@ -1137,6 +1208,11 @@
                                 <span class="dm-mo-desc">DICOM 태그를 확인하고 고칩니다.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-small-tools-view')" title="Image_Rotate 화면 열기">
+                                <span class="dm-mo-name">Image_Rotate</span>
+                                <span class="dm-mo-desc">영상을 원하는 각도로 돌립니다.</span>
+                                <span class="dm-mo-go">열기 →</span>
+                            </li>
                             <li class="dm-mo-row dm-mo-live" onclick="showDMGantryAngleCal()" title="Gantry_Angle_Cal 화면 열기">
                                 <span class="dm-mo-name">Gantry_Angle_Cal</span>
                                 <span class="dm-mo-desc">영상으로 갠트리 각도를 확인합니다.</span>
@@ -1147,29 +1223,14 @@
                                 <span class="dm-mo-desc">콜리메이터 스타샷 영상으로 회전 중심을 확인합니다.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
-                            <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-small-tools-view')" title="Image_Rotate 화면 열기">
-                                <span class="dm-mo-name">Image_Rotate</span>
-                                <span class="dm-mo-desc">영상을 원하는 각도로 돌립니다.</span>
-                                <span class="dm-mo-go">열기 →</span>
-                            </li>
-                            <li class="dm-mo-row dm-mo-live" onclick="showDMProfileComparison()" title="Profile Comparison 화면 열기">
-                                <span class="dm-mo-name">Profile Comparison</span>
-                                <span class="dm-mo-desc">여러 빔 프로파일을 겹쳐 비교합니다.</span>
-                                <span class="dm-mo-go">열기 →</span>
-                            </li>
-                            <li class="dm-mo-row dm-mo-live" onclick="showDMPDDComparison()" title="PDD Comparison 화면 열기">
-                                <span class="dm-mo-name">PDD Comparison</span>
-                                <span class="dm-mo-desc">심부선량 곡선을 겹쳐 비교합니다.</span>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMProfileComparison()" title="Profile / PDD Comparison 화면 열기">
+                                <span class="dm-mo-name">Profile / PDD Comparison</span>
+                                <span class="dm-mo-desc">여러 빔 프로파일이나 심부선량(PDD) 곡선을 겹쳐 비교합니다. 예전의 Profile Comparison과 PDD Comparison을 한 메뉴로 합쳤습니다. PDD 비교 설명은 <a href="javascript:void(0)" onclick="event.stopPropagation(); showDMPDDComparison()">여기</a>에 있습니다.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
                             <li class="dm-mo-row dm-mo-live" onclick="showDMSaveProfileToASC()" title="Save Profile to ASC 화면 열기">
                                 <span class="dm-mo-name">Save Profile to ASC</span>
                                 <span class="dm-mo-desc">프로파일 데이터를 ASC 형식으로 저장합니다.</span>
-                                <span class="dm-mo-go">열기 →</span>
-                            </li>
-                            <li class="dm-mo-row dm-mo-live" onclick="showDMRTWorkspace()" title="RT Workspace 화면 열기">
-                                <span class="dm-mo-name">RT Workspace</span>
-                                <span class="dm-mo-desc">RT Plan · Dose · Structure 파일을 모아 봅니다.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
                             <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-log-recon-view')" title="Eclipse 로그 선량 재구성 화면 열기">
@@ -1182,13 +1243,8 @@
                                 <span class="dm-mo-desc">치료 중 몸이 변했을 때의 선량을 CBCT로 다시 봅니다.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
-                            <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-small-tools-view')" title="Move PDD Data 화면 열기">
-                                <span class="dm-mo-name">Move PDD Data</span>
-                                <span class="dm-mo-desc">PDD 데이터의 깊이 위치를 옮깁니다.</span>
-                                <span class="dm-mo-go">열기 →</span>
-                            </li>
                     </ul>
-                    <p class="dm-mo-foot">항목 13개 · 각 항목을 누르면 해당 화면으로 이동합니다.</p>
+                    <p class="dm-mo-foot">항목 10개 · 각 항목을 누르면 해당 화면으로 이동합니다.</p>
                 </div>
             </div>
 
@@ -1196,11 +1252,16 @@
             <div id="dm-menu-overview-machine" class="myqa-summary-view" style="display: none; flex-direction: column; align-items: center; width: 100%;">
                 <div class="myqa-premium-header" style="width: 100%; position: relative; z-index: 1;">
                     <h2><span class="icon">🎯</span> Machine QA — 가속기 자체를 검증하는 핵심 메뉴</h2>
-                    <p class="dm-mo-lede">절대선량 교정부터 아이소센터 · MLC · 호흡 동기까지, 가속기 성능을 검증하는 항목입니다.</p>
+                    <p class="dm-mo-lede">절대선량 교정부터 아이소센터 · MLC · 호흡 동기 · TomoTherapy까지, 가속기 성능을 검증하는 항목입니다.</p>
                     <ul class="dm-mo-list">
                             <li class="dm-mo-row dm-mo-live" onclick="showDMFieldAnalysis()" title="Field Analysis 화면 열기">
                                 <span class="dm-mo-name">Field Analysis</span>
                                 <span class="dm-mo-desc">평탄도 · 대칭도 · 반음영 · 빔 중심 이탈을 계산합니다.</span>
+                                <span class="dm-mo-go">열기 →</span>
+                            </li>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDM3DEpidPdd()" title="3D EPID PDD Reconstruction 화면 열기">
+                                <span class="dm-mo-name">3D EPID PDD Reconstruction <span class="dm-beta-badge">개발 중</span></span>
+                                <span class="dm-mo-desc">EPID 영상으로 심부선량을 재구성합니다.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
                             <li class="dm-mo-row dm-mo-live" onclick="showDMStarshotAnalysis()" title="Starshot Analysis 화면 열기">
@@ -1208,18 +1269,22 @@
                                 <span class="dm-mo-desc">갠트리 · 콜리메이터 · 카우치 회전축의 정확도를 봅니다.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
-                            <li class="dm-mo-row dm-mo-live" onclick="showDMPicketFenceAnalysis()" title="Picket Fence Analysis 화면 열기">
-                                <span class="dm-mo-name">Picket Fence Analysis</span>
-                                <span class="dm-mo-desc">MLC 위치 정확도를 평가합니다.</span>
-                                <span class="dm-mo-go">열기 →</span>
-                            </li>
                             <li class="dm-mo-row dm-mo-live" onclick="showDMWinstonLutzAnalysis()" title="Winston-Lutz Analysis 화면 열기">
                                 <span class="dm-mo-name">Winston-Lutz Analysis</span>
                                 <span class="dm-mo-desc">회전 중심 일치도를 확인합니다. 같은 영상으로 가상 Starshot도 만듭니다.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
-                            <li class="dm-mo-row dm-mo-live" onclick="showDMPhotonCalibration()" title="Calibration(TRS-398) 화면 열기">
-                                <span class="dm-mo-name">Calibration(TRS-398)</span>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMPicketFenceAnalysis()" title="Picket Fence Analysis 화면 열기">
+                                <span class="dm-mo-name">Picket Fence Analysis</span>
+                                <span class="dm-mo-desc">MLC 위치 정확도를 평가합니다.</span>
+                                <span class="dm-mo-go">열기 →</span>
+                            </li>
+                            <li class="dm-mo-row">
+                                <span class="dm-mo-name">MLC QA ▶</span>
+                                <span class="dm-mo-desc">하위 메뉴 7개: EPID Leaf Speed Test, Varian RapidArc QA (Test 0.1 / 0.2 / 1.1 / 1.2), RapidArc Dose Rate / Gantry Speed / Leaf Speed, MLC Transmission (TG-50), Elekta MLC(2 Image Hancock Test, 4 Image Hancock Test, Hancock Test With Backup Jaws). 이 홈페이지에는 아직 설명 화면이 없습니다.</span>
+                            </li>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMPhotonCalibration()" title="Photon TRS-398 Calibration 화면 열기">
+                                <span class="dm-mo-name">Photon TRS-398 Calibration</span>
                                 <span class="dm-mo-desc">IAEA TRS-398 기반 광자선 절대선량 교정.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
@@ -1228,9 +1293,24 @@
                                 <span class="dm-mo-desc">전자선 절대선량 교정.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
-                            <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-tg52-view')" title="Calibration(TG-51) 화면 열기">
-                                <span class="dm-mo-name">Calibration(TG-51)</span>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-tg52-view')" title="Photon TG-51 Calibration 화면 열기">
+                                <span class="dm-mo-name">Photon TG-51 Calibration</span>
                                 <span class="dm-mo-desc">AAPM TG-51 기반 광자선 절대선량 교정.</span>
+                                <span class="dm-mo-go">열기 →</span>
+                            </li>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-tg52-view')" title="Electron TG-51 Calibration 설명 열기">
+                                <span class="dm-mo-name">Electron TG-51 Calibration</span>
+                                <span class="dm-mo-desc">AAPM TG-51 기반 전자선 절대선량 교정. 원통형 전리함만 씁니다.</span>
+                                <span class="dm-mo-go">열기 →</span>
+                            </li>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMOffsetOutput()" title="Offset Output 화면 열기">
+                                <span class="dm-mo-name">Offset Output</span>
+                                <span class="dm-mo-desc">필드 정렬과 중심점을 자동으로 찾습니다.</span>
+                                <span class="dm-mo-go">열기 →</span>
+                            </li>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-epid-output-view')" title="EPID Output Constancy / Wedge Factor 화면 열기">
+                                <span class="dm-mo-name">EPID Output Constancy / Wedge Factor</span>
+                                <span class="dm-mo-desc">EPID 영상으로 출력 항상성과 웨지 인자를 점검합니다.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
                             <li class="dm-mo-row dm-mo-live" onclick="showDMMLCLog()" title="Machine Log Analysis 화면 열기">
@@ -1248,23 +1328,12 @@
                                 <span class="dm-mo-desc">게이팅 빔의 켜짐 · 꺼짐 시간차와 위치 재현성을 봅니다.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
-                            <li class="dm-mo-row dm-mo-live" onclick="showDMOffsetOutput()" title="Offset Output 화면 열기">
-                                <span class="dm-mo-name">Offset Output</span>
-                                <span class="dm-mo-desc">필드 정렬과 중심점을 자동으로 찾습니다.</span>
-                                <span class="dm-mo-go">열기 →</span>
-                            </li>
-                            <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-epid-output-view')" title="EPID Output Constancy / Wedge Factor 화면 열기">
-                                <span class="dm-mo-name">EPID Output Constancy / Wedge Factor</span>
-                                <span class="dm-mo-desc">EPID 영상으로 출력 항상성과 웨지 인자를 점검합니다.</span>
-                                <span class="dm-mo-go">열기 →</span>
-                            </li>
-                            <li class="dm-mo-row dm-mo-live" onclick="showDM3DEpidPdd()" title="3D EPID PDD Reconstruction 화면 열기">
-                                <span class="dm-mo-name">3D EPID PDD Reconstruction <span class="dm-beta-badge">개발 중</span></span>
-                                <span class="dm-mo-desc">EPID 영상으로 심부선량을 재구성합니다.</span>
-                                <span class="dm-mo-go">열기 →</span>
+                            <li class="dm-mo-row">
+                                <span class="dm-mo-name">TG-148 (TomoTherapy) ▶</span>
+                                <span class="dm-mo-desc">하위 메뉴 11개: TomoTherapy 필름 시험 10종(Beam Planarity and Jaw Twist, Overhead Laser Position, MLC Twist and Center of Rotation, Field Center vs. Jaw Setting, Couch Translation per Gantry Rotation, Static Gantry Angle, Helical Gantry Angle, Couch Speed Uniformity, Interrupted Treatment, IGRT Alignment)과 Film DQA (Registration &amp; Gamma). 이 홈페이지에는 아직 설명 화면이 없습니다.</span>
                             </li>
                     </ul>
-                    <p class="dm-mo-foot">항목 13개 · 각 항목을 누르면 해당 화면으로 이동합니다.</p>
+                    <p class="dm-mo-foot">항목 16개 (MLC QA 하위 7개, TG-148 하위 11개는 따로) · 설명 화면이 있는 항목은 누르면 해당 화면으로 이동합니다.</p>
                 </div>
             </div>
 
@@ -1299,8 +1368,12 @@
                                 <span class="dm-mo-desc">로그 폴더를 치료 · QA로 나눠 세션별로 봅니다.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
+                            <li class="dm-mo-row">
+                                <span class="dm-mo-name">Film Calibration</span>
+                                <span class="dm-mo-desc">스캐너 픽셀 크기, OD 스텝 웨지, 선량 보정 곡선(.CAL), 선량 지도를 한 창에서 다룹니다. 이 홈페이지에는 아직 설명 화면이 없습니다.</span>
+                            </li>
                     </ul>
-                    <p class="dm-mo-foot">항목 5개 · 각 항목을 누르면 해당 화면으로 이동합니다.</p>
+                    <p class="dm-mo-foot">항목 6개 · 설명 화면이 있는 항목은 누르면 해당 화면으로 이동합니다.</p>
                 </div>
             </div>
 
@@ -1308,16 +1381,16 @@
             <div id="dm-menu-overview-image" class="myqa-summary-view" style="display: none; flex-direction: column; align-items: center; width: 100%;">
                 <div class="myqa-premium-header" style="width: 100%; position: relative; z-index: 1;">
                     <h2><span class="icon">🖼️</span> Image QA — 치료용 영상 장치 품질 검증</h2>
-                    <p class="dm-mo-lede">CT · EPID · kV 영상 장치의 화질과 기하를 팬텀 영상으로 점검합니다. CatPhan은 503 · 504 · 600 · 604를 지원합니다.</p>
+                    <p class="dm-mo-lede">CT · MR · EPID · kV 영상 장치의 화질과 기하, IGRT 중심 일치를 팬텀 영상으로 점검합니다. CatPhan은 503 · 504 · 600 · 604를 지원합니다. 지원 팬텀과 측정 항목은 <a href="javascript:void(0)" onclick="showDMView('dm-image-qa-view')">팬텀 전체 보기</a>에서 한 표로 볼 수 있습니다.</p>
                     <ul class="dm-mo-list">
-                            <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-image-qa-view')" title="팬텀 전체 보기 화면 열기">
-                                <span class="dm-mo-name">팬텀 전체 보기</span>
-                                <span class="dm-mo-desc">지원 팬텀과 측정 항목을 한 표로 봅니다.</span>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-image-qa-view')" title="ACR CT Phantom Analysis 화면 열기">
+                                <span class="dm-mo-name">ACR CT Phantom Analysis (Module 1~4) <span class="dm-beta-badge">개발 중</span></span>
+                                <span class="dm-mo-desc">CT 값 선형성, 저대조, 균일도, 해상도.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
-                            <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-image-qa-view')" title="ACR CT Phantom (Module 1~4) 화면 열기">
-                                <span class="dm-mo-name">ACR CT Phantom (Module 1~4) <span class="dm-beta-badge">개발 중</span></span>
-                                <span class="dm-mo-desc">CT 값 선형성, 저대조, 균일도, 해상도.</span>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-image-qa-view')" title="CT Water Phantom Analysis 화면 열기">
+                                <span class="dm-mo-name">CT Water Phantom Analysis <span class="dm-beta-badge">개발 중</span></span>
+                                <span class="dm-mo-desc">중심과 가장자리 균일도.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
                             <li class="dm-mo-row dm-mo-live" onclick="showDMCatphanMaterial()" title="CATPHAN Materials (CTP404) 화면 열기">
@@ -1340,14 +1413,44 @@
                                 <span class="dm-mo-desc">공간 해상도(lp/cm).</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-image-qa-view')" title="XVI CATPHAN Analysis 화면 열기">
+                                <span class="dm-mo-name">XVI CATPHAN Analysis <span class="dm-beta-badge">개발 중</span></span>
+                                <span class="dm-mo-desc">Elekta XVI 영상의 저대조, 해상도, 균일도.</span>
+                                <span class="dm-mo-go">열기 →</span>
+                            </li>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-image-qa-view')" title="Siemens OBI Analysis 화면 열기">
+                                <span class="dm-mo-name">Siemens OBI Analysis <span class="dm-beta-badge">개발 중</span></span>
+                                <span class="dm-mo-desc">기하, 균일도, 해상도, 대조도.</span>
+                                <span class="dm-mo-go">열기 →</span>
+                            </li>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-image-qa-view')" title="PTW 전자밀도 팬텀 화면 열기">
+                                <span class="dm-mo-name">PTW Electron Density Phantom · PTW RUBY Electron Density Insert <span class="dm-beta-badge">개발 중</span></span>
+                                <span class="dm-mo-desc">Electron Density Analysis 메뉴. 19구멍 전자밀도 팬텀과 RUBY 삽입물(앞 · 뒤 영상).</span>
+                                <span class="dm-mo-go">열기 →</span>
+                            </li>
                             <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-image-qa-view')" title="Gammex 467 · CIRS 062 화면 열기">
                                 <span class="dm-mo-name">Gammex 467 · CIRS 062 <span class="dm-beta-badge">개발 중</span></span>
-                                <span class="dm-mo-desc">전자밀도 플러그.</span>
+                                <span class="dm-mo-desc">Electron Density Analysis 메뉴. 전자밀도 플러그.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
                             <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-image-qa-view')" title="Tomotherapy Cheese 화면 열기">
-                                <span class="dm-mo-name">Tomotherapy Cheese <span class="dm-beta-badge">개발 중</span></span>
-                                <span class="dm-mo-desc">물질 플러그 HU, 해상도, 노이즈 · 균일도.</span>
+                                <span class="dm-mo-name">Tomotherapy Cheese (Materials · Resolution · Noise and Uniformity) <span class="dm-beta-badge">개발 중</span></span>
+                                <span class="dm-mo-desc">Electron Density Analysis 메뉴. 물질 플러그 HU, 해상도, 노이즈 · 균일도.</span>
+                                <span class="dm-mo-go">열기 →</span>
+                            </li>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-image-qa-view')" title="GE Phantom Analysis 화면 열기">
+                                <span class="dm-mo-name">GE Phantom Analysis <span class="dm-beta-badge">개발 중</span></span>
+                                <span class="dm-mo-desc">대조도, 저대조, 잡음 · 균일도.</span>
+                                <span class="dm-mo-go">열기 →</span>
+                            </li>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-image-qa-view')" title="Leeds Dental Phantom 화면 열기">
+                                <span class="dm-mo-name">Leeds Dental Phantom <span class="dm-beta-badge">개발 중</span></span>
+                                <span class="dm-mo-desc">균일도, 기하, 대조도, 해상도.</span>
+                                <span class="dm-mo-go">열기 →</span>
+                            </li>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-image-qa-view')" title="ACR MR Phantom 화면 열기">
+                                <span class="dm-mo-name">ACR Large MR Phantom · ACR Small MR Phantom <span class="dm-beta-badge">개발 중</span></span>
+                                <span class="dm-mo-desc">MR 메뉴. Large는 슬라이스 8장으로 길이, 두께, 영상 균일도(PIU), 고스트, 저대조를 봅니다.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
                             <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-image-qa-view')" title="PTW EPID QC Phantom 화면 열기">
@@ -1355,13 +1458,18 @@
                                 <span class="dm-mo-desc">계단 대조, 기하, 해상도, 저대조.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-image-qa-view')" title="QC-3 EPID Phantom 화면 열기">
+                                <span class="dm-mo-name">QC-3 EPID Phantom <span class="dm-beta-badge">개발 중</span></span>
+                                <span class="dm-mo-desc">CNR, 잡음, 막대 변조(해상도).</span>
+                                <span class="dm-mo-go">열기 →</span>
+                            </li>
                             <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-image-qa-view')" title="Las Vegas EPID Phantom 화면 열기">
                                 <span class="dm-mo-name">Las Vegas EPID Phantom <span class="dm-beta-badge">개발 중</span></span>
                                 <span class="dm-mo-desc">구멍별 대조 대 잡음비.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
-                            <li class="dm-mo-row dm-mo-live" onclick="showDMRITEPID()" title="RIT EPID Phantom 화면 열기">
-                                <span class="dm-mo-name">RIT EPID Phantom</span>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMRITEPID()" title="EPID QA Phantom 화면 열기">
+                                <span class="dm-mo-name">EPID QA Phantom</span>
                                 <span class="dm-mo-desc">노이즈와 중심 위치.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
@@ -1370,13 +1478,33 @@
                                 <span class="dm-mo-desc">계단 CNR, MTF, 기하.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-image-qa-view')" title="PTW NORMI 4 Phantom 화면 열기">
+                                <span class="dm-mo-name">PTW NORMI 4 Phantom <span class="dm-beta-badge">개발 중</span></span>
+                                <span class="dm-mo-desc">원판 대조도, 막대 해상도.</span>
+                                <span class="dm-mo-go">열기 →</span>
+                            </li>
                             <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-image-qa-view')" title="Leeds TOR18 Phantom 화면 열기">
                                 <span class="dm-mo-name">Leeds TOR18 Phantom <span class="dm-beta-badge">개발 중</span></span>
                                 <span class="dm-mo-desc">kV 영상 대조와 해상도.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-image-qa-view')" title="QCkV-1 Phantom 화면 열기">
+                                <span class="dm-mo-name">QCkV-1 Phantom <span class="dm-beta-badge">개발 중</span></span>
+                                <span class="dm-mo-desc">CNR, 잡음, 막대 변조.</span>
+                                <span class="dm-mo-go">열기 →</span>
+                            </li>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-image-qa-view')" title="Isocube Phantom 화면 열기">
+                                <span class="dm-mo-name">Isocube Phantom (Test 1~4, 6 DOF Couch Test) <span class="dm-beta-badge">개발 중</span></span>
+                                <span class="dm-mo-desc">kV-MV 일치, CBCT, kV 조사야, MV 방사선-광조사야 일치, 6축 카우치. 중심 차이를 축별 mm로 보여 줍니다.</span>
+                                <span class="dm-mo-go">열기 →</span>
+                            </li>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMView('dm-image-qa-view')" title="PentaGuide Phantom 화면 열기">
+                                <span class="dm-mo-name">PentaGuide Phantom (Test 1 · 2) <span class="dm-beta-badge">개발 중</span></span>
+                                <span class="dm-mo-desc">DRR-MV-kV 일치, CT-CBCT 일치.</span>
+                                <span class="dm-mo-go">열기 →</span>
+                            </li>
                     </ul>
-                    <p class="dm-mo-foot">항목 13개 · 각 항목을 누르면 해당 화면으로 이동합니다.</p>
+                    <p class="dm-mo-foot">하위 메뉴 6개(CT · MR · EPID · kV Imaging · Isocube · PentaGuide), 분석 항목 37개 · 각 항목을 누르면 해당 화면으로 이동합니다.</p>
                 </div>
             </div>
 
@@ -1391,6 +1519,11 @@
                                 <span class="dm-mo-desc">측정 노이즈를 줄입니다.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMResetSmoothing()" title="Reset Smoothing 화면 열기">
+                                <span class="dm-mo-name">Reset Smoothing</span>
+                                <span class="dm-mo-desc">스무딩을 끄고 기본 설정으로 되돌립니다.</span>
+                                <span class="dm-mo-go">열기 →</span>
+                            </li>
                             <li class="dm-mo-row dm-mo-live" onclick="showDMIonizationToDose()" title="Ionization to Dose... 화면 열기">
                                 <span class="dm-mo-name">Ionization to Dose...</span>
                                 <span class="dm-mo-desc">전리량을 선량으로 환산합니다.</span>
@@ -1401,24 +1534,9 @@
                                 <span class="dm-mo-desc">곡선을 직접 고칩니다.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
-                            <li class="dm-mo-row dm-mo-live" onclick="showDMToggleCrop()" title="Toggle Crop 화면 열기">
-                                <span class="dm-mo-name">Toggle Crop</span>
-                                <span class="dm-mo-desc">영상에서 영역을 골라 잘라냅니다.</span>
-                                <span class="dm-mo-go">열기 →</span>
-                            </li>
                             <li class="dm-mo-row dm-mo-live" onclick="showDMAlignProfiles()" title="Align Profiles 화면 열기">
                                 <span class="dm-mo-name">Align Profiles</span>
                                 <span class="dm-mo-desc">측정 십자선을 빔 중심에 자동으로 맞춥니다.</span>
-                                <span class="dm-mo-go">열기 →</span>
-                            </li>
-                            <li class="dm-mo-row dm-mo-live" onclick="showDMSetPixelSpacing()" title="Set Pixel Spacing 화면 열기">
-                                <span class="dm-mo-name">Set Pixel Spacing</span>
-                                <span class="dm-mo-desc">영상의 mm/픽셀 값을 직접 넣습니다.</span>
-                                <span class="dm-mo-go">열기 →</span>
-                            </li>
-                            <li class="dm-mo-row dm-mo-live" onclick="showDMResetSmoothing()" title="Reset Smoothing 화면 열기">
-                                <span class="dm-mo-name">Reset Smoothing</span>
-                                <span class="dm-mo-desc">스무딩을 끄고 기본 설정으로 되돌립니다.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
                             <li class="dm-mo-row dm-mo-live" onclick="showDMMakeSymmetric()" title="Make Symmetric 화면 열기">
@@ -1431,6 +1549,11 @@
                                 <span class="dm-mo-desc">데이터 위치를 옮깁니다.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMCAXCorrection()" title="CAX Correction... 화면 열기">
+                                <span class="dm-mo-name">CAX Correction...</span>
+                                <span class="dm-mo-desc">중심축(CAX) 기준으로 보정합니다.</span>
+                                <span class="dm-mo-go">열기 →</span>
+                            </li>
                             <li class="dm-mo-row dm-mo-live" onclick="showDMResample()" title="Resample... 화면 열기">
                                 <span class="dm-mo-name">Resample...</span>
                                 <span class="dm-mo-desc">샘플링 간격을 다시 잡습니다.</span>
@@ -1441,9 +1564,14 @@
                                 <span class="dm-mo-desc">값의 크기를 조정합니다.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
-                            <li class="dm-mo-row dm-mo-live" onclick="showDMCAXCorrection()" title="CAX Correction... 화면 열기">
-                                <span class="dm-mo-name">CAX Correction...</span>
-                                <span class="dm-mo-desc">중심축(CAX) 기준으로 보정합니다.</span>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMToggleCrop()" title="Toggle Crop 화면 열기">
+                                <span class="dm-mo-name">Toggle Crop</span>
+                                <span class="dm-mo-desc">영상에서 영역을 골라 잘라냅니다.</span>
+                                <span class="dm-mo-go">열기 →</span>
+                            </li>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMSetPixelSpacing()" title="Set Pixel Spacing 화면 열기">
+                                <span class="dm-mo-name">Set Pixel Spacing</span>
+                                <span class="dm-mo-desc">영상의 mm/픽셀 값을 직접 넣습니다.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
                     </ul>
@@ -1462,18 +1590,13 @@
                                 <span class="dm-mo-desc">RTPS 종류에 맞춘 ASC 파일로 저장합니다.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
-                            <li class="dm-mo-row dm-mo-live" onclick="showDMTransferData()" title="RTPS queue... 화면 열기">
-                                <span class="dm-mo-name">RTPS queue...</span>
-                                <span class="dm-mo-desc">Transfer Data와 같은 창을 엽니다.</span>
-                                <span class="dm-mo-go">열기 →</span>
-                            </li>
                             <li class="dm-mo-row dm-mo-live" onclick="showDMRTPSSetup()" title="RTPS Setup... 화면 열기">
                                 <span class="dm-mo-name">RTPS Setup...</span>
                                 <span class="dm-mo-desc">RTPS 종류와 저장 폴더를 정합니다.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
                     </ul>
-                    <p class="dm-mo-foot">항목 3개 · 각 항목을 누르면 해당 화면으로 이동합니다.</p>
+                    <p class="dm-mo-foot">항목 2개 · 각 항목을 누르면 해당 화면으로 이동합니다.</p>
                 </div>
             </div>
 
@@ -1498,8 +1621,8 @@
                                 <span class="dm-mo-desc">항목별 PDF를 하나의 보고서로 묶습니다.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
-                            <li class="dm-mo-row dm-mo-live" onclick="showDMPeriodReport()" title="Period_Report_Window 화면 열기">
-                                <span class="dm-mo-name">Period_Report_Window</span>
+                            <li class="dm-mo-row dm-mo-live" onclick="showDMPeriodReport()" title="Report Viewer &amp; HWP Editor 화면 열기">
+                                <span class="dm-mo-name">Report Viewer &amp; HWP Editor</span>
                                 <span class="dm-mo-desc">기간별 점검 결과를 모읍니다.</span>
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
@@ -1519,7 +1642,7 @@
                                 <span class="dm-mo-go">열기 →</span>
                             </li>
                     </ul>
-                    <p class="dm-mo-foot">항목 7개 · 각 항목을 누르면 해당 화면으로 이동합니다.</p>
+                    <p class="dm-mo-foot">항목 10개 (PDD Report 3종은 한 줄로 묶음) · 각 항목을 누르면 해당 화면으로 이동합니다.</p>
                 </div>
             </div>
 
@@ -1677,7 +1800,7 @@
             <!-- DosiMachine Photon Calibration View -->
             <div id="dm-photon-calibration-view" class="dm-photon-calibration-view" style="display: none; flex-direction: column; align-items: center; padding: 2rem; width: 100%;">
                 <div class="dm-pc-header" style="text-align: left; margin-bottom: 2.5rem; max-width: 1000px; background: #f0f9ff; padding: 2.5rem; border-radius: 20px; border: 1px solid #e0f2fe; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
-                    <h2 style="font-size: 1.6rem; color: #0369a1; margin-bottom: 1.5rem; border-left: 5px solid #0ea5e9; padding-left: 1.2rem; font-weight: 800;">Photon Calibration: IAEA TRS-398 기반 절대선량 교정</h2>
+                    <h2 style="font-size: 1.6rem; color: #0369a1; margin-bottom: 1.5rem; border-left: 5px solid #0ea5e9; padding-left: 1.2rem; font-weight: 800;">Photon TRS-398 Calibration: IAEA TRS-398 기반 절대선량 교정</h2>
                     <ul style="list-style: none; padding: 0;">
                         <li style="margin-bottom: 1.5rem; display: flex; gap: 1rem; align-items: flex-start;">
                             <div style="min-width: 32px; height: 32px; background: #0ea5e9; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.9rem;">01</div>
@@ -1690,7 +1813,7 @@
                             <div style="min-width: 32px; height: 32px; background: #0ea5e9; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.9rem;">02</div>
                             <div>
                                 <strong style="font-size: 1.1rem; color: #0c4a6e; display: block; margin-bottom: 0.3rem;">복잡한 보정 계수의 자동 산출</strong>
-                                <span style="color: #0369a1; line-height: 1.6;">온도·기압($k_{TP}$), 이온 재결합($k_s$/$P_{ion}$), 극성 효과($k_{pol}$), 그리고 입자에 따른 에너지 보정 계수($k_Q$) 등 복잡한 물리적 보정 과정을 자동화하여 계산 오류를 방지하고 정확한 흡수선량을 산출합니다.</span>
+                                <span style="color: #0369a1; line-height: 1.6;">온도·기압($k_{TP}$), 이온 재결합($k_s$/$P_{ion}$), 극성 효과($k_{pol}$), 그리고 입자에 따른 에너지 보정 계수($k_Q$) 등 복잡한 물리적 보정 과정을 자동화하여 계산 오류를 방지하고 정확한 흡수선량을 산출합니다. 창은 전체 화면으로 열리고, 세 번째 칸(Live Correction Factors)에 k<sub>TP</sub>, k<sub>pol</sub>, k<sub>s</sub>, k<sub>Q</sub>(FFF 빔은 k<sub>vol</sub>도)가 입력하는 대로 바로 표시됩니다. 최종 선량은 Calculate를 눌러야 나옵니다.</span>
                             </div>
                         </li>
                         <li style="margin-bottom: 1.5rem; display: flex; gap: 1rem; align-items: flex-start;">
@@ -1731,9 +1854,9 @@
             <!-- DosiMachine Electron Calibration View -->
             <div id="dm-ele-calibration-view" class="dm-ele-calibration-view" style="display: none; flex-direction: column; align-items: center; padding: 2rem; width: 100%;">
                 <div class="dm-ec-header" style="text-align: left; margin-bottom: 2.5rem; max-width: 1000px; background: #fffbeb; padding: 2rem; border-radius: 16px; border: 1px solid #fde68a; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
-                    <h2 style="font-size: 1.5rem; color: #92400e; margin-bottom: 1.2rem; border-left: 4px solid #f59e0b; padding-left: 1rem;">DosiMachine Ele_Calibration(TRS-398)</h2>
+                    <h2 style="font-size: 1.5rem; color: #92400e; margin-bottom: 1.2rem; border-left: 4px solid #f59e0b; padding-left: 1rem;">DosiMachine Electron TRS-398 Calibration</h2>
                     <p style="font-size: 1.05rem; line-height: 1.7; color: #451a03; margin-bottom: 1rem;">
-                        DosiMachine에서 Ele_Calibration(TRS-398) 기능을 사용할 때의 주요 장점은 다음과 같습니다:
+                        DosiMachine에서 Electron TRS-398 Calibration 기능을 사용할 때의 주요 장점은 다음과 같습니다:
                     </p>
                     <ul style="list-style: none; padding: 0;">
                         <li style="margin-bottom: 1rem; display: flex; gap: 0.8rem;">
@@ -1743,6 +1866,10 @@
                         <li style="margin-bottom: 1rem; display: flex; gap: 0.8rem;">
                             <span style="color: #f59e0b; font-weight: bold;">•</span>
                             <span><strong>누락 데이터 및 극단적 상황 대응:</strong> 극성 보정($k_{pol}$)이나 이온 재결합 보정($k_s$) 측정값이 없는 경우 자동으로 1.0으로 초기화하며, Pylinac 연산 중 발생할 수 있는 '범위 초과(Out-of-bounds)' 오류 시에도 수동 Override 기능을 통해 안정적으로 결과값을 도출할 수 있습니다.</span>
+                        </li>
+                        <li style="margin-bottom: 1rem; display: flex; gap: 0.8rem;">
+                            <span style="color: #f59e0b; font-weight: bold;">•</span>
+                            <span><strong>입력하는 동안 보이는 보정 계수:</strong> 창이 전체 화면으로 열리고, 세 번째 칸(Live Correction Factors)에 R50 · z<sub>ref</sub>, k<sub>TP</sub>, k<sub>pol</sub>, k<sub>s</sub>, k<sub>Q</sub>가 입력하는 대로 바로 계산되어 나옵니다. 최종 선량은 Calculate를 눌러야 나옵니다.</span>
                         </li>
                         <li style="margin-bottom: 0; display: flex; gap: 0.8rem;">
                             <span style="color: #f59e0b; font-weight: bold;">•</span>
@@ -3348,14 +3475,14 @@
             <!-- DosiMachine RIT EPID Analysis View -->
             <div id="dm-rit-epid-analysis-view" class="myqa-summary-view" style="display: none; flex-direction: column; align-items: center; width: 100%;">
                 <div class="myqa-premium-header" style="width: 100%; position: relative; z-index: 1;">
-                    <h2><span class="icon">🖥️</span> RIT EPID Analysis: EPID 기반 영상 도시메트리 및 빔 품질 분석</h2>
+                    <h2><span class="icon">🖥️</span> EPID QA Phantom: EPID 기반 영상 도시메트리 및 빔 품질 분석</h2>
                     <ul class="myqa-premium-list">
                         <li class="myqa-premium-item">
                             <div class="item-top-row">
                                 <div class="item-num">01</div>
-                                <div class="item-title">RIT EPID 팬텀 영상 자동 인식</div>
+                                <div class="item-title">EPID QA Phantom 영상 자동 인식</div>
                             </div>
-                            <div class="item-desc">RIT EPID 팬텀을 찍은 EPID 영상을 열면 팬텀의 위치와 기준 사각형을 자동으로 찾아 분석 영역을 놓습니다.</div>
+                            <div class="item-desc">EPID QA Phantom을 찍은 EPID 영상을 열면 팬텀의 위치와 기준 사각형을 자동으로 찾아 분석 영역을 놓습니다.</div>
                         </li>
                         <li class="myqa-premium-item">
                             <div class="item-top-row">
@@ -3852,7 +3979,7 @@
             <!-- DosiMachine Period Report View -->
             <div id="dm-period-report-view" class="myqa-summary-view" style="display: none; flex-direction: column; align-items: center; width: 100%;">
                 <div class="myqa-premium-header" style="width: 100%; position: relative; z-index: 1;">
-                    <h2><span class="icon">📅</span> Period Report Window: 지정 폴더 PDF 확인 & 내장 한글(HWP) 감사 문서 편집</h2>
+                    <h2><span class="icon">📅</span> Report Viewer &amp; HWP Editor: 지정 폴더 PDF 확인 & 내장 한글(HWP) 감사 문서 편집</h2>
                     <ul class="myqa-premium-list">
                         <li class="myqa-premium-item">
                             <div class="item-top-row">
@@ -4493,17 +4620,30 @@
                             </thead>
                             <tbody>
                                 <tr><td>CT</td><td>ACR CT (Module 1~4) <span class="dm-beta-badge">개발 중</span></td><td>CT 값 선형성, 저대조 CNR, 균일도 · 노이즈, 해상도(MTF)</td></tr>
+                                <tr><td>CT</td><td>CT Water <span class="dm-beta-badge">개발 중</span></td><td>중심과 가장자리 균일도</td></tr>
                                 <tr><td>CT</td><td><a href="javascript:void(0)" onclick="showDMCatphanMaterial()">CATPHAN CTP404</a></td><td>물질별 HU, 슬라이스 두께</td></tr>
                                 <tr><td>CT</td><td><a href="javascript:void(0)" onclick="showDMCatphanUniformity()">CATPHAN CTP486</a></td><td>균일도, 노이즈</td></tr>
                                 <tr><td>CT</td><td>CATPHAN CTP515</td><td>저대조 원판 검출</td></tr>
                                 <tr><td>CT</td><td>CATPHAN CTP528</td><td>공간 해상도(lp/cm)</td></tr>
+                                <tr><td>CT</td><td>XVI CATPHAN <span class="dm-beta-badge">개발 중</span></td><td>저대조, 해상도, 균일도 (Elekta XVI)</td></tr>
+                                <tr><td>CT</td><td>Siemens OBI <span class="dm-beta-badge">개발 중</span></td><td>기하, 균일도, 해상도, 대조도</td></tr>
+                                <tr><td>CT 전자밀도</td><td>PTW Electron Density · PTW RUBY Insert <span class="dm-beta-badge">개발 중</span></td><td>19구멍 전자밀도 팬텀 / RUBY 삽입물(앞 · 뒤 영상)</td></tr>
                                 <tr><td>CT 전자밀도</td><td>Gammex 467 · CIRS 062 <span class="dm-beta-badge">개발 중</span></td><td>전자밀도 플러그별 HU (CT-전자밀도 변환 곡선 점검)</td></tr>
                                 <tr><td>CT 전자밀도</td><td>Tomotherapy Cheese 3종 <span class="dm-beta-badge">개발 중</span></td><td>물질 플러그 HU / 해상도(보이는 가장 작은 구멍) / 노이즈 · 균일도</td></tr>
+                                <tr><td>CT</td><td>GE Phantom <span class="dm-beta-badge">개발 중</span></td><td>대조도, 저대조, 잡음 · 균일도</td></tr>
+                                <tr><td>CT</td><td>Leeds Dental <span class="dm-beta-badge">개발 중</span></td><td>균일도, 기하, 대조도, 해상도</td></tr>
+                                <tr><td>MR</td><td>ACR Large MR <span class="dm-beta-badge">개발 중</span></td><td>슬라이스 8장: 길이, 두께, 영상 균일도(PIU), 고스트, 저대조</td></tr>
+                                <tr><td>MR</td><td>ACR Small MR <span class="dm-beta-badge">개발 중</span></td><td>작은 팬텀 슬라이스 분석</td></tr>
                                 <tr><td>EPID</td><td>PTW EPID QC <span class="dm-beta-badge">개발 중</span></td><td>구리 · 황동 계단 대조, 기하, 해상도, 저대조</td></tr>
+                                <tr><td>EPID</td><td>QC-3 <span class="dm-beta-badge">개발 중</span></td><td>CNR, 잡음, 막대 변조(해상도)</td></tr>
                                 <tr><td>EPID</td><td>Las Vegas <span class="dm-beta-badge">개발 중</span></td><td>구멍 28개의 대조 대 잡음비(CNR)</td></tr>
-                                <tr><td>EPID</td><td><a href="javascript:void(0)" onclick="showDMRITEPID()">RIT EPID</a></td><td>노이즈, 중심 위치</td></tr>
+                                <tr><td>EPID</td><td><a href="javascript:void(0)" onclick="showDMRITEPID()">EPID QA Phantom</a></td><td>노이즈, 중심 위치</td></tr>
                                 <tr><td>kV 영상</td><td><a href="javascript:void(0)" onclick="showDMIBAPrimusL()">IBA Primus L</a></td><td>계단 CNR, MTF(f50), 220 mm 기하</td></tr>
+                                <tr><td>kV 영상</td><td>PTW NORMI 4 <span class="dm-beta-badge">개발 중</span></td><td>원판 대조도, 막대 해상도</td></tr>
                                 <tr><td>kV 영상</td><td>Leeds TOR18 <span class="dm-beta-badge">개발 중</span></td><td>CNR, 원판 · 막대 검출 개수, MTF</td></tr>
+                                <tr><td>kV 영상</td><td>QCkV-1 <span class="dm-beta-badge">개발 중</span></td><td>CNR, 잡음, 막대 변조</td></tr>
+                                <tr><td>IGRT</td><td>Isocube (Test 1~4, 6 DOF Couch) <span class="dm-beta-badge">개발 중</span></td><td>kV-MV 일치, CBCT, kV 조사야, MV 방사선-광조사야 일치, 6축 카우치 (축별 mm)</td></tr>
+                                <tr><td>IGRT</td><td>PentaGuide (Test 1 · 2) <span class="dm-beta-badge">개발 중</span></td><td>DRR-MV-kV 일치, CT-CBCT 일치 (축별 mm)</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -4512,7 +4652,7 @@
                     <strong>알아 두실 점</strong>
                     <ul>
                         <li>'개발 중' 팬텀은 데모 영상으로 분석 방법을 맞춘 단계이며, 병원 실측 영상으로 검증하는 중입니다.</li>
-                        <li>RIT EPID 팬텀은 현재 노이즈와 중심 위치만 측정합니다.</li>
+                        <li>EPID QA Phantom은 현재 노이즈와 중심 위치만 측정합니다.</li>
                         <li>CTP515 저대조는 CBCT 영상에 기본 허용치를 그대로 쓰면 FAIL이 잦습니다. 장비에 맞게 허용치를 정해 쓰세요.</li>
                     </ul>
                 </div>
@@ -4547,7 +4687,7 @@
             <!-- DosiMachine Small Tools View -->
             <div id="dm-small-tools-view" class="myqa-summary-view" style="display: none; flex-direction: column; align-items: center; width: 100%;">
                 <div class="myqa-premium-header" style="width: 100%; position: relative; z-index: 1;">
-                    <h2><span class="icon">🧰</span> 보조 도구: Collimator Angle Cal · Image_Rotate · Move PDD Data</h2>
+                    <h2><span class="icon">🧰</span> 보조 도구: Collimator Angle Cal · Image_Rotate</h2>
                     <ul class="myqa-premium-list">
                         <li class="myqa-premium-item">
                             <div class="item-top-row">
@@ -4562,13 +4702,6 @@
                                 <div class="item-title">Image_Rotate</div>
                             </div>
                             <div class="item-desc">회전 각도를 숫자로 넣으면 DICOM 영상을 돌려 새 파일로 저장합니다.</div>
-                        </li>
-                        <li class="myqa-premium-item" onclick="showDMMove()" style="cursor: pointer;">
-                            <div class="item-top-row">
-                                <div class="item-num">03</div>
-                                <div class="item-title">Move PDD Data</div>
-                            </div>
-                            <div class="item-desc">선택한 곡선을 mm 단위로 평행 이동합니다(Data Handling > Move와 같은 기능).</div>
                         </li>
                     </ul>
                 </div>
@@ -4595,14 +4728,14 @@
             <!-- DosiMachine TG-51 Calibration View -->
             <div id="dm-tg52-view" class="myqa-summary-view" style="display: none; flex-direction: column; align-items: center; width: 100%;">
                 <div class="myqa-premium-header" style="width: 100%; position: relative; z-index: 1;">
-                    <h2><span class="icon">⚛️</span> Calibration(TG-51): AAPM TG-51 기반 광자선 절대선량 교정</h2>
+                    <h2><span class="icon">⚛️</span> Photon TG-51 Calibration: AAPM TG-51 기반 광자선 절대선량 교정</h2>
                     <ul class="myqa-premium-list">
                         <li class="myqa-premium-item">
                             <div class="item-top-row">
                                 <div class="item-num">01</div>
                                 <div class="item-title">AAPM TG-51 프로토콜 계산</div>
                             </div>
-                            <div class="item-desc">전리함 읽음값, 온도·기압, 두 전압 측정값, 측정 PDD(10)을 넣으면 P<sub>TP</sub>, P<sub>ion</sub>, P<sub>pol</sub>, P<sub>elec</sub>, k<sub>Q</sub>를 구해 기준 조건의 물 흡수선량을 계산합니다(pylinac TG-51 모듈).</div>
+                            <div class="item-desc">전리함 읽음값, 온도·기압, 두 전압 측정값, 측정 PDD(10)을 넣으면 P<sub>TP</sub>, P<sub>ion</sub>, P<sub>pol</sub>, P<sub>elec</sub>, k<sub>Q</sub>를 구해 기준 조건의 물 흡수선량을 계산합니다(pylinac TG-51 모듈). 창은 전체 화면으로 열리고, 세 번째 칸(Live Correction Factors)에 P<sub>TP</sub>, P<sub>pol</sub>, P<sub>ion</sub>, %dd(10)<sub>x</sub>, k<sub>Q</sub> 등이 입력하는 대로 바로 표시됩니다. 최종 선량은 Calculate를 눌러야 나옵니다.</div>
                         </li>
                         <li class="myqa-premium-item">
                             <div class="item-top-row">
@@ -4618,12 +4751,20 @@
                             </div>
                             <div class="item-desc">측정 조건, 보정 계수, 최종 선량을 PDF로 남깁니다.</div>
                         </li>
+                        <li class="myqa-premium-item">
+                            <div class="item-top-row">
+                                <div class="item-num">04</div>
+                                <div class="item-title">Electron TG-51 Calibration (전자선)</div>
+                            </div>
+                            <div class="item-desc">전자선용 TG-51 교정 창이 따로 있습니다. 원통형 전리함만 씁니다. k<sub>Q</sub>는 두 방법 중 고릅니다: TG-51(1999) 방식 k<sub>ecal</sub> × k'<sub>R50</sub>과 P<sub>gr</sub>, 또는 Muir &amp; Rogers 2014 식(pylinac). k<sub>ecal</sub>은 TG-51 표에서 찾아 직접 넣습니다. 이 창도 전체 화면으로 열리고 보정 계수를 입력하는 대로 보여 줍니다.</div>
+                        </li>
                     </ul>
                 </div>
                 <div class="dm-note">
                     <strong>알아 두실 점</strong>
                     <ul>
-                        <li>프로그램 메뉴에는 'Calibration(TG52)'로 표시되지만 계산은 AAPM TG-51을 따릅니다.</li>
+                        <li>프로그램 메뉴에는 'Photon TG-51 Calibration'으로 표시되며, 계산은 AAPM TG-51을 따릅니다.</li>
+                        <li>Muir &amp; Rogers 식은 pylinac이 공식 TG-51이 아니라고 표시하는 방법입니다.</li>
                         <li>FFF 빔 보정은 적용하지 않으며, 화면에도 그렇게 표시됩니다.</li>
                     </ul>
                 </div>

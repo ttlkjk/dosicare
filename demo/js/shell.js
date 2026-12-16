@@ -139,41 +139,45 @@
   }
 
   /* ---------------- toolbar ---------------- */
-  const IC = (n) => 'assets/icon_' + n + '.png';
+  // Icons as main.py create_layout draws them: the alpha of DosiMachine/icons/*.png in white at 22 px, with its stroke
+  // fixes (made by a one-off PIL script, kept at 44 px for sharp screens). m = the pack padx around the 30 px box.
+  const IC = (n) => 'assets/tb/' + n + '.png';
+  const IMG = 'img-only', PLAN = 'plan-only';   // tools shown in the image views only / in Plan View only (7cbfb8c)
   const TB = [
-    { k: 'icon', name: 'open', img: 'open', tip: '파일 열기', m: '0 5px 0 12px' },
-    { k: 'icon', name: 'add', img: 'add', tip: '파일 추가', m: '0 5px' },
-    { k: 'icon', name: 'close', img: 'close', tip: '영상 닫기', m: '0 12px 0 5px' },
+    { k: 'icon', name: 'open', img: 'open', tip: '파일 열기', m: '0 1px 0 8px' },
+    { k: 'icon', name: 'add', img: 'add', tip: '파일 추가', m: '0 1px' },
+    { k: 'icon', name: 'close', img: 'close', tip: '영상 닫기', m: '0 1px' },
+    { k: 'icon', name: 'restart', img: 'restart', tip: '앱 다시 시작', m: '0 8px 0 1px' },
     { k: 'sep', m: '0 5px' },
-    { k: 'sym', name: 'profile', g: '⊕', gs: 15, c: '#AED6F1', t: 'Profile', b: true, tip: '프로파일 보기 탭 추가' },
+    { k: 'sym', name: 'profile', img: 'add_profile', t: 'Profile', tip: '프로파일 보기 탭 추가' },
     { k: 'sep', m: '0 10px' },
-    { k: 'sym', name: 'undo', g: '↩', gs: 14, c: '#5DADE2', t: 'Undo', b: true, tip: '실행 취소' },
-    { k: 'sym', name: 'redo', g: '↪', gs: 14, c: '#99A3A4', t: 'Redo', b: true, tip: '다시 실행' },
+    { k: 'sym', name: 'undo', img: 'undo', t: 'Undo', tip: '실행 취소' },
+    { k: 'sym', name: 'redo', img: 'redo', t: 'Redo', tip: '다시 실행' },
     { k: 'sep', m: '0 10px' },
-    { k: 'sym', name: 'cut', g: '✂', gs: 14, t: 'Cut', tip: '선택한 프로파일 잘라내기' },
-    { k: 'sym', name: 'copy', g: '⧉', gs: 14, t: 'Copy', tip: '선택한 프로파일 복사' },
-    { k: 'sym', name: 'paste', g: '⎘', gs: 14, t: 'Paste', tip: '프로파일 붙여넣기' },
+    { k: 'sym', name: 'cut', img: 'cut', t: 'Cut', tip: '선택한 프로파일 잘라내기' },
+    { k: 'sym', name: 'copy', img: 'copy', t: 'Copy', tip: '선택한 프로파일 복사' },
+    { k: 'sym', name: 'paste', img: 'paste', t: 'Paste', tip: '프로파일 붙여넣기' },
     { k: 'sep', m: '0 15px' },
-    { k: 'icon', name: 'zoom_out', img: 'zoom_out', tip: '축소', m: '0 5px' },
+    { k: 'icon', name: 'zoom_out', img: 'zoom_out', tip: '축소', m: '0 1px' },
     { k: 'zoom', name: 'zoom_label', tip: '현재 배율 (누르면 원래대로)', m: '0 5px' },
-    { k: 'icon', name: 'zoom_in', img: 'zoom_in', tip: '확대', m: '0 5px' },
-    { k: 'icon', name: 'zoom_reset', img: 'reset', tip: '배율 원래대로', m: '0 15px 0 15px' },
-    { k: 'icon', name: 'ruler', img: 'ruler', tip: '자 — 두 점 사이 거리 재기', m: '0 10px' },
-    { k: 'icon', name: 'protractor', img: 'protractor', tip: '각도기 — 각도 재기', m: '0 5px' },
-    { k: 'icon', name: 'crop', img: 'crop', tip: '영상 잘라내기 (영역 선택)', m: '0 5px' },
-    { k: 'icon', name: 'rotate', img: 'refresh', tip: '영상 회전', m: '0 5px' },
-    { k: 'icon', name: 'profile_graph', img: 'profile', tip: '실시간 프로파일 켜기/끄기', m: '0 5px' },
-    { k: 'icon', name: 'sym', img: 'sym', tip: '대칭 커서 켜기/끄기', m: '0 5px' },
-    { k: 'icon', name: 'align', img: 'align', tip: '십자선을 빔 중심에 자동으로 맞추기', m: '0 5px' },
-    { k: 'icon', name: 'reset_align', img: 'reset', tip: '십자선을 영상 가운데로 되돌리기', m: '0 5px' },
+    { k: 'icon', name: 'zoom_in', img: 'zoom_in', tip: '확대', m: '0 1px' },
+    { k: 'icon', name: 'zoom_reset', img: 'reset', tip: '배율 원래대로', m: '0 11px' },
+    { k: 'icon', name: 'ruler', img: 'ruler', tip: '자 — 두 점 사이 거리 재기', m: '0 6px', v: IMG },
+    { k: 'icon', name: 'protractor', img: 'protractor', tip: '각도기 — 각도 재기', m: '0 1px', v: IMG },
+    { k: 'icon', name: 'crop', img: 'crop', tip: '영상 잘라내기 (영역 선택)', m: '0 1px', v: IMG },
+    { k: 'icon', name: 'rotate', img: 'refresh', tip: '영상 회전', m: '0 1px' },
+    { k: 'icon', name: 'profile_graph', img: 'profile', tip: '실시간 프로파일 켜기/끄기', m: '0 1px', v: IMG },
+    { k: 'icon', name: 'sym', img: 'sym', tip: '대칭 커서 켜기/끄기', m: '0 1px', v: IMG },
+    { k: 'icon', name: 'align', img: 'align', tip: '십자선을 빔 중심에 자동으로 맞추기', m: '0 1px', v: IMG },
+    { k: 'icon', name: 'reset_align', img: 'reset', tip: '십자선을 영상 가운데로 되돌리기', m: '0 1px', v: IMG },
     { k: 'sep', m: '0 10px' },
-    { k: 'sym', name: 'smoothing', g: '⌇', gs: 15, t: 'Smoothing', tip: '프로파일 매끄럽게 하기 (스무딩 설정)' },
-    { k: 'sym', name: 'cax', g: '⌖', gs: 15, t: 'CAX', tip: '프로파일 중심(CAX)을 0에 맞추기' },
-    { k: 'sym', name: 'rescale', g: '↕', gs: 15, t: 'Rescale', tip: '기준점 값을 지정한 %로 다시 맞추기' },
-    { k: 'sym', name: 'grid', g: '▦', gs: 15, t: 'Grid', tip: 'Plan View 격자 켜기/끄기' },
-    { k: 'gridentry', name: 'grid_spacing', tip: '격자 간격 (cm) — 입력 후 Enter' },
-    { k: 'cm' },
-    { k: 'sym', name: 'point', g: '✛', gs: 15, t: 'Point', tip: 'Plan View에서 한 점의 선량·CT 값 읽기' },
+    { k: 'sym', name: 'smoothing', img: 'smoothing', t: 'Smoothing', tip: '프로파일 매끄럽게 하기 (스무딩 설정)' },
+    { k: 'sym', name: 'cax', img: 'cax', t: 'CAX', tip: '프로파일 중심(CAX)을 0에 맞추기' },
+    { k: 'sym', name: 'rescale', img: 'rescale', t: 'Rescale', tip: '기준점 값을 지정한 %로 다시 맞추기' },
+    { k: 'sym', name: 'grid', g: '▦', gs: 15, t: 'Grid', tip: 'Plan View 격자 켜기/끄기', v: PLAN },
+    { k: 'gridentry', name: 'grid_spacing', tip: '격자 간격 (cm) — 입력 후 Enter', v: PLAN },
+    { k: 'cm', v: PLAN },
+    { k: 'sym', name: 'point', g: '✛', gs: 15, t: 'Point', tip: 'Plan View에서 한 점의 선량·CT 값 읽기', v: PLAN },
     { k: 'tour', name: 'tour', tip: 'Tour — 데모가 스스로 움직이며 설명합니다 (원본에는 없음)' },   // js/tour.js
     { k: 'why', name: 'why', tip: 'Why DosiMachine? — 소개 (강의용, 원본에는 없음)' },   // lecture-only, js/why.js
   ];
@@ -205,28 +209,29 @@
         n = el('div', 'dm-tb-icon' + (TB_WORKS.has(d.name) ? ' dm-clickable' : '')); const i = el('img'); i.src = IC(d.img); i.alt = ''; n.appendChild(i);
         n.style.margin = d.m;
       } else if (d.k === 'sep') {
-        n = el('div', 'dm-tb-sep'); n.style.margin = '18px ' + d.m.split(' ')[1];
+        n = el('div', 'dm-tb-sep'); n.style.margin = d.m;
       } else if (d.k === 'sym') {
         n = el('div', 'dm-tb-sym');
-        const g = el('span', 'g', d.g); g.style.fontSize = d.gs + 'pt'; g.style.color = d.c || '#fff';
-        if (d.b) g.style.fontWeight = '700';
-        const t = el('span', 't' + (d.b ? ' b' : ''), d.t); t.style.color = d.c || '#fff';
-        n.append(g, t);
+        let g;
+        if (d.img) { g = el('img'); g.src = IC(d.img); g.alt = ''; }
+        else { g = el('span', 'g', d.g); g.style.fontSize = d.gs + 'pt'; g.style.color = '#fff'; }
+        n.append(g, el('span', 't', d.t));
       } else if (d.k === 'zoom') {
         n = el('button', 'dm-tb-zoom', '100%'); n.style.margin = d.m;
         ui.zoomLabel = n;
       } else if (d.k === 'gridentry') {
         n = el('input', 'dm-tb-grid'); n.value = '2.0';
         n.addEventListener('keydown', (e) => { if (e.key === 'Enter') toast(); e.stopPropagation(); });
-        n.style.userSelect = 'text';
+        n.style.userSelect = 'text'; n.classList.add(d.v);
         attach(n, d); bar.appendChild(n); return;
       } else if (d.k === 'cm') {
-        bar.appendChild(el('span', 'dm-tb-cm', 'cm')); return;
+        bar.appendChild(el('span', 'dm-tb-cm ' + d.v, 'cm')); return;
       } else if (d.k === 'why') {
         n = el('div', 'dm-tb-why'); n.append(el('span', 'g', '✦'), el('span', null, 'Why?'));
       } else if (d.k === 'tour') {
         n = el('div', 'dm-tb-tour'); n.append(el('span', 'g', '▶'), el('span', null, 'Tour'));
       }
+      if (d.v) n.classList.add(d.v);
       attach(n, d);
       n.addEventListener('click', () => fireTb(d.name));
       bar.appendChild(n);
@@ -279,6 +284,8 @@
       if (opts.xlim) { xl = opts.xlim[0]; xh = opts.xlim[1]; }
       if (opts.ylim) { yl = opts.ylim[0]; yh = opts.ylim[1]; }
     } else { xl = -0.055; xh = 0.055; yl = -0.055; yh = 0.055; }
+    // An empty plot keeps its grid but shows no axis numbers, only a line of text (main.py _sync_empty_plots): the
+    // default -0.05..0.05 ticks read like a measured profile of zero.
     const xt = hasData ? niceTicks(xl, xh, 7) : { ticks: [-0.04, -0.02, 0, 0.02, 0.04], step: 0.02 };
     const yt = hasData ? niceTicks(yl, yh, 5) : { ticks: [-0.05, -0.025, 0, 0.025, 0.05], step: 0.025 };
     const X = (v) => x0 + (v - xl) / (xh - xl) * (x1 - x0);
@@ -301,17 +308,21 @@
     if (opts.overlay) { c.save(); opts.overlay(c, X, Y, { x0, x1, y0, y1 }); c.restore(); }   // demo extras (Real-time analysis)
     // spines
     c.strokeStyle = '#CCCCCC'; c.lineWidth = 1; c.strokeRect(Math.round(x0) + 0.5, Math.round(y0) + 0.5, Math.round(x1 - x0), Math.round(y1 - y0));
+    if (!hasData) {
+      c.fillStyle = '#566573'; c.font = '10.7px ' + PLOT_FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText('No profile - open an image', (x0 + x1) / 2, (y0 + y1) / 2);
+    }
     // ticks + labels
     c.strokeStyle = '#000'; c.fillStyle = '#000'; c.lineWidth = 0.8;
     c.font = '11.7px ' + PLOT_FONT;
     c.textAlign = 'center'; c.textBaseline = 'top';
-    xt.ticks.forEach((v) => {
+    if (hasData) xt.ticks.forEach((v) => {
       const px = Math.round(X(v)) + 0.5;
       c.beginPath(); c.moveTo(px, y1); c.lineTo(px, y1 + 4); c.stroke();
       c.fillText(fmtTick(v, xt.step), px, y1 + 6);
     });
     c.textAlign = 'right'; c.textBaseline = 'middle';
-    yt.ticks.forEach((v) => {
+    if (hasData) yt.ticks.forEach((v) => {
       const py = Math.round(Y(v)) + 0.5;
       c.beginPath(); c.moveTo(x0, py); c.lineTo(x0 - 4, py); c.stroke();
       c.fillText(fmtTick(v, yt.step), x0 - 6, py);
@@ -384,7 +395,7 @@
 
       if (okT) c.drawImage(T, Math.round(bx - lw / 2), colTop, lw, th1);
       c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.font = px(15) * Math.min(1, logoW / 420) * s + 'px "Segoe UI","Malgun Gothic",sans-serif'; c.fillStyle = '#555555';
+      c.font = px(15) * Math.min(1, logoW / 420) * s + 'px Pretendard,"Segoe UI","Malgun Gothic",sans-serif'; c.fillStyle = '#555555';
       c.fillText('Medical Physics Quality Assurance Tool', bx, colTop + subRel);
       if (okH) c.drawImage(H, Math.round(bx - tw2 / 2), Math.round(colTop + subRel + 90 * kk - th2 / 2), tw2, th2);
       const tb = tourBadge();
@@ -402,9 +413,9 @@
       // help lines: shrink with the group, but not below a readable size
       const hs = Math.max(0.75, s);
       const ix = Math.round(x0 + totalW / 2), iy = Math.min(ch - 40 * hs, Math.round(top + blockH + 34 * s));
-      c.font = px(10) * hs + 'px "Segoe UI","Malgun Gothic",sans-serif'; c.fillStyle = '#777777';
-      c.fillText("Click 'Open' to load DICOM images or profile files", ix, iy);
-      c.fillText('Access analysis tools from the Tools and Reports menus', ix, iy + 25 * hs);
+      c.font = px(10) * hs + 'px Pretendard,"Segoe UI","Malgun Gothic",sans-serif'; c.fillStyle = '#777777';
+      c.fillText('Open DICOM images or profile files with the folder button at the top left', ix, iy);   // main.py 8791
+      c.fillText('QA analyses are in the Machine QA, Image QA and Device QA menus', ix, iy + 25 * hs);
     };
     draw();
     ['assets/dosimachine2.png', 'assets/dosicare_logo.png'].forEach((s) => {
@@ -578,6 +589,7 @@
     const VIEW_NAMES = ['Image View', 'Profile View', 'Plan View'];
     const setView = (i) => {
       navTabs.forEach((x, j) => x.classList.toggle('active', j === i));
+      ui.toolbar.classList.toggle('plan', i === 2);
       planView.classList.toggle('on', i === 2);
       profPane.classList.toggle('on', i === 1);
       disp.classList.toggle('covered', i !== 0);   // hides the welcome badge + hub picture while a pane covers the image view
@@ -586,7 +598,7 @@
       if (i === 1 && profShowCb) profShowCb();
     };
     VIEW_NAMES.forEach((t, i) => {
-      const b = el('div', 'dm-tab' + (i === 0 ? ' active' : ''), t);
+      const b = el('div', 'dm-tab dm-rb' + (i === 0 ? ' active' : ''), t);
       b.addEventListener('click', () => {
         if (i === 1 && !ui.hasProfile) { toast(); return; }     // nothing loaded: the demo has no empty Profile View
         setView(i);
@@ -607,22 +619,22 @@
     // bottom
     const bottom = el('div', 'dm-bottom'); left.appendChild(bottom);
     const stats = el('div', 'dm-stats'); bottom.appendChild(stats);
-    const btn = (txt, cls) => { const b = el('button', 'dm-btn ' + cls, txt); b.addEventListener('click', () => toast()); return b; };
-    ui.realtimeBtn = el('button', 'dm-btn off dm-clickable', 'Real-time Profile: OFF');   // behaviour is wired by DM.mainview
+    // main.py create_layout stats_frame: RoundButtons; the status label is empty until something is going on, and the
+    // Dose Statistics pill is packed in Plan View only (the Plan View capture carries its own bottom pane).
+    const btn = (txt, cls) => { const b = el('button', 'dm-btn dm-rb ' + cls, txt); b.addEventListener('click', () => toast()); return b; };
+    ui.realtimeBtn = el('button', 'dm-btn dm-rb off dm-clickable', 'Real-time Profile: OFF');   // behaviour is wired by DM.mainview
     ui.realtimeBtn.addEventListener('click', () => { if (rtCb) rtCb(); else toast(); });
     stats.appendChild(ui.realtimeBtn);
     stats.appendChild(btn('Save Profile to ASC', 'blue'));
-    stats.appendChild(btn('단위: 아이소 mm', 'on'));
-    ui.statusLabel = el('span', 'lab', 'Real-time Profile: OFF'); stats.appendChild(ui.statusLabel);
+    stats.appendChild(btn('단위: 아이소 mm', 'blue'));
+    ui.statusLabel = el('span', 'lab', ''); stats.appendChild(ui.statusLabel);
     const chk = el('span', 'dm-chk'); chk.append(el('i'), document.createTextNode('Symmetric Cursor'));
     chk.addEventListener('click', () => toast()); stats.appendChild(chk);
     stats.appendChild(btn('Grid: OFF', 'off'));
-    stats.appendChild(el('span', 'mm', '(mm)'));
     const ent = el('input', 'ent'); ent.value = '10.0';
     ent.addEventListener('keydown', (e) => { if (e.key === 'Enter') toast(); e.stopPropagation(); });
     stats.appendChild(ent);
-    stats.appendChild(btn('Apply', 'blue'));
-    stats.appendChild(btn('Dose Statistics', 'purple'));
+    stats.appendChild(el('span', 'mm', 'mm'));
 
     const plots = el('div', 'dm-plots'); bottom.appendChild(plots);
     const ch = el('canvas'); ch.dataset.side = 'h'; const cv = el('canvas'); cv.dataset.side = 'v';
@@ -633,7 +645,7 @@
     right.appendChild(el('div', 'dm-rhead', 'File Information'));
     const tabs = el('div', 'dm-rtabs'); right.appendChild(tabs);
     const pages = el('div', 'dm-rpages'); right.appendChild(pages);
-    const names = ['≡ Detailed Text', '▦ Analysis Table', 'DVH View', 'Plan Tree'];
+    const names = ['Detailed Text', 'Analysis Table', 'DVH View', 'Plan Tree'];   // no symbols since cc4e9fb
     const pg = names.map((n, i) => {
       const t = el('div', 'dm-rtab' + (i === 0 ? ' active' : ''), n);
       const p = el('div', 'dm-rpage' + (i === 0 ? ' active' : ''));
@@ -656,18 +668,18 @@
     // DVH
     pg[2].classList.add('black');
     const dvh = el('div', 'dm-dvh'); dvh.appendChild(el('div', null, 'DOSE VOLUME HISTOGRAM (DVH)'));
-    const row = el('div', 'row'); ['Cumulative', '%', 'Export CSV'].forEach((t) => row.appendChild(el('span', null, t)));
+    const row = el('div', 'row'); ['DVH: Cumulative', 'Volume: %', 'Export CSV'].forEach((t) => row.appendChild(el('span', null, t)));
     dvh.appendChild(row); pg[2].appendChild(dvh);
     ui.rightTabs = { detailedText: pre, analysisTable: tb.querySelector('tbody') };
 
     // profile list
     const pl = el('div', 'dm-plist'); right.appendChild(pl);
     const hd = el('div', 'dm-plhead'); pl.appendChild(hd);
-    ui.activeView = el('div', 'av', 'Active View: Profile View'); hd.appendChild(ui.activeView);
+    ui.activeView = el('div', 'av', 'Active View: Image View'); hd.appendChild(ui.activeView);
     const bs = el('div', 'btns'); hd.appendChild(bs);
     ui.filterBtns = {};
-    [['All', 'blue', 'all'], ['∿ Profile', 'dis', 'profile'], ['↘ PDD', 'dis', 'pdd']].forEach(([t, c, k]) => {
-      const b = el('button', 'dm-btn ' + c, t);
+    [['All', 'navy', 'all'], ['Profile', 'off dis', 'profile'], ['PDD', 'off dis', 'pdd']].forEach(([t, c, k]) => {
+      const b = el('button', 'dm-btn dm-rb ' + c, t);
       b.addEventListener('click', () => { if (!(filterCb && filterCb(k) === true) && k === 'all') toast(); });
       ui.filterBtns[k] = b; bs.appendChild(b);
     });
